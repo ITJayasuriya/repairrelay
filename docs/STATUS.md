@@ -175,3 +175,29 @@ PR #17 opened at 3398791; initial CI running. Final diff review found the intend
 random fixture edit had not matched formatted source; corrected it and added a
 concurrent create-event retry regression (same UUID, one stored event) before
 merge. Next: retest and push corrected head, then required CI at that head.
+
+Day 5 completed 2026-11-28T20:26:26.390689+00:00. PR #17 reviewed head 58ce0d3 passed required
+Linux CI46185508049: check,11 domain tests,build,30 SQL authorization assertions,
+concurrent creation retry/membership races and48 Chromium/Firefox/WebKit tests.
+Normal SHA-bound squash merge9db5dd45661ea34830aaea3b52d4fe68a6634952 verified;
+local main fast-forwarded and its tree is identical to the tested PR head.
+Three substantive commits5a5f734/3398791/58ce0d3 against retained target five;
+no padding. Codex/codex-automation labels unavailable. Existing production
+1507fff intake,simulated claim,note and reload persistence verified in Chromium.
+No frontend deployment or hosted migration for this local-tested backend slice.
+No quota-related lost time. Initial sandbox/SQL fixture failures were resolved.
+Ponytail/Thermo review removed duplicate ownership and rejected a role-only stale
+guard; no new dependencies or structural review blockers remain.
+Final checkpoint/status evidence stays locally modified for next meaningful work.
+Next: repair command hash idempotency,atomic ticket/claim,event-lock cursor and
+tombstones; then real browser team auth and sync. Team UI/PWA/ORDS/pilot/release
+scope remains incomplete; January5 deadline unchanged. Same-day recovery should
+triage necessary ready PRs only. Own writer lock released after final checkpoint.
+
+30 November — Day 6 in progress; random daily target five. Added local-only
+repair command migration: hashed immutable receipts, event-locked ticket allocation,
+claim compare/version guard, authorized immutable notes, archive tombstones and
+bounded ordered pull. SQL regression suite passes, including cross-event reads,
+revocation, direct-write denial, malformed payloads, stale claims and closed events.
+No hosted migration or frontend behavior change. Next: actual browser/local REST
+lost-response and concurrent-claim tests, strict review and required CI.

@@ -1,32 +1,22 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-29",
+  "local_date": "2026-11-30",
   "state": "in_progress",
-  "planned_daily_goal": "Day 5: team event membership schema, canonical permissions and disposable database isolation tests",
+  "planned_daily_goal": "Day 6: server repair command idempotency, atomic tickets and claims, event cursor and tombstones",
   "commit_target": 5,
-  "completed_unit_ids": [
-    "event-membership-schema-and-rls",
-    "database-concurrency-and-ci-contract"
-  ],
-  "actual_commit_shas": [
-    "5a5f734a01d00b440be3f7402047b47eaa0d6ffd",
-    "3398791c9f027bed81283c30bbf39c10d0dff843"
-  ],
-  "branch": "build/team-permissions",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/17",
-  "last_tested_sha": "3398791c9f027bed81283c30bbf39c10d0dff843",
+  "completed_unit_ids": ["repair-command-sql-contract"],
+  "actual_commit_shas": [],
+  "branch": "build/team-commands",
+  "open_pr": null,
+  "last_tested_sha": "58ce0d3ebb4a2d8eda8fe123d1f14ed76b584c4a",
   "actual_test_results": [
-    "check passed",
-    "11 domain tests passed",
-    "build passed",
-    "local PostgreSQL authorization assertions passed",
-    "two-connection membership CAS race passed",
-    "32 Chromium/WebKit browser regressions passed"
+    "Local SQL membership and repair-command assertions passed",
+    "Two existing membership/create concurrency tests passed"
   ],
-  "next_action": "Test corrected randomized fixtures plus concurrent create-event retry, commit and push PR17, then exact-head CI",
+  "next_action": "Test real local REST browser retry and concurrent claim; review and run required CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-11-28T20:15:43.320778+00:00",
+  "updated_at": "2026-11-30T14:12:02.268014+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -43,12 +33,12 @@
     }
   },
   "ci": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46059910665",
-    "tested_sha": "663fce0a700ea698874c1d0756c4cb084109801a",
-    "result": "quality passed; 11 domain tests and 48 Chromium/Firefox/WebKit tests"
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46185508049",
+    "tested_sha": "58ce0d3ebb4a2d8eda8fe123d1f14ed76b584c4a",
+    "result": "quality passed: 11 domain tests, 30 SQL assertions, two database concurrency tests, 48 Chromium/Firefox/WebKit browser tests"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/16",
-  "merged_sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/17",
+  "merged_sha": "9db5dd45661ea34830aaea3b52d4fe68a6634952",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
