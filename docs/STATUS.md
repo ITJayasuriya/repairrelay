@@ -244,3 +244,36 @@ verified. Required Linux CI pending; no merge/deployment/hosted migration yet.
 Codex/codex-automation labels are unavailable. Existing dependency PRs lack an
 established required defect/unblock; red checks and placeholder PR #12 not waived.
 Next: exact-head CI/merge verification, then server workflow commands and team auth.
+
+Day 7 completed 2026-12-01T11:16:52.477630+00:00. PR #22 reviewed head9da8b2e passed required Linux
+CI46634059106: check,11 domain tests,build,89 SQL assertions,six DB races,five
+real Chromium REST contracts and48 Chromium/Firefox/WebKit demo tests. Normal
+SHA-bound squash merge7dea4c95d57fa1b79b4245c4e308d4d5206bcb9d verified; main
+fast-forwarded and tree-identical to tested head. Post-merge check,11 domain tests
+and build passed. December1 actual commits345a690/7ccde66/9da8b2e against target5;
+no padding. November30 fed8a95 integrated, not counted again. No frontend deploy
+or hosted migration; production1507fff synthetic journey verified earlier today.
+Weekly Ponytail/Thermo audit resolved duplicate SQL/orchestration; no remaining
+structural blocker found in this slice. No quota failure or paid resources.
+Next: server status/outcome/reassignment/event-close commands, then actual OAuth,
+account isolation and transactional team sync. PWA/storage/update safety, ORDS
+export, close checklist, device/load/clean-checkout/pilot/release gates remain.
+Day6 overlap interruption used Day7 recovery time; January5 deadline unchanged.
+Final merge evidence remains locally modified for the next meaningful commit.
+
+December 1 completed-day recovery: verified PR22 merge and retained daily target5/three source commits. Security PR23 upgrades only dev transitive cross-spawn7.0.6 to7.1.2, fixing Windows command/argument injection. Reviewed full lock diff, ESLint-only dependency path, registry integrity, published source and prepare:husky lifecycle metadata. No structural findings; no application code or hosted changes. Exact-head1fe6d50 required Linux CI46634982210 passed install/check/domain/build/DB/real REST/all-three-engine demo tests; normally SHA-bound squash merged686230c9002146b721bb77935a58d91d62bcffa3. Main safely fast-forwarded preserving dirty evidence; committed tree identical to reviewed head. Post-merge npm ci reports zero advisories;11 domain tests/build pass. Initial check caught new checkpoint formatting; correcting then repeating. Windows behavior untested. PR24/19/2 checks red; green PR20/1 are routine upgrades without established necessary fix and deferred. PR12 unchanged placeholder with no checks. No new implementation target, padding commit or deployment; checkpoint/status evidence retained for next meaningful work. Next server workflow commands then OAuth/team sync; remaining v1 scope and January5 deadline unchanged.
+
+2 December — Day 8, build/team-workflow. Retained previous final evidence and
+verified stale writer PID absent before atomic lock acquisition. Daily random
+target five. Open PR triage: #24/#2 red, #12 placeholder/no checks; #20/#19/#1
+green routine upgrades with no established required fix, deferred.
+Added additive local-only case workflow migration: assigned repairer wait/resume,
+coordinator reassignment/unassignment to current members, coordinator closure with
+explicit repaired/repairable/end-of-life outcome. Uses existing event lock,
+hashed receipt, version conflict and feed transaction. Closed cases cannot reopen
+or reassign; append-only context notes remain possible while event is open.
+Working-tree check, eleven domain tests, build and SQL/race regressions pass.
+No frontend deployment or hosted migration. Next: expanded outcome/revocation
+regressions and real browser lost responses/concurrent workflow tests; strict
+review, required CI. OAuth/team storage/sync remain the critical path; event close,
+PWA/ORDS/device/load/pilot/release acceptance and January5 deadline unchanged.
