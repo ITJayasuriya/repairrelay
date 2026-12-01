@@ -1,22 +1,28 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-30",
+  "local_date": "2026-12-01",
   "state": "in_progress",
-  "planned_daily_goal": "Day 6: server repair command idempotency, atomic tickets and claims, event cursor and tombstones",
+  "planned_daily_goal": "Resume unfinished repair command backend: reconcile tests, verify database/browser races and required CI",
   "commit_target": 5,
-  "completed_unit_ids": ["repair-command-sql-contract"],
+  "completed_unit_ids": ["command-race-rest-regressions"],
   "actual_commit_shas": [],
   "branch": "build/team-commands",
   "open_pr": null,
-  "last_tested_sha": "58ce0d3ebb4a2d8eda8fe123d1f14ed76b584c4a",
+  "last_tested_sha": "fed8a956f1bc7a9a2871cc8d394ad3ac6f6a5ea4",
   "actual_test_results": [
-    "Local SQL membership and repair-command assertions passed",
-    "Two existing membership/create concurrency tests passed"
+    "check, 11 domain tests and build passed",
+    "consolidated SQL assertions, six DB races and four Chromium REST contracts passed; demo suite running"
   ],
-  "next_action": "Test real local REST browser retry and concurrent claim; review and run required CI",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Finish demo regression, commit reconciled contract coverage, implement consistent initial event snapshot then final review/CI",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "scripts/test-command-browser.mjs",
+    "scripts/test-command-races.mjs",
+    "scripts/test-db.sh"
+  ],
   "blocker": null,
-  "updated_at": "2026-11-30T14:12:02.268014+00:00",
+  "updated_at": "2026-12-01T11:07:56.660572+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

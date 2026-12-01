@@ -201,3 +201,26 @@ bounded ordered pull. SQL regression suite passes, including cross-event reads,
 revocation, direct-write denial, malformed payloads, stale claims and closed events.
 No hosted migration or frontend behavior change. Next: actual browser/local REST
 lost-response and concurrent-claim tests, strict review and required CI.
+
+Day 6 interrupted by concurrent checkout writes. This run committed fed8a95
+(command RPC/feed/schema plus SQL tests); broad staging inadvertently included
+another writer’s duplicate repair_commands.sql, preserved intact. Check, eleven
+domain tests, build, repair-commands.sql and prior membership races passed before
+commit; the duplicate SQL file and new browser script were not verified by this
+run. Browser contract test could not start because local auth was stopped; other
+new race-script/test-runner edits appeared concurrently. Stopped under single-
+writer rule; no PR, merge, hosted mutation or deployment. Own new browser script
+remains intact for reconciliation; local REST credential fixture needs completion.
+Daily target five retained, one actual commit; day is NOT completed. Next writer
+must reconcile shared changes and run SQL/race/browser regressions before CI/PR.
+Remaining team operations/auth/persistence/PWA/export/pilot/release scope and
+January 5 deadline unchanged. Own lock released; unrelated keeper left alone.
+
+1 December — Day 7 resumes unfinished Day 6 command backend; target five selected
+once for December 1. No active lock remained. Restored only local migrations after
+the interrupted reset. Both prior SQL suites and six database races passed; real
+Chromium REST lost intake/note responses, concurrent claims, offline/reconnect,
+pagination and held-transaction commit ordering passed. Consolidating duplicate
+SQL assertions while retaining claim-retry/receipt checks; DB race retains cursor
+ordering coverage. Adding browser contract to required CI. No hosted mutations.
+Next: full regressions, weekly project review, reviewed-head PR/CI integration.

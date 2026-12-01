@@ -41,7 +41,8 @@ select pg_temp.rejects($q$select pg_temp.command('create','{"category":"Lamp","f
 select pg_temp.rejects($q$select pg_temp.command('note','{"body":"not assigned"}')$q$,'42501');
 select pg_temp.rejects($q$select pg_temp.command('archive')$q$,'42501');
 select pg_temp.ok(pg_temp.command('claim','{}',0)->>'status'='conflict','stale claim returns current snapshot');
-select pg_temp.ok(pg_temp.command('claim')->'case'->>'assigned_to'=auth.uid()::text,'claim authoritatively assigns caller');
+select pg_temp.ok(pg_temp.command('claim','{}',1,'44000000-0000-0000-0000-000000000003')->'case'->>'assigned_to'=auth.uid()::text,'claim authoritatively assigns caller');
+select pg_temp.ok(pg_temp.command('claim','{}',1,'44000000-0000-0000-0000-000000000003')->'case'->>'version'='2','lost claim response returns original version');
 select pg_temp.ok(pg_temp.command('note','{"body":"First"}',0,'44000000-0000-0000-0000-000000000002')->>'seq'='3','append note permits old base without overwriting fields');
 select pg_temp.ok(pg_temp.command('note','{"body":"First"}',0,'44000000-0000-0000-0000-000000000002')->>'seq'='3','lost note response returns same receipt');
 select pg_temp.rejects($q$select pg_temp.command('note','{"body":"Changed"}',0,'44000000-0000-0000-0000-000000000002')$q$,'22023');
@@ -77,4 +78,6 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub','11000000-0000-0000-0000-000000000001',true);
 select pg_temp.ok(pg_temp.command('create','{"category":"Lamp","fault":"Dark"}',0,'44000000-0000-0000-0000-000000000001')->>'seq'='1','closed event still returns authorized prior receipt');
 select pg_temp.rejects($q$select pg_temp.command('create','{"category":"Lamp","fault":"Dark"}',0)$q$,'55000');
+reset role;
+select pg_temp.ok((select count(*)=4 from public.applied_commands where event_id='22000000-0000-0000-0000-000000000001'),'only committed mutations have receipts');
 rollback;
