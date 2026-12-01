@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-01",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Resume unfinished repair command backend: reconcile tests, verify database/browser races and required CI",
   "commit_target": 5,
   "completed_unit_ids": [
@@ -9,25 +9,24 @@
     "consistent-event-bootstrap",
     "weekly-source-review"
   ],
-  "actual_commit_shas": ["345a690"],
+  "actual_commit_shas": [
+    "345a690bfcf37af2b3958323f6c785f4783c3037",
+    "7ccde665c78d97168bc4407fa6d937bd4af23d3b"
+  ],
   "branch": "build/team-commands",
-  "open_pr": null,
-  "last_tested_sha": "fed8a956f1bc7a9a2871cc8d394ad3ac6f6a5ea4",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
+  "last_tested_sha": "7ccde665c78d97168bc4407fa6d937bd4af23d3b",
   "actual_test_results": [
     "check, eleven domain tests and build passed",
     "32 Chromium/WebKit demo tests passed",
-    "consolidated SQL, six real DB races and five Chromium REST contracts passed"
+    "89 SQL assertions and six DB races passed",
+    "five real Chromium REST contracts passed including bootstrap",
+    "production 1507fff intake/claim/note/reload passed"
   ],
-  "next_action": "Retest final bootstrap race assertion then commit; push one PR and await required Linux CI at reviewed head",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "scripts/test-command-browser.mjs",
-    "scripts/test-command-races.mjs",
-    "scripts/test-db.sh"
-  ],
+  "next_action": "Required Linux quality CI on PR22 must pass at reviewed head; recheck head and merge normally, then verify merge tree. No frontend deployment/hosted migration for backend-only work.",
+  "dirty_files": [],
   "blocker": null,
-  "updated_at": "2026-12-01T11:09:48.172314+00:00",
+  "updated_at": "2026-12-01T11:11:11.807124+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

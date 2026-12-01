@@ -234,3 +234,13 @@ SQL increment. Weekly source review found no file over 353 lines, no new shared
 UI branches or generic layers; removed overlapping SQL suite and duplicate browser
 transaction orchestration. Team UI/auth/PWA/export still form the critical path.
 Day 6 lost implementation time carried into Day 7; January 5 unchanged.
+
+PR #22 opened: https://github.com/ITJayasuriya/repairrelay/pull/22. New December 1
+source commits 345a690 and 7ccde66; retained November 30 fed8a95 counted only on
+its actual date. Local final coverage: 89 SQL assertions, six DB races, five
+Chromium REST contracts, eleven domain tests, check/build; 32 local Chromium/WebKit
+demo regressions unchanged and passing. Production 1507fff intake/claim/note/reload
+verified. Required Linux CI pending; no merge/deployment/hosted migration yet.
+Codex/codex-automation labels are unavailable. Existing dependency PRs lack an
+established required defect/unblock; red checks and placeholder PR #12 not waived.
+Next: exact-head CI/merge verification, then server workflow commands and team auth.
