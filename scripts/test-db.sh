@@ -7,3 +7,4 @@ for test_file in supabase/tests/*.sql; do
   docker exec -i "$container" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 < "$test_file"
 done
 node scripts/test-membership-race.mjs
+node scripts/test-command-races.mjs

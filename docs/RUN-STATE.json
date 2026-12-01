@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-29",
-  "state": "in_progress",
-  "planned_daily_goal": "Day 5: team event membership schema, canonical permissions and disposable database isolation tests",
+  "local_date": "2026-12-01",
+  "state": "awaiting_ci",
+  "planned_daily_goal": "Resume unfinished repair command backend: reconcile tests, verify database/browser races and required CI",
   "commit_target": 5,
   "completed_unit_ids": [
-    "event-membership-schema-and-rls",
-    "database-concurrency-and-ci-contract"
+    "command-race-rest-regressions",
+    "consistent-event-bootstrap",
+    "weekly-source-review"
   ],
   "actual_commit_shas": [
-    "5a5f734a01d00b440be3f7402047b47eaa0d6ffd",
-    "3398791c9f027bed81283c30bbf39c10d0dff843"
+    "345a690bfcf37af2b3958323f6c785f4783c3037",
+    "7ccde665c78d97168bc4407fa6d937bd4af23d3b"
   ],
-  "branch": "build/team-permissions",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/17",
-  "last_tested_sha": "3398791c9f027bed81283c30bbf39c10d0dff843",
+  "branch": "build/team-commands",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
+  "last_tested_sha": "7ccde665c78d97168bc4407fa6d937bd4af23d3b",
   "actual_test_results": [
-    "check passed",
-    "11 domain tests passed",
-    "build passed",
-    "local PostgreSQL authorization assertions passed",
-    "two-connection membership CAS race passed",
-    "32 Chromium/WebKit browser regressions passed"
+    "check, eleven domain tests and build passed",
+    "32 Chromium/WebKit demo tests passed",
+    "89 SQL assertions and six DB races passed",
+    "five real Chromium REST contracts passed including bootstrap",
+    "production 1507fff intake/claim/note/reload passed"
   ],
-  "next_action": "Test corrected randomized fixtures plus concurrent create-event retry, commit and push PR17, then exact-head CI",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Required Linux quality CI on PR22 must pass at reviewed head; recheck head and merge normally, then verify merge tree. No frontend deployment/hosted migration for backend-only work.",
+  "dirty_files": [],
   "blocker": null,
-  "updated_at": "2026-11-28T20:15:43.320778+00:00",
+  "updated_at": "2026-12-01T11:11:11.807124+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -43,12 +43,12 @@
     }
   },
   "ci": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46059910665",
-    "tested_sha": "663fce0a700ea698874c1d0756c4cb084109801a",
-    "result": "quality passed; 11 domain tests and 48 Chromium/Firefox/WebKit tests"
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46185508049",
+    "tested_sha": "58ce0d3ebb4a2d8eda8fe123d1f14ed76b584c4a",
+    "result": "quality passed: 11 domain tests, 30 SQL assertions, two database concurrency tests, 48 Chromium/Firefox/WebKit browser tests"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/16",
-  "merged_sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/17",
+  "merged_sha": "9db5dd45661ea34830aaea3b52d4fe68a6634952",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",

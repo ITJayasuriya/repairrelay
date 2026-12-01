@@ -1,0 +1,239 @@
+import assert from "node:assert/strict";
+import { createHmac, randomUUID } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
+import { chromium } from "@playwright/test";
+
+// Fixed disposable local stack only. Credentials remain in memory, never output.
+const docker = (args, input) =>
+  execFileSync("docker", args, {
+    input,
+    encoding: "utf8",
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+const sql = (input) =>
+  docker(
+    [
+      "exec",
+      "-i",
+      "supabase_db_repairrelay",
+      "psql",
+      "-X",
+      "-qAt",
+      "-U",
+      "postgres",
+      "-d",
+      "postgres",
+      "-v",
+      "ON_ERROR_STOP=1",
+    ],
+    input,
+  ).trim();
+const secret = docker([
+  "exec",
+  "supabase_auth_repairrelay",
+  "printenv",
+  "GOTRUE_JWT_SECRET",
+]).trim();
+const local = JSON.parse(
+  execFileSync("npx", ["supabase", "status", "-o", "json"], {
+    encoding: "utf8",
+    stdio: ["pipe", "pipe", "pipe"],
+  }),
+);
+assert.equal(local.API_URL, "http://127.0.0.1:54321");
+const token = (actor) => {
+  const encode = (value) =>
+    Buffer.from(JSON.stringify(value)).toString("base64url");
+  const body = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: actor, role: "authenticated", aud: "authenticated", exp: Math.floor(Date.now() / 1000) + 600 })}`;
+  return `${body}.${createHmac("sha256", secret).update(body).digest("base64url")}`;
+};
+const actors = [randomUUID(), randomUUID(), randomUUID()];
+const event = randomUUID();
+const caseId = randomUUID();
+const createId = randomUUID();
+const server = createServer((_, res) => {
+  res.setHeader("Content-Type", "text/html");
+  res.end("<title>Local command contract</title>");
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+let browser;
+// Fail before creating fixtures if migrations or the local REST key are missing.
+assert.ok(local.ANON_KEY);
+sql("select 1 from public.event_changes limit 0;");
+try {
+  sql(
+    `insert into auth.users(id) values ${actors.map((id) => `('${id}')`).join(",")};`,
+  );
+  browser = await chromium.launch();
+  const contexts = await Promise.all(actors.map(() => browser.newContext()));
+  const pages = await Promise.all(contexts.map((c) => c.newPage()));
+  await Promise.all(
+    pages.map((p) => p.goto(`http://127.0.0.1:${server.address().port}`)),
+  );
+  const rpc = (index, name, args) =>
+    pages[index].evaluate(
+      async ({ url, key, access, name, args }) => {
+        try {
+          const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
+            method: "POST",
+            headers: {
+              apikey: key,
+              Authorization: `Bearer ${access}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(args),
+            signal: AbortSignal.timeout(10000),
+          });
+          return { http: response.status, data: await response.json() };
+        } catch {
+          return { http: 0 };
+        }
+      },
+      {
+        url: local.API_URL,
+        key: local.ANON_KEY,
+        access: token(actors[index]),
+        name,
+        args,
+      },
+    );
+  const applied = (result) => {
+    assert.equal(result.http, 200);
+    assert.equal(result.data.status, "applied");
+    return result.data;
+  };
+  assert.equal(
+    (
+      await rpc(0, "create_event", {
+        p_event_id: event,
+        p_title: "Synthetic browser race",
+        p_event_date: "2026-11-30",
+        p_timezone: "UTC",
+      })
+    ).http,
+    200,
+  );
+  for (let i = 1; i < 3; i++)
+    assert.equal(
+      (
+        await rpc(0, "set_event_member", {
+          p_event_id: event,
+          p_user_id: actors[i],
+          p_expected_version: i - 1,
+          p_role: "repairer",
+        })
+      ).http,
+      200,
+    );
+  const command = (kind, id, base, payload = {}) => ({
+    p_event_id: event,
+    p_command_id: id,
+    p_case_id: caseId,
+    p_base_version: base,
+    p_kind: kind,
+    p_payload: payload,
+  });
+  const intake = command("create", createId, 0, {
+    category: "Lamp",
+    fault: "Synthetic no light",
+  });
+  // Let the real server commit, then lose the response before it reaches the page.
+  await pages[0].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  assert.equal((await rpc(0, "apply_repair_command", intake)).http, 0);
+  const created = applied(await rpc(0, "apply_repair_command", intake));
+  assert.equal(created.case.ticket_no, 1);
+  assert.equal(
+    sql(`select next_ticket_no from public.events where id='${event}'`),
+    "2",
+  );
+  console.log(
+    "PASS: browser lost intake response retries to one canonical ticket",
+  );
+  const claims = await Promise.all(
+    [1, 2].map((i) =>
+      rpc(i, "apply_repair_command", command("claim", randomUUID(), 1)),
+    ),
+  );
+  assert.ok(claims.every((r) => r.http === 200));
+  assert.deepEqual(claims.map((r) => r.data.status).sort(), [
+    "applied",
+    "conflict",
+  ]);
+  const winner = claims[0].data.status === "applied" ? 1 : 2;
+  const owner = claims[winner - 1].data.case.assigned_to;
+  assert.equal(owner, actors[winner]);
+  assert.equal(
+    claims.find((r) => r.data.status === "conflict").data.case.assigned_to,
+    owner,
+  );
+  console.log("PASS: simultaneous browser claims confirm exactly one owner");
+  const note = command("note", randomUUID(), 2, {
+    body: "Synthetic offline diagnosis",
+  });
+  await contexts[winner].setOffline(true);
+  assert.equal((await rpc(winner, "apply_repair_command", note)).http, 0);
+  assert.equal(
+    sql(`select count(*) from public.case_notes where event_id='${event}'`),
+    "0",
+  );
+  await contexts[winner].setOffline(false);
+  await pages[winner].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  assert.equal((await rpc(winner, "apply_repair_command", note)).http, 0);
+  assert.equal(applied(await rpc(winner, "apply_repair_command", note)).seq, 3);
+  assert.equal(
+    sql(`select count(*) from public.case_notes where event_id='${event}'`),
+    "1",
+  );
+  console.log(
+    "PASS: browser offline/reconnect and lost note acknowledgment preserve one note",
+  );
+  const snapshot = await rpc(winner, "bootstrap_repair_event", {
+    p_event_id: event,
+  });
+  assert.equal(snapshot.http, 200);
+  assert.equal(snapshot.data.role, "repairer");
+  assert.equal(snapshot.data.cursor, 3);
+  assert.equal(snapshot.data.cases[0].assigned_to, owner);
+  assert.equal(snapshot.data.notes.length, 1);
+  console.log(
+    "PASS: real REST bootstrap returns canonical cases, notes and cursor",
+  );
+  const feed = await rpc(winner, "pull_repair_changes", {
+    p_event_id: event,
+    p_after: 0,
+    p_limit: 2,
+  });
+  assert.equal(feed.data.cursor, 2);
+  const tail = await rpc(winner, "pull_repair_changes", {
+    p_event_id: event,
+    p_after: feed.data.cursor,
+  });
+  assert.deepEqual(
+    tail.data.changes.map((c) => c.seq),
+    [3],
+  );
+  console.log(
+    "PASS: real REST paginated feed includes committed claim and note",
+  );
+} finally {
+  await browser?.close();
+  await new Promise((resolve) => server.close(resolve));
+  sql(
+    `begin;delete from public.event_changes where event_id='${event}';delete from public.applied_commands where event_id='${event}';delete from public.case_notes where event_id='${event}';delete from public.repair_cases where event_id='${event}';delete from public.event_members where event_id='${event}';delete from public.events where id='${event}';delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+  );
+}

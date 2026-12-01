@@ -175,3 +175,72 @@ PR #17 opened at 3398791; initial CI running. Final diff review found the intend
 random fixture edit had not matched formatted source; corrected it and added a
 concurrent create-event retry regression (same UUID, one stored event) before
 merge. Next: retest and push corrected head, then required CI at that head.
+
+Day 5 completed 2026-11-28T20:26:26.390689+00:00. PR #17 reviewed head 58ce0d3 passed required
+Linux CI46185508049: check,11 domain tests,build,30 SQL authorization assertions,
+concurrent creation retry/membership races and48 Chromium/Firefox/WebKit tests.
+Normal SHA-bound squash merge9db5dd45661ea34830aaea3b52d4fe68a6634952 verified;
+local main fast-forwarded and its tree is identical to the tested PR head.
+Three substantive commits5a5f734/3398791/58ce0d3 against retained target five;
+no padding. Codex/codex-automation labels unavailable. Existing production
+1507fff intake,simulated claim,note and reload persistence verified in Chromium.
+No frontend deployment or hosted migration for this local-tested backend slice.
+No quota-related lost time. Initial sandbox/SQL fixture failures were resolved.
+Ponytail/Thermo review removed duplicate ownership and rejected a role-only stale
+guard; no new dependencies or structural review blockers remain.
+Final checkpoint/status evidence stays locally modified for next meaningful work.
+Next: repair command hash idempotency,atomic ticket/claim,event-lock cursor and
+tombstones; then real browser team auth and sync. Team UI/PWA/ORDS/pilot/release
+scope remains incomplete; January5 deadline unchanged. Same-day recovery should
+triage necessary ready PRs only. Own writer lock released after final checkpoint.
+
+30 November — Day 6 in progress; random daily target five. Added local-only
+repair command migration: hashed immutable receipts, event-locked ticket allocation,
+claim compare/version guard, authorized immutable notes, archive tombstones and
+bounded ordered pull. SQL regression suite passes, including cross-event reads,
+revocation, direct-write denial, malformed payloads, stale claims and closed events.
+No hosted migration or frontend behavior change. Next: actual browser/local REST
+lost-response and concurrent-claim tests, strict review and required CI.
+
+Day 6 interrupted by concurrent checkout writes. This run committed fed8a95
+(command RPC/feed/schema plus SQL tests); broad staging inadvertently included
+another writer’s duplicate repair_commands.sql, preserved intact. Check, eleven
+domain tests, build, repair-commands.sql and prior membership races passed before
+commit; the duplicate SQL file and new browser script were not verified by this
+run. Browser contract test could not start because local auth was stopped; other
+new race-script/test-runner edits appeared concurrently. Stopped under single-
+writer rule; no PR, merge, hosted mutation or deployment. Own new browser script
+remains intact for reconciliation; local REST credential fixture needs completion.
+Daily target five retained, one actual commit; day is NOT completed. Next writer
+must reconcile shared changes and run SQL/race/browser regressions before CI/PR.
+Remaining team operations/auth/persistence/PWA/export/pilot/release scope and
+January 5 deadline unchanged. Own lock released; unrelated keeper left alone.
+
+1 December — Day 7 resumes unfinished Day 6 command backend; target five selected
+once for December 1. No active lock remained. Restored only local migrations after
+the interrupted reset. Both prior SQL suites and six database races passed; real
+Chromium REST lost intake/note responses, concurrent claims, offline/reconnect,
+pagination and held-transaction commit ordering passed. Consolidating duplicate
+SQL assertions while retaining claim-retry/receipt checks; DB race retains cursor
+ordering coverage. Adding browser contract to required CI. No hosted mutations.
+Next: full regressions, weekly project review, reviewed-head PR/CI integration.
+
+Day 7 bootstrap increment: authorized initial event/cases/notes/cursor are read
+on one statement snapshot. Archived cases and their notes are excluded; the
+archive cursor remains. Local SQL access/empty/archive tests, held-transaction
+snapshot assertions and Chromium REST bootstrap passed. All 32 Chromium/WebKit
+demo regressions, check, eleven domain tests and build passed before this additive
+SQL increment. Weekly source review found no file over 353 lines, no new shared
+UI branches or generic layers; removed overlapping SQL suite and duplicate browser
+transaction orchestration. Team UI/auth/PWA/export still form the critical path.
+Day 6 lost implementation time carried into Day 7; January 5 unchanged.
+
+PR #22 opened: https://github.com/ITJayasuriya/repairrelay/pull/22. New December 1
+source commits 345a690 and 7ccde66; retained November 30 fed8a95 counted only on
+its actual date. Local final coverage: 89 SQL assertions, six DB races, five
+Chromium REST contracts, eleven domain tests, check/build; 32 local Chromium/WebKit
+demo regressions unchanged and passing. Production 1507fff intake/claim/note/reload
+verified. Required Linux CI pending; no merge/deployment/hosted migration yet.
+Codex/codex-automation labels are unavailable. Existing dependency PRs lack an
+established required defect/unblock; red checks and placeholder PR #12 not waived.
+Next: exact-head CI/merge verification, then server workflow commands and team auth.

@@ -80,4 +80,16 @@ and requires no hosted credentials. Never substitute a linked/hosted reset.
 The race uses random synthetic identities and removes them in a finally block.
 No pgTAP or extra package is needed; a failed SQL assertion exits nonzero.
 CI starts its own disposable stack and runs the same tests before browser tests.
-These tests cover membership only, not repair command races or team browser sync.
+Command assertions also cover cross-event isolation, direct-write denial, payload
+hashes, ticket allocation, claims, immutable notes, closure, revocation and archive
+tombstones. Six independent-connection races cover event retry/membership and
+repair create/claim/note/commit-order integrity.
+
+After `npx playwright install chromium`, run `npm run test:db:browser` against the
+same disposable stack. It creates random synthetic users, signs short-lived local
+JWTs in memory and uses real browser fetch through local REST. It verifies a lost
+create response, simultaneous claims from independent contexts, offline/reconnect,
+a lost note response and paginated pull. No hosted URL/credential is accepted;
+credentials are never printed or persisted. The fixture bypasses OAuth deliberately:
+this tests the RPC contract, not login, account switching or the unbuilt team UI.
+Required Linux CI runs this Chromium contract plus the demo in all three engines.
