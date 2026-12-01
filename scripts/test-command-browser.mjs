@@ -202,6 +202,17 @@ try {
   console.log(
     "PASS: browser offline/reconnect and lost note acknowledgment preserve one note",
   );
+  const snapshot = await rpc(winner, "bootstrap_repair_event", {
+    p_event_id: event,
+  });
+  assert.equal(snapshot.http, 200);
+  assert.equal(snapshot.data.role, "repairer");
+  assert.equal(snapshot.data.cursor, 3);
+  assert.equal(snapshot.data.cases[0].assigned_to, owner);
+  assert.equal(snapshot.data.notes.length, 1);
+  console.log(
+    "PASS: real REST bootstrap returns canonical cases, notes and cursor",
+  );
   const feed = await rpc(winner, "pull_repair_changes", {
     p_event_id: event,
     p_after: 0,

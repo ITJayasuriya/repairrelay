@@ -140,6 +140,17 @@ try {
     );
     assert.equal(visible.cursor, 3);
     assert.deepEqual(visible.changes, []);
+    const snapshot = JSON.parse(
+      sql(
+        `begin; ${auth(owner)} select public.bootstrap_repair_event('${event}'); commit;`,
+      )
+        .split("\n")
+        .at(-1),
+    );
+    assert.equal(snapshot.cursor, 3);
+    assert.equal(snapshot.cases.length, 1);
+    assert.equal(snapshot.cases[0].version, 3);
+    assert.equal(snapshot.notes.length, 1);
     const second = concurrent(
       command(owner, randomUUID(), cases[0], "archive", 3),
     );
@@ -158,6 +169,20 @@ try {
       [4, 5],
     );
     assert.equal(feed.cursor, 5);
+    const finalSnapshot = JSON.parse(
+      sql(
+        `begin; ${auth(owner)} select public.bootstrap_repair_event('${event}'); commit;`,
+      )
+        .split("\n")
+        .at(-1),
+    );
+    assert.equal(finalSnapshot.cursor, 5);
+    assert.deepEqual(
+      finalSnapshot.cases.map((c) => c.id),
+      [cases[1]],
+    );
+    assert.deepEqual(finalSnapshot.notes, []);
+
     assert.equal(feed.changes[1].data.tombstone, true);
     assert.equal(
       sql(

@@ -224,3 +224,13 @@ pagination and held-transaction commit ordering passed. Consolidating duplicate
 SQL assertions while retaining claim-retry/receipt checks; DB race retains cursor
 ordering coverage. Adding browser contract to required CI. No hosted mutations.
 Next: full regressions, weekly project review, reviewed-head PR/CI integration.
+
+Day 7 bootstrap increment: authorized initial event/cases/notes/cursor are read
+on one statement snapshot. Archived cases and their notes are excluded; the
+archive cursor remains. Local SQL access/empty/archive tests, held-transaction
+snapshot assertions and Chromium REST bootstrap passed. All 32 Chromium/WebKit
+demo regressions, check, eleven domain tests and build passed before this additive
+SQL increment. Weekly source review found no file over 353 lines, no new shared
+UI branches or generic layers; removed overlapping SQL suite and duplicate browser
+transaction orchestration. Team UI/auth/PWA/export still form the critical path.
+Day 6 lost implementation time carried into Day 7; January 5 unchanged.
