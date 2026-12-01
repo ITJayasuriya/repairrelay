@@ -230,6 +230,94 @@ try {
   console.log(
     "PASS: real REST paginated feed includes committed claim and note",
   );
+  // Two separate browser contexts compete at the same reviewed version.
+  const edits = await Promise.all([
+    rpc(
+      winner,
+      "apply_repair_command",
+      command("status", randomUUID(), 3, {
+        status: "waiting-for-part",
+      }),
+    ),
+    rpc(
+      0,
+      "apply_repair_command",
+      command("reassign", randomUUID(), 3, {
+        assigned_to: actors[winner === 1 ? 2 : 1],
+      }),
+    ),
+  ]);
+  assert.ok(edits.every((r) => r.http === 200));
+  assert.deepEqual(edits.map((r) => r.data.status).sort(), [
+    "applied",
+    "conflict",
+  ]);
+  assert.equal(
+    edits.find((r) => r.data.status === "conflict").data.case.version,
+    4,
+  );
+  assert.equal(
+    sql(`select version from public.repair_cases where id='${caseId}'`),
+    "4",
+  );
+  console.log(
+    "PASS: competing browser status/reassignment preserves one edit and returns conflict",
+  );
+  const reassignment = command("reassign", randomUUID(), 4, {
+    assigned_to: actors[0],
+  });
+  await pages[0].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  assert.equal((await rpc(0, "apply_repair_command", reassignment)).http, 0);
+  assert.equal(
+    applied(await rpc(0, "apply_repair_command", reassignment)).case.version,
+    5,
+  );
+  const denied = await rpc(
+    winner,
+    "apply_repair_command",
+    command("status", randomUUID(), 5, { status: "in-progress" }),
+  );
+  assert.equal(denied.http, 403);
+  assert.equal(denied.data.message, "case_permission_denied");
+  console.log(
+    "PASS: lost reassignment response retries once; previous assignee loses write permission",
+  );
+  const closure = command("close", randomUUID(), 5, { outcome: "repairable" });
+  await pages[0].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  assert.equal((await rpc(0, "apply_repair_command", closure)).http, 0);
+  const closed = applied(await rpc(0, "apply_repair_command", closure));
+  assert.equal(closed.case.status, "completed");
+  assert.equal(closed.case.outcome, "repairable");
+  assert.equal(closed.case.version, 6);
+  const final = await rpc(0, "bootstrap_repair_event", { p_event_id: event });
+  assert.equal(final.data.cursor, 6);
+  assert.equal(final.data.cases[0].outcome, "repairable");
+  const changes = await rpc(0, "pull_repair_changes", {
+    p_event_id: event,
+    p_after: 3,
+  });
+  assert.deepEqual(
+    changes.data.changes.map((c) => c.seq),
+    [4, 5, 6],
+  );
+  assert.equal(changes.data.changes.at(-1).data.case.outcome, "repairable");
+  console.log(
+    "PASS: lost outcome response retries once; bootstrap/feed retain explicit outcome",
+  );
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

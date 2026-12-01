@@ -5,18 +5,18 @@
   "planned_daily_goal": "Server-authorized case status, outcomes and reassignment with real database regression coverage",
   "commit_target": 5,
   "completed_unit_ids": ["server-case-workflow"],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["ffde9227280045b6419eef0b4748ae048069ea08"],
   "branch": "build/team-workflow",
   "open_pr": null,
-  "last_tested_sha": "9da8b2e3ea051f942be661dac548376f9af0a320",
+  "last_tested_sha": "ffde922",
   "actual_test_results": [
     "check,11 domain tests,build passed",
     "SQL and six existing DB races passed before expanded workflow regressions"
   ],
-  "next_action": "Verify expanded workflow SQL; commit migration then real REST workflow races",
+  "next_action": "Commit verified REST workflow tests, then implement event-close server gate and regressions",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-01T19:56:30.140585+00:00",
+  "updated_at": "2026-12-01T19:58:02.860333+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

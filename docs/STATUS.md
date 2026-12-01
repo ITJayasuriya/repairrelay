@@ -277,3 +277,9 @@ No frontend deployment or hosted migration. Next: expanded outcome/revocation
 regressions and real browser lost responses/concurrent workflow tests; strict
 review, required CI. OAuth/team storage/sync remain the critical path; event close,
 PWA/ORDS/device/load/pilot/release acceptance and January5 deadline unchanged.
+
+Day8 workflow verification: ffde922 plus REST test working tree passes 134 SQL
+assertions and six existing DB races; eight Chromium real REST contracts include
+competing status/reassignment, lost reassignment/outcome responses and immediate
+former-assignee denial. Check, eleven domain tests and build pass. Next: commit
+REST coverage, add event-close server gate before team client integration.
