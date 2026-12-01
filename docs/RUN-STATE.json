@@ -4,19 +4,29 @@
   "state": "in_progress",
   "planned_daily_goal": "Server-authorized case status, outcomes and reassignment with real database regression coverage",
   "commit_target": 5,
-  "completed_unit_ids": ["server-case-workflow"],
-  "actual_commit_shas": ["ffde9227280045b6419eef0b4748ae048069ea08"],
+  "completed_unit_ids": [
+    "server-case-workflow",
+    "real-rest-workflow-races",
+    "server-event-close"
+  ],
+  "actual_commit_shas": [
+    "ffde9227280045b6419eef0b4748ae048069ea08",
+    "99d13a7cdf418aeb7006c5e0326854f27cfa23ed"
+  ],
   "branch": "build/team-workflow",
   "open_pr": null,
   "last_tested_sha": "ffde922",
   "actual_test_results": [
+    "156 SQL assertions and six DB races passed",
+    "nine real Chromium REST contracts passed",
     "check,11 domain tests,build passed",
-    "SQL and six existing DB races passed before expanded workflow regressions"
+    "32 local Chromium/WebKit demo tests passed before backend-only event closure increment",
+    "production1507fff intake/claim/note/reload passed"
   ],
-  "next_action": "Commit verified REST workflow tests, then implement event-close server gate and regressions",
+  "next_action": "Review final SQL/grants/contracts; commit event-close and publish PR for required CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-01T19:58:02.860333+00:00",
+  "updated_at": "2026-12-01T20:01:07.198178+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

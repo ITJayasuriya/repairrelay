@@ -247,21 +247,27 @@ try {
       }),
     ),
   ]);
-  assert.ok(edits.every((r) => r.http === 200));
-  assert.deepEqual(edits.map((r) => r.data.status).sort(), [
-    "applied",
-    "conflict",
-  ]);
   assert.equal(
-    edits.find((r) => r.data.status === "conflict").data.case.version,
-    4,
+    edits.filter((r) => r.http === 200 && r.data.status === "applied").length,
+    1,
   );
+  const rejectedEdit = edits.find((r) => r.data.status !== "applied");
+  if (rejectedEdit.http === 403) {
+    // Reassignment committed first: the former assignee has no mutation authority.
+    assert.equal(rejectedEdit, edits[0]);
+    assert.equal(rejectedEdit.data.message, "case_permission_denied");
+    assert.equal(edits[1].data.case.assigned_to, actors[winner === 1 ? 2 : 1]);
+  } else {
+    assert.equal(rejectedEdit.http, 200);
+    assert.equal(rejectedEdit.data.status, "conflict");
+    assert.equal(rejectedEdit.data.case.version, 4);
+  }
   assert.equal(
     sql(`select version from public.repair_cases where id='${caseId}'`),
     "4",
   );
   console.log(
-    "PASS: competing browser status/reassignment preserves one edit and returns conflict",
+    "PASS: competing browser status/reassignment preserves one edit and rejects stale or unauthorized intent",
   );
   const reassignment = command("reassign", randomUUID(), 4, {
     assigned_to: actors[0],
@@ -317,6 +323,44 @@ try {
   assert.equal(changes.data.changes.at(-1).data.case.outcome, "repairable");
   console.log(
     "PASS: lost outcome response retries once; bootstrap/feed retain explicit outcome",
+  );
+  const closeEvent = {
+    p_event_id: event,
+    p_command_id: randomUUID(),
+    p_expected_change_seq: 6,
+    p_expected_membership_version: 2,
+  };
+  await pages[0].route(
+    "**/rpc/close_repair_event",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  const closeRetries = await Promise.all([
+    rpc(0, "close_repair_event", closeEvent),
+    rpc(0, "close_repair_event", closeEvent),
+  ]);
+  assert.deepEqual(closeRetries.map((r) => r.http).sort(), [0, 200]);
+  const eventClosed = applied(await rpc(0, "close_repair_event", closeEvent));
+  assert.equal(eventClosed.seq, 7);
+  assert.equal(eventClosed.event.status, "closed");
+  const late = await rpc(
+    0,
+    "apply_repair_command",
+    command("note", randomUUID(), 6, { body: "Late offline work" }),
+  );
+  assert.equal(late.data.message, "event_closed");
+  const end = await rpc(0, "pull_repair_changes", {
+    p_event_id: event,
+    p_after: 6,
+  });
+  assert.equal(end.data.changes.length, 1);
+  assert.equal(end.data.changes[0].kind, "event-close");
+  assert.equal(end.data.changes[0].case_id, null);
+  console.log(
+    "PASS: concurrent close retries and lost response close once; late offline writes rejected",
   );
 } finally {
   await browser?.close();

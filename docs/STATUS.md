@@ -283,3 +283,17 @@ assertions and six existing DB races; eight Chromium real REST contracts include
 competing status/reassignment, lost reassignment/outcome responses and immediate
 former-assignee denial. Check, eleven domain tests and build pass. Next: commit
 REST coverage, add event-close server gate before team client integration.
+
+Day8 event-close increment: coordinator/owner RPC serializes closure against the
+reviewed repair cursor and membership version, rejects unfinished nonarchived
+cases, atomically stores a hashed receipt and event-close feed entry, and rejects
+late writes. Event feed now permits a null case_id only for event-close; clients
+must branch on kind. Local SQL: 156 assertions plus six DB races pass. Nine real
+Chromium REST contracts pass, including concurrent close retries with a lost
+response. Browser workflow race assertion corrected to accept and verify either
+stale conflict or immediate former-assignee permission denial, depending on which
+transaction commits first. Thirty-two Chromium/WebKit regressions passed before
+the backend-only closure increment. Check/eleven domain tests/build pass.
+Production1507fff intake/claim/note/reload verified; initial smoke selector assumed
+Kettle, corrected to actual synthetic fault text. No new deployment/hosted writes.
+Next: strict final review, protocol documentation, required Linux CI and merge.
