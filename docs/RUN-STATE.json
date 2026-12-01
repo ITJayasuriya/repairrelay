@@ -11,7 +11,8 @@
   ],
   "actual_commit_shas": [
     "ffde9227280045b6419eef0b4748ae048069ea08",
-    "99d13a7cdf418aeb7006c5e0326854f27cfa23ed"
+    "99d13a7cdf418aeb7006c5e0326854f27cfa23ed",
+    "a9c1f7fa5f3f401d9db2b54a831da516da45f640"
   ],
   "branch": "build/team-workflow",
   "open_pr": null,
@@ -23,10 +24,14 @@
     "32 local Chromium/WebKit demo tests passed before backend-only event closure increment",
     "production1507fff intake/claim/note/reload passed"
   ],
-  "next_action": "Review final SQL/grants/contracts; commit event-close and publish PR for required CI",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Push reviewed workflow branch and open PR; obtain exact-head required Linux CI",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/decisions/008-team-workflow-review.md"
+  ],
   "blocker": null,
-  "updated_at": "2026-12-01T20:01:07.198178+00:00",
+  "updated_at": "2026-12-01T20:01:21.869222+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

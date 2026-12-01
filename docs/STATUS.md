@@ -297,3 +297,10 @@ the backend-only closure increment. Check/eleven domain tests/build pass.
 Production1507fff intake/claim/note/reload verified; initial smoke selector assumed
 Kettle, corrected to actual synthetic fault text. No new deployment/hosted writes.
 Next: strict final review, protocol documentation, required Linux CI and merge.
+
+Day8 strict self-review recorded in decisions/008-team-workflow-review.md. Kept
+canonical event transaction and direct payload/permission rules; no wrappers or
+new dependencies. Fixed terminal null-outcome constraint and race-test permission
+assumption. Additive outcome/closure feed contracts documented for future client,
+including old receipts and null event entity identity. Three source commits so far:
+ffde922,99d13a7,a9c1f7f. Next: required Linux exact-head CI and normal protected merge.
