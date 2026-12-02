@@ -304,3 +304,29 @@ new dependencies. Fixed terminal null-outcome constraint and race-test permissio
 assumption. Additive outcome/closure feed contracts documented for future client,
 including old receipts and null event entity identity. Three source commits so far:
 ffde922,99d13a7,a9c1f7f. Next: required Linux exact-head CI and normal protected merge.
+
+PR25 https://github.com/ITJayasuriya/repairrelay/pull/25 opened at reviewed
+f6c51f15d9227b1015d64d41f34e56cf0ba7214d; required Linux CI pending. Four coherent
+commits ffde922/99d13a7/a9c1f7f/f6c51f1 against target5; no padding. Codex and
+codex-automation labels unavailable. Initial push auto-review rejected unverified
+destination; read-only Git remote/public repository/scope verification resolved
+it and the retry succeeded. No remaining approval or credential blocker.
+Next: exact-head required CI, normal protected merge and main verification.
+
+Day8 exit checkpoint 2026-12-01T20:03:53.552211+00:00: PR25 exact reviewed head f6c51f1 still has
+required quality in progress (run46733169172). State awaiting_ci, not completed_day.
+No merge/deployment claimed. Four substantive commits vs target5; no padding or
+quota failure. Local final check passes. Preserve dirty final checkpoint/status;
+next existing run finishes CI/merge then OAuth/team persistence. Own lock released.
+
+December2 recovery: PR25 quality46733169172 failed only the Chromium full-outbox
+fixture timeout; SQL/races and nine real REST contracts passed,47/48 demo cases
+passed. Replaced499 sequential setup writes with the existing validated atomic
+backup restore. Real save still verifies499-to500 acceptance,501st rejection,
+identical retry and unchanged500 case/journal counts. No timeout increase or
+retry mask. Local check,11 domain tests,build and32 Chromium/WebKit tests pass;
+full local browser suite9.9s versus17.9s before repair. Ponytail/Thermo review
+keeps the setup in this single test using existing domain/restore APIs; no new
+production abstractions or structural findings. This is the fifth substantive
+daily commit, retaining the original target5. Next exact-head Linux CI/merge;
+no hosted migration or frontend deployment is needed for this backend/test slice.

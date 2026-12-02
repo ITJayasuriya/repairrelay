@@ -1,37 +1,33 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-02",
-  "state": "in_progress",
-  "planned_daily_goal": "Server-authorized case status, outcomes and reassignment with real database regression coverage",
+  "state": "awaiting_ci",
+  "planned_daily_goal": "Server-authorized case workflow and transactional event closure with real database/browser regressions",
   "commit_target": 5,
   "completed_unit_ids": [
     "server-case-workflow",
     "real-rest-workflow-races",
-    "server-event-close"
+    "server-event-close",
+    "ci-outbox-fixture"
   ],
   "actual_commit_shas": [
     "ffde9227280045b6419eef0b4748ae048069ea08",
     "99d13a7cdf418aeb7006c5e0326854f27cfa23ed",
-    "a9c1f7fa5f3f401d9db2b54a831da516da45f640"
+    "a9c1f7fa5f3f401d9db2b54a831da516da45f640",
+    "f6c51f15d9227b1015d64d41f34e56cf0ba7214d"
   ],
   "branch": "build/team-workflow",
-  "open_pr": null,
-  "last_tested_sha": "ffde922",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
+  "last_tested_sha": "f6c51f15d9227b1015d64d41f34e56cf0ba7214d plus outbox-test/checkpoint working tree",
   "actual_test_results": [
-    "156 SQL assertions and six DB races passed",
-    "nine real Chromium REST contracts passed",
-    "check,11 domain tests,build passed",
-    "32 local Chromium/WebKit demo tests passed before backend-only event closure increment",
-    "production1507fff intake/claim/note/reload passed"
+    "check,11 domain tests,build passed on recovery working tree",
+    "32 Chromium/WebKit demo tests passed after fixture repair (9.9s full suite)",
+    "Prior Linux46733169172: SQL/races/9 REST contracts passed;47/48 demo tests passed,500 sequential-save fixture timed out"
   ],
-  "next_action": "Push reviewed workflow branch and open PR; obtain exact-head required Linux CI",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/decisions/008-team-workflow-review.md"
-  ],
+  "next_action": "Push reviewed fifth daily commit for PR25; require green Linux quality at new exact head before SHA-bound normal squash merge and post-merge verification.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-01T20:01:21.869222+00:00",
+  "updated_at": "2026-12-02T16:13:31.569924+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -48,9 +44,9 @@
     }
   },
   "ci": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46634059106",
-    "tested_sha": "9da8b2e3ea051f942be661dac548376f9af0a320",
-    "result": "quality passed: check, 11 domain tests, build, 89 SQL assertions, six DB races, five real Chromium REST contracts, 48 Chromium/Firefox/WebKit demo tests"
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46733169172",
+    "tested_sha": "f6c51f15d9227b1015d64d41f34e56cf0ba7214d",
+    "result": "pending required quality; install/check/unit stages passed, DB/browser not yet finished"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
   "merged_sha": "7dea4c95d57fa1b79b4245c4e308d4d5206bcb9d",
@@ -60,7 +56,7 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December 1 target5, actual3 meaningful commits; November30 fed8a95 integrated but not counted again. Day6 overlap delay consumed Day7 recovery. Remaining v1 mandatory scope unchanged; Jan5 deadline unchanged. No quota failure.",
+  "delivery_notes": "December2 target5 retained, actual4 coherent commits; daily implementation awaits required CI/merge, not completed_day. No padding, quota failure or new deployment. All remaining mandatory v1 scope and Jan5 deadline retained.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
     "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
