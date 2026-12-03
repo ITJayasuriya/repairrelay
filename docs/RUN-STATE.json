@@ -4,20 +4,27 @@
   "state": "in_progress",
   "planned_daily_goal": "Validated team bootstrap/change-feed contracts and account/event-isolated atomic IndexedDB cache",
   "commit_target": 3,
-  "completed_unit_ids": ["team-wire-contracts", "atomic-team-cache"],
-  "actual_commit_shas": ["7037048af917a13dc4c568d1809007ef7e05a080"],
+  "completed_unit_ids": [
+    "team-wire-contracts",
+    "atomic-team-cache",
+    "real-rest-cache-reload"
+  ],
+  "actual_commit_shas": [
+    "7037048af917a13dc4c568d1809007ef7e05a080",
+    "035c2609fb5be88281d09cfca67686b561d8fdbc"
+  ],
   "branch": "build/team-workflow",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
   "last_tested_sha": "7037048af917a13dc4c568d1809007ef7e05a080 plus cache working tree",
   "actual_test_results": [
     "check,14 domain/contract tests,build passed",
     "36 Chromium/WebKit tests passed",
-    "156 SQL assertions,six DB races,nine Chromium REST contracts passed"
+    "156 SQL assertions,six DB races,ten Chromium REST/cache contracts passed"
   ],
-  "next_action": "Commit validated cache and browser tests; connect actual REST fixtures to cache, retest and push existing PR25.",
+  "next_action": "Commit REST-to-cache integration and review; push existing PR25, refresh description, require new-head Linux quality. Merge requires owner approval after auto-review rejection. OAuth/account lifecycle and transactional outbox next.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Auto-review rejected PR25 merge despite scheduled merge authority; owner approval needed before merging.",
-  "updated_at": "2026-12-03T04:54:05.085532+00:00",
+  "updated_at": "2026-12-03T04:55:12.842637+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -34,9 +41,9 @@
     }
   },
   "ci": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/pull/25/checks",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46927050560",
     "tested_sha": "47c5124240532c6a18f412d7ec7f4f31d2069e33",
-    "result": "No new check runs attached at final read; old quality46733169172 failed fixture timeout, now fixed locally."
+    "result": "quality passed on prior head; new cache commits still need CI"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
   "merged_sha": "7dea4c95d57fa1b79b4245c4e308d4d5206bcb9d",
@@ -46,7 +53,7 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December2 target5 retained,actual5 coherent commits. Daily integration remains awaiting_ci,not completed_day. No quota failure,hosted migration or deployment; Jan5 deadline unchanged.",
+  "delivery_notes": "December3 target3 retained; three coherent units implemented. No merge,hosted migration or frontend deployment; full v1 incomplete,Jan5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
     "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",

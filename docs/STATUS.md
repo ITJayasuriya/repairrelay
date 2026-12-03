@@ -367,3 +367,16 @@ and nine real REST contracts pass. Local Firefox remains unrun.
 Ponytail/Thermo review retained one snapshot record per partition, avoided a second
 projection model and fixed membership-version rewind and stale tombstone handling.
 Next: exercise actual REST bootstrap/pages through this cache before PR update.
+
+Day 9 actual REST integration passes: owner bootstrap at cursor3, real workflow
+pages4–6, event-close page7 and full browser reload retain canonical outcome,
+note and closed event. Ten Chromium REST contracts now pass. Review/limits in
+decisions/009-team-cache.md. No team auth/commands UI or envelope performance claim.
+PR triage:1/2 action upgrades and12 placeholders remain unchanged;3 closed,23
+merged previously;24 grouped11 dependency updates requires compatibility/current
+CI review and is not merged opportunistically. PR25 needs current-head CI after
+push plus owner merge approval. Main and hosted deployment remain unchanged.
+Next critical path: OAuth/account lifecycle, team outbox/projection/push/pull and
+conflict UX; PWA/update/storage safety,ORDS export,client close checklist,device/load,
+clean checkout,pilot/release remain. January5 unchanged; missing human validation
+and remaining software scope are explicit. No quota failure encountered.

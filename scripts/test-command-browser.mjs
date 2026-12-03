@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { createServer } from "node:http";
+import { createServer } from "vite";
 import { chromium } from "@playwright/test";
 
 // Fixed disposable local stack only. Credentials remain in memory, never output.
@@ -52,15 +52,14 @@ const actors = [randomUUID(), randomUUID(), randomUUID()];
 const event = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
-const server = createServer((_, res) => {
-  res.setHeader("Content-Type", "text/html");
-  res.end("<title>Local command contract</title>");
-});
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-let browser;
-// Fail before creating fixtures if migrations or the local REST key are missing.
+// Fail before starting a server or creating fixtures if local prerequisites are missing.
 assert.ok(local.ANON_KEY);
 sql("select 1 from public.event_changes limit 0;");
+const server = await createServer({
+  server: { host: "127.0.0.1", port: 0, open: false },
+});
+await server.listen();
+let browser;
 try {
   sql(
     `insert into auth.users(id) values ${actors.map((id) => `('${id}')`).join(",")};`,
@@ -69,7 +68,9 @@ try {
   const contexts = await Promise.all(actors.map(() => browser.newContext()));
   const pages = await Promise.all(contexts.map((c) => c.newPage()));
   await Promise.all(
-    pages.map((p) => p.goto(`http://127.0.0.1:${server.address().port}`)),
+    pages.map((p) =>
+      p.goto(`http://127.0.0.1:${server.httpServer.address().port}`),
+    ),
   );
   const rpc = (index, name, args) =>
     pages[index].evaluate(
@@ -212,6 +213,19 @@ try {
   assert.equal(snapshot.data.notes.length, 1);
   console.log(
     "PASS: real REST bootstrap returns canonical cases, notes and cursor",
+  );
+  const ownerSnapshot = await rpc(0, "bootstrap_repair_event", {
+    p_event_id: event,
+  });
+  assert.equal(ownerSnapshot.http, 200);
+  await pages[0].evaluate(
+    async ({ account, event, snapshot }) => {
+      const { activateTeamAccount, cacheTeamBootstrap } =
+        await import("/src/local/team-cache.ts");
+      const session = await activateTeamAccount(account);
+      await cacheTeamBootstrap(session, event, snapshot);
+    },
+    { account: actors[0], event, snapshot: ownerSnapshot.data },
   );
   const feed = await rpc(winner, "pull_repair_changes", {
     p_event_id: event,
@@ -362,9 +376,37 @@ try {
   console.log(
     "PASS: concurrent close retries and lost response close once; late offline writes rejected",
   );
+  const cached = await pages[0].evaluate(
+    async ({ account, event, changes, closure }) => {
+      const { activateTeamAccount, cacheTeamPage, readTeamEvent } =
+        await import("/src/local/team-cache.ts");
+      const session = await activateTeamAccount(account);
+      await cacheTeamPage(session, event, 3, changes);
+      await cacheTeamPage(session, event, 6, closure);
+      return readTeamEvent(session, event);
+    },
+    { account: actors[0], event, changes: changes.data, closure: end.data },
+  );
+  assert.equal(cached.cursor, 7);
+  assert.equal(cached.event.status, "closed");
+  assert.equal(cached.cases[0].outcome, "repairable");
+  assert.equal(cached.notes.length, 1);
+  await pages[0].reload();
+  const restored = await pages[0].evaluate(
+    async ({ account, event }) => {
+      const { activateTeamAccount, readTeamEvent } =
+        await import("/src/local/team-cache.ts");
+      return readTeamEvent(await activateTeamAccount(account), event);
+    },
+    { account: actors[0], event },
+  );
+  assert.deepEqual(restored, cached);
+  console.log(
+    "PASS: actual REST bootstrap and workflow/closure pages persist atomically through reload",
+  );
 } finally {
   await browser?.close();
-  await new Promise((resolve) => server.close(resolve));
+  await server.close();
   sql(
     `begin;delete from public.event_changes where event_id='${event}';delete from public.applied_commands where event_id='${event}';delete from public.case_notes where event_id='${event}';delete from public.repair_cases where event_id='${event}';delete from public.event_members where event_id='${event}';delete from public.events where id='${event}';delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
