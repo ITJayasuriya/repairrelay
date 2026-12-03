@@ -1,0 +1,157 @@
+import Dexie, { type EntityTable, type Table } from "dexie";
+import { z } from "zod";
+import {
+  parseTeamBootstrap,
+  parseTeamPage,
+  type TeamSnapshot,
+} from "../api/team-contract";
+
+type Session = { accountId: string; generation: string };
+type ActiveAccount = { id: "active"; session: Session | null };
+type CachedEvent = {
+  accountId: string;
+  eventId: string;
+  snapshot: TeamSnapshot;
+};
+
+// Auth wiring must call activateTeamAccount on every identity transition, including logout.
+// This guard prevents stale work across tabs; it is not authentication or encryption.
+export const teamCache = new Dexie("repairrelay-team-cache-v1") as Dexie & {
+  control: EntityTable<ActiveAccount, "id">;
+  events: Table<CachedEvent, [string, string]>;
+};
+teamCache
+  .version(1)
+  .stores({ control: "id", events: "[accountId+eventId], accountId" });
+
+export async function activateTeamAccount(
+  accountId: string | null,
+): Promise<Session | null> {
+  if (accountId !== null) z.uuid().parse(accountId);
+  return teamCache.transaction("rw", teamCache.control, async () => {
+    const current = (await teamCache.control.get("active"))?.session;
+    const session =
+      accountId === null
+        ? null
+        : current?.accountId === accountId
+          ? current
+          : { accountId, generation: crypto.randomUUID() };
+    await teamCache.control.put({ id: "active", session });
+    return session;
+  });
+}
+
+async function requireActive(session: Session) {
+  const current = (await teamCache.control.get("active"))?.session;
+  if (
+    !current ||
+    current.accountId !== session.accountId ||
+    current.generation !== session.generation
+  )
+    throw new Error(
+      "Team account changed. Reopen this event with the current account.",
+    );
+}
+
+export async function readTeamEvent(session: Session, eventId: string) {
+  return teamCache.transaction(
+    "r",
+    teamCache.control,
+    teamCache.events,
+    async () => {
+      await requireActive(session);
+      const row = await teamCache.events.get([session.accountId, eventId]);
+      return row ? parseTeamBootstrap(row.snapshot, eventId) : undefined;
+    },
+  );
+}
+
+export async function cacheTeamBootstrap(
+  session: Session,
+  eventId: string,
+  input: unknown,
+) {
+  const snapshot = parseTeamBootstrap(input, eventId);
+  return teamCache.transaction(
+    "rw",
+    teamCache.control,
+    teamCache.events,
+    async () => {
+      await requireActive(session);
+      const previous = await teamCache.events.get([session.accountId, eventId]);
+      if (
+        previous &&
+        (previous.snapshot.cursor > snapshot.cursor ||
+          previous.snapshot.event.membership_version >
+            snapshot.event.membership_version)
+      )
+        throw new Error("Stale bootstrap would rewind the team cursor.");
+      await teamCache.events.put({
+        accountId: session.accountId,
+        eventId,
+        snapshot,
+      });
+    },
+  );
+}
+
+export async function cacheTeamPage(
+  session: Session,
+  eventId: string,
+  after: number,
+  input: unknown,
+) {
+  const page = parseTeamPage(input, eventId, after);
+  return teamCache.transaction(
+    "rw",
+    teamCache.control,
+    teamCache.events,
+    async () => {
+      await requireActive(session);
+      const row = await teamCache.events.get([session.accountId, eventId]);
+      if (!row || row.snapshot.cursor !== after)
+        throw new Error("Team cursor changed. Pull again.");
+      const snapshot = parseTeamBootstrap(row.snapshot, eventId);
+      const cases = new Map(snapshot.cases.map((c) => [c.id, c]));
+      const notes = new Map(snapshot.notes.map((n) => [n.id, n]));
+      for (const entry of page.changes) {
+        if (entry.kind === "archive") {
+          const previous = cases.get(entry.case_id);
+          if (!previous || previous.version >= entry.data.version)
+            throw new Error("Invalid tombstone version.");
+          cases.delete(entry.case_id);
+          for (const [id, note] of notes)
+            if (note.case_id === entry.case_id) notes.delete(id);
+        } else if (entry.kind === "event-close") {
+          snapshot.event = entry.data.event;
+        } else {
+          const repair = entry.data.case;
+          const previous = cases.get(repair.id);
+          if (previous && previous.version >= repair.version)
+            throw new Error("Nonadvancing case version.");
+          if (!previous && entry.kind !== "create")
+            throw new Error("Missing team case. Bootstrap again.");
+          cases.set(repair.id, repair);
+          if (entry.data.note) {
+            if (notes.has(entry.data.note.id))
+              throw new Error("Reused note identity.");
+            notes.set(entry.data.note.id, entry.data.note);
+          }
+          // A create allocates a ticket; the feed does not repeat event metadata.
+          snapshot.event.next_ticket_no = Math.max(
+            snapshot.event.next_ticket_no,
+            repair.ticket_no + 1,
+          );
+        }
+      }
+      snapshot.cursor = page.cursor;
+      snapshot.event.change_seq = page.cursor;
+      snapshot.cases = [...cases.values()];
+      snapshot.notes = [...notes.values()];
+      await teamCache.events.put({
+        ...row,
+        snapshot: parseTeamBootstrap(snapshot, eventId),
+      });
+    },
+  );
+}

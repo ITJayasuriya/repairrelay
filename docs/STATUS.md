@@ -356,3 +356,14 @@ outcomes, unsafe counters, feed gaps and cursor jumps before storage. Check,
 14 domain/contract tests and build passed. Team cache and browser tests in progress.
 Next: finish transactional cursor/cache persistence and account-generation guards,
 full local regressions, strict review and update existing PR25. No hosted writes.
+
+Day 9 cache slice: account/event compound-key IndexedDB snapshots, atomic feed plus
+cursor commits, archive removal of cases/notes and event-close metadata. Shared
+account generation invalidates previous handles across tabs and logout without
+clearing other accounts' data. This is a storage guard, not wired OAuth or an
+access-control boundary; no team UI/outbox/sender yet. All 36 Chromium/WebKit
+regressions,14 unit/contract tests,check/build,156 SQL assertions,six DB races
+and nine real REST contracts pass. Local Firefox remains unrun.
+Ponytail/Thermo review retained one snapshot record per partition, avoided a second
+projection model and fixed membership-version rewind and stale tombstone handling.
+Next: exercise actual REST bootstrap/pages through this cache before PR update.
