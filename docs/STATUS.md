@@ -330,3 +330,29 @@ keeps the setup in this single test using existing domain/restore APIs; no new
 production abstractions or structural findings. This is the fifth substantive
 daily commit, retaining the original target5. Next exact-head Linux CI/merge;
 no hosted migration or frontend deployment is needed for this backend/test slice.
+
+Recovery exit 2026-12-02T16:15:48.572134+00:00: fifth commit47c5124 pushed and confirmed as PR25 head.
+Local156 SQL assertions,6 DB races and9 real Chromium REST contracts pass again;
+production1507fff intake/claim/note/reload passes in a fresh browser profile.
+No check run is attached to47c5124 yet; superseded quality46733169172 cannot
+authorize merge. Checkpoint awaiting_ci,not completed_day; no merge,hosted
+migration or deployment claimed. Next existing run inspects exact-head quality
+and missing trigger if necessary,merges only after green,then main verification.
+Daily target5/actual5 retained. OAuth/account isolation/team sync remain next;
+client close checklist,PWA/update safety,ORDS export,device/load/clean-checkout,
+pilot evidence and release gates remain open;January5 deadline unchanged.
+CI recovery consumed this bounded session;no quota failure or scope dropped.
+Final evidence remains dirty for next meaningful work;own writer lock released.
+
+3 December — Day 9 in progress, target three retained. PR25 exact head47c5124
+passed required Linux quality46927050560 (all steps, database/REST and three-engine
+browser suites). Reviewed actual migration/test diff; no new structural blocker.
+Automatic approval review rejected SHA-bound squash merge because it found no
+trusted user merge authorization; PR25 remains open, not merged. No bypass used.
+
+Today's first slice: Zod contracts for real team event/case/note/bootstrap/feed
+shapes. Rejects cross-event/entity mismatches, duplicate bootstraps, inconsistent
+outcomes, unsafe counters, feed gaps and cursor jumps before storage. Check,
+14 domain/contract tests and build passed. Team cache and browser tests in progress.
+Next: finish transactional cursor/cache persistence and account-generation guards,
+full local regressions, strict review and update existing PR25. No hosted writes.
