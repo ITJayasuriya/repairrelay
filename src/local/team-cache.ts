@@ -1,12 +1,13 @@
 import Dexie, { type EntityTable, type Table } from "dexie";
 import { z } from "zod";
+import type { PendingTeamCommand } from "./team-outbox";
 import {
   parseTeamBootstrap,
   parseTeamPage,
   type TeamSnapshot,
 } from "../api/team-contract";
 
-type Session = { accountId: string; generation: string };
+export type Session = { accountId: string; generation: string };
 type ActiveAccount = { id: "active"; session: Session | null };
 type CachedEvent = {
   accountId: string;
@@ -19,10 +20,17 @@ type CachedEvent = {
 export const teamCache = new Dexie("repairrelay-team-cache-v1") as Dexie & {
   control: EntityTable<ActiveAccount, "id">;
   events: Table<CachedEvent, [string, string]>;
+  commands: Table<PendingTeamCommand, [string, string, string]>;
 };
 teamCache
   .version(1)
   .stores({ control: "id", events: "[accountId+eventId], accountId" });
+
+teamCache.version(2).stores({
+  control: "id",
+  events: "[accountId+eventId], accountId",
+  commands: "[accountId+eventId+commandId], [accountId+eventId]",
+});
 
 export async function activateTeamAccount(
   accountId: string | null,
@@ -41,7 +49,7 @@ export async function activateTeamAccount(
   });
 }
 
-async function requireActive(session: Session) {
+export async function requireActive(session: Session) {
   const current = (await teamCache.control.get("active"))?.session;
   if (
     !current ||

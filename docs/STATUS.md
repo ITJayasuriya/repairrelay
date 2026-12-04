@@ -380,3 +380,47 @@ Next critical path: OAuth/account lifecycle, team outbox/projection/push/pull an
 conflict UX; PWA/update/storage safety,ORDS export,client close checklist,device/load,
 clean checkout,pilot/release remain. January5 unchanged; missing human validation
 and remaining software scope are explicit. No quota failure encountered.
+
+Day 9 final 2026-12-03T04:56:55.560846+00:00: commits7037048,035c260,a7aa8b5 (target3,actual3)
+pushed to existing PR25,description updated. Exact a7aa8b5 check,14 unit/contract
+tests,build and10 real Chromium REST/cache contracts pass.36 Chromium/WebKit
+and156 SQL/six races passed on the same cache source tree. Required Linux
+CI47038828416 is in progress at final read; no new-head green claim or merge.
+Live1507fff intake/claim/note/reload passed in fresh Chromium; no deployment.
+State awaiting_ci,not completed_day; owner approval needed for merge because
+automatic approval review rejected scheduled authority. No bypass. Next recovery
+retains target3/actual3,checks exact-head CI and respects approval blocker. Final
+post-push checkpoint evidence stays locally modified for next meaningful work.
+Own writer lock released at exit. Full team/PWA/ORDS/release scope remains open.
+
+Day 9 recovery 2026-12-03T13:48:56.128164+00:00: exact PR25 head a7aa8b59e63e77baf439f13f4db9ff2a2a06e571
+confirmed unchanged; required Linux quality47038828416 passed. CI evidence:14
+unit/contract tests,54 Chromium/Firefox/WebKit tests,check/build and all local
+DB/REST steps passed,including actual REST/cache reload. No rerun claimed.
+Target3/actual3 source commits retained; no new implementation or padding commit.
+State corrected to blocked_other: CI resolved; earlier automatic approval
+rejection still requires owner approval to retry merge. No bypass or retry made.
+Reviewed download/cache modules against recorded Ponytail/Thermo findings; no
+new structural finding. Open PR19/20 patch dependencies have green older CI but
+are not critical-path blockers; grouped24/action upgrades/placeholder12 remain
+deferred pending their own current-base compatibility review. No merge,hosted
+mutation or deployment. Production remains1507fff; live journey was verified in
+today’s primary run,not repeated here. Preserve final dirty checkpoint/status.
+Next: owner-authorized exact-head merge,main verification,then OAuth/account
+lifecycle and transactional team outbox. Full v1 remains incomplete;January5
+unchanged. Own writer lock released after atomic checkpoint update.
+
+4 December — Day 10 in progress; daily random target two. Existing PR25 still
+open; prior automatic approval merge rejection retained, no retry or bypass.
+Added team cache v2 outbox with account/event/command compound keys. Provisional
+intake and dependent notes persist in a single guarded transaction; workspace
+reads snapshot and pending intent atomically. No local ticket/owner allocation.
+Retries preserve normalized intent and dependency IDs, changed identity content
+rejects, per-case FIFO is serialized across writers. Closed events retain intent.
+Initial eight team cache/outbox Chromium/WebKit tests pass, including abort after
+write, concurrent retries/duplicate intake, dependent note order, refresh and
+account isolation. Fourteen unit/contract tests, check/build passed before adding
+browser fixtures. Next: migration/role/cap/two-tab coverage, strict review and full
+regressions, then update existing PR25. This slice has no OAuth, sender, team UI or
+acknowledgment handling; server RPCs remain the authority. No hosted mutation or
+deployment. Remaining v1 and January5 deadline unchanged.
