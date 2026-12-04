@@ -179,6 +179,7 @@ test("full outbox rejects new writes atomically but permits identical retries", 
     const {
       demoDb,
       saveDemoCommand,
+      restoreDemoBackup,
     }: typeof import("../src/local/demo-store") = await import(storeUrl);
     const create = {
       id: crypto.randomUUID(),
@@ -190,13 +191,23 @@ test("full outbox rejects new writes atomically but permits identical retries", 
         payload: { category: "Other" as const, fault: "Hinge" },
       },
     };
+    const domainUrl = "/src/domain/case.ts";
+    const { applyDemoCommand }: typeof import("../src/domain/case") =
+      await import(domainUrl);
+    // Seed below the boundary in one validated transaction; exercise real saves at it.
+    const commands = Array.from({ length: 499 }, () => ({
+      ...create,
+      id: crypto.randomUUID(),
+      caseId: crypto.randomUUID(),
+    }));
+    await restoreDemoBackup({
+      format: "repairrelay-demo-backup",
+      version: 1,
+      exportedAt: create.at,
+      commands,
+      cases: commands.map((command) => applyDemoCommand(undefined, command)),
+    });
     await saveDemoCommand(create);
-    for (let i = 1; i < 500; i++)
-      await saveDemoCommand({
-        ...create,
-        id: crypto.randomUUID(),
-        caseId: crypto.randomUUID(),
-      });
     let error = "";
     try {
       await saveDemoCommand({

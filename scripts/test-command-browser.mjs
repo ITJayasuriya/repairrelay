@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { createServer } from "node:http";
+import { createServer } from "vite";
 import { chromium } from "@playwright/test";
 
 // Fixed disposable local stack only. Credentials remain in memory, never output.
@@ -52,15 +52,14 @@ const actors = [randomUUID(), randomUUID(), randomUUID()];
 const event = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
-const server = createServer((_, res) => {
-  res.setHeader("Content-Type", "text/html");
-  res.end("<title>Local command contract</title>");
-});
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-let browser;
-// Fail before creating fixtures if migrations or the local REST key are missing.
+// Fail before starting a server or creating fixtures if local prerequisites are missing.
 assert.ok(local.ANON_KEY);
 sql("select 1 from public.event_changes limit 0;");
+const server = await createServer({
+  server: { host: "127.0.0.1", port: 0, open: false },
+});
+await server.listen();
+let browser;
 try {
   sql(
     `insert into auth.users(id) values ${actors.map((id) => `('${id}')`).join(",")};`,
@@ -69,7 +68,9 @@ try {
   const contexts = await Promise.all(actors.map(() => browser.newContext()));
   const pages = await Promise.all(contexts.map((c) => c.newPage()));
   await Promise.all(
-    pages.map((p) => p.goto(`http://127.0.0.1:${server.address().port}`)),
+    pages.map((p) =>
+      p.goto(`http://127.0.0.1:${server.httpServer.address().port}`),
+    ),
   );
   const rpc = (index, name, args) =>
     pages[index].evaluate(
@@ -213,6 +214,19 @@ try {
   console.log(
     "PASS: real REST bootstrap returns canonical cases, notes and cursor",
   );
+  const ownerSnapshot = await rpc(0, "bootstrap_repair_event", {
+    p_event_id: event,
+  });
+  assert.equal(ownerSnapshot.http, 200);
+  await pages[0].evaluate(
+    async ({ account, event, snapshot }) => {
+      const { activateTeamAccount, cacheTeamBootstrap } =
+        await import("/src/local/team-cache.ts");
+      const session = await activateTeamAccount(account);
+      await cacheTeamBootstrap(session, event, snapshot);
+    },
+    { account: actors[0], event, snapshot: ownerSnapshot.data },
+  );
   const feed = await rpc(winner, "pull_repair_changes", {
     p_event_id: event,
     p_after: 0,
@@ -230,9 +244,169 @@ try {
   console.log(
     "PASS: real REST paginated feed includes committed claim and note",
   );
+  // Two separate browser contexts compete at the same reviewed version.
+  const edits = await Promise.all([
+    rpc(
+      winner,
+      "apply_repair_command",
+      command("status", randomUUID(), 3, {
+        status: "waiting-for-part",
+      }),
+    ),
+    rpc(
+      0,
+      "apply_repair_command",
+      command("reassign", randomUUID(), 3, {
+        assigned_to: actors[winner === 1 ? 2 : 1],
+      }),
+    ),
+  ]);
+  assert.equal(
+    edits.filter((r) => r.http === 200 && r.data.status === "applied").length,
+    1,
+  );
+  const rejectedEdit = edits.find((r) => r.data.status !== "applied");
+  if (rejectedEdit.http === 403) {
+    // Reassignment committed first: the former assignee has no mutation authority.
+    assert.equal(rejectedEdit, edits[0]);
+    assert.equal(rejectedEdit.data.message, "case_permission_denied");
+    assert.equal(edits[1].data.case.assigned_to, actors[winner === 1 ? 2 : 1]);
+  } else {
+    assert.equal(rejectedEdit.http, 200);
+    assert.equal(rejectedEdit.data.status, "conflict");
+    assert.equal(rejectedEdit.data.case.version, 4);
+  }
+  assert.equal(
+    sql(`select version from public.repair_cases where id='${caseId}'`),
+    "4",
+  );
+  console.log(
+    "PASS: competing browser status/reassignment preserves one edit and rejects stale or unauthorized intent",
+  );
+  const reassignment = command("reassign", randomUUID(), 4, {
+    assigned_to: actors[0],
+  });
+  await pages[0].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  assert.equal((await rpc(0, "apply_repair_command", reassignment)).http, 0);
+  assert.equal(
+    applied(await rpc(0, "apply_repair_command", reassignment)).case.version,
+    5,
+  );
+  const denied = await rpc(
+    winner,
+    "apply_repair_command",
+    command("status", randomUUID(), 5, { status: "in-progress" }),
+  );
+  assert.equal(denied.http, 403);
+  assert.equal(denied.data.message, "case_permission_denied");
+  console.log(
+    "PASS: lost reassignment response retries once; previous assignee loses write permission",
+  );
+  const closure = command("close", randomUUID(), 5, { outcome: "repairable" });
+  await pages[0].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  assert.equal((await rpc(0, "apply_repair_command", closure)).http, 0);
+  const closed = applied(await rpc(0, "apply_repair_command", closure));
+  assert.equal(closed.case.status, "completed");
+  assert.equal(closed.case.outcome, "repairable");
+  assert.equal(closed.case.version, 6);
+  const final = await rpc(0, "bootstrap_repair_event", { p_event_id: event });
+  assert.equal(final.data.cursor, 6);
+  assert.equal(final.data.cases[0].outcome, "repairable");
+  const changes = await rpc(0, "pull_repair_changes", {
+    p_event_id: event,
+    p_after: 3,
+  });
+  assert.deepEqual(
+    changes.data.changes.map((c) => c.seq),
+    [4, 5, 6],
+  );
+  assert.equal(changes.data.changes.at(-1).data.case.outcome, "repairable");
+  console.log(
+    "PASS: lost outcome response retries once; bootstrap/feed retain explicit outcome",
+  );
+  const closeEvent = {
+    p_event_id: event,
+    p_command_id: randomUUID(),
+    p_expected_change_seq: 6,
+    p_expected_membership_version: 2,
+  };
+  await pages[0].route(
+    "**/rpc/close_repair_event",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  const closeRetries = await Promise.all([
+    rpc(0, "close_repair_event", closeEvent),
+    rpc(0, "close_repair_event", closeEvent),
+  ]);
+  assert.deepEqual(closeRetries.map((r) => r.http).sort(), [0, 200]);
+  const eventClosed = applied(await rpc(0, "close_repair_event", closeEvent));
+  assert.equal(eventClosed.seq, 7);
+  assert.equal(eventClosed.event.status, "closed");
+  const late = await rpc(
+    0,
+    "apply_repair_command",
+    command("note", randomUUID(), 6, { body: "Late offline work" }),
+  );
+  assert.equal(late.data.message, "event_closed");
+  const end = await rpc(0, "pull_repair_changes", {
+    p_event_id: event,
+    p_after: 6,
+  });
+  assert.equal(end.data.changes.length, 1);
+  assert.equal(end.data.changes[0].kind, "event-close");
+  assert.equal(end.data.changes[0].case_id, null);
+  console.log(
+    "PASS: concurrent close retries and lost response close once; late offline writes rejected",
+  );
+  const cached = await pages[0].evaluate(
+    async ({ account, event, changes, closure }) => {
+      const { activateTeamAccount, cacheTeamPage, readTeamEvent } =
+        await import("/src/local/team-cache.ts");
+      const session = await activateTeamAccount(account);
+      await cacheTeamPage(session, event, 3, changes);
+      await cacheTeamPage(session, event, 6, closure);
+      return readTeamEvent(session, event);
+    },
+    { account: actors[0], event, changes: changes.data, closure: end.data },
+  );
+  assert.equal(cached.cursor, 7);
+  assert.equal(cached.event.status, "closed");
+  assert.equal(cached.cases[0].outcome, "repairable");
+  assert.equal(cached.notes.length, 1);
+  await pages[0].reload();
+  const restored = await pages[0].evaluate(
+    async ({ account, event }) => {
+      const { activateTeamAccount, readTeamEvent } =
+        await import("/src/local/team-cache.ts");
+      return readTeamEvent(await activateTeamAccount(account), event);
+    },
+    { account: actors[0], event },
+  );
+  assert.deepEqual(restored, cached);
+  console.log(
+    "PASS: actual REST bootstrap and workflow/closure pages persist atomically through reload",
+  );
 } finally {
   await browser?.close();
-  await new Promise((resolve) => server.close(resolve));
+  await server.close();
   sql(
     `begin;delete from public.event_changes where event_id='${event}';delete from public.applied_commands where event_id='${event}';delete from public.case_notes where event_id='${event}';delete from public.repair_cases where event_id='${event}';delete from public.event_members where event_id='${event}';delete from public.events where id='${event}';delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );

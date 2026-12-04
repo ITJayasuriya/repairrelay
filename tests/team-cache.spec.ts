@@ -1,0 +1,256 @@
+import { expect, test } from "@playwright/test";
+
+test("team cache commits feed/cursor together, preserves tombstones and isolates account generations", async ({
+  page,
+}) => {
+  await page.goto("/demo");
+  const result = await page.evaluate(async () => {
+    const url = "/src/local/team-cache.ts";
+    const {
+      activateTeamAccount,
+      cacheTeamBootstrap,
+      cacheTeamPage,
+      readTeamEvent,
+      teamCache,
+    }: typeof import("../src/local/team-cache") = await import(url);
+    const accountA = crypto.randomUUID(),
+      accountB = crypto.randomUUID(),
+      eventId = crypto.randomUUID(),
+      caseId = crypto.randomUUID();
+    const a = (await activateTeamAccount(accountA))!;
+    const event = {
+      id: eventId,
+      owner_id: accountA,
+      title: "Synthetic event",
+      event_date: "2026-12-03",
+      timezone: "Asia/Colombo",
+      status: "open",
+      membership_version: 0,
+      change_seq: 0,
+      next_ticket_no: 1,
+      created_at: new Date().toISOString(),
+    };
+    const bootstrap = {
+      schema_version: 1,
+      event,
+      role: "owner",
+      cursor: 0,
+      cases: [],
+      notes: [],
+    };
+    await cacheTeamBootstrap(a, eventId, bootstrap);
+    const repair = {
+      id: caseId,
+      event_id: eventId,
+      ticket_no: 1,
+      category: "Other",
+      fault: "Synthetic hinge",
+      assigned_to: null,
+      status: "queued",
+      outcome: null,
+      version: 1,
+      archived_at: null,
+    };
+    const create = {
+      seq: 1,
+      case_id: caseId,
+      kind: "create",
+      data: { status: "applied", seq: 1, case: repair, note: null },
+    };
+    const firstPage = { changes: [create], cursor: 1 };
+    let aborted = false;
+    try {
+      await teamCache.transaction(
+        "rw",
+        teamCache.control,
+        teamCache.events,
+        async () => {
+          await cacheTeamPage(a, eventId, 0, firstPage);
+          throw new Error(
+            "Injected transaction abort after snapshot/cursor write",
+          );
+        },
+      );
+    } catch {
+      aborted = true;
+    }
+    const rollback = await readTeamEvent(a, eventId);
+    const races = await Promise.allSettled([
+      cacheTeamPage(a, eventId, 0, firstPage),
+      cacheTeamPage(a, eventId, 0, firstPage),
+    ]);
+    const committed = await readTeamEvent(a, eventId);
+    let rewound = false;
+    try {
+      await cacheTeamBootstrap(a, eventId, bootstrap);
+    } catch {
+      rewound = true;
+    }
+    let gap = false;
+    try {
+      await cacheTeamPage(a, eventId, 1, {
+        changes: [{ ...create, seq: 3 }],
+        cursor: 3,
+      });
+    } catch {
+      gap = true;
+    }
+    const unchanged = await readTeamEvent(a, eventId);
+    const note = {
+      id: crypto.randomUUID(),
+      event_id: eventId,
+      case_id: caseId,
+      author_id: accountA,
+      body: "Synthetic context",
+      created_at: new Date().toISOString(),
+    };
+    await cacheTeamPage(a, eventId, 1, {
+      changes: [
+        {
+          seq: 2,
+          case_id: caseId,
+          kind: "note",
+          data: {
+            status: "applied",
+            seq: 2,
+            case: { ...repair, version: 2 },
+            note,
+          },
+        },
+      ],
+      cursor: 2,
+    });
+    const withNote = await readTeamEvent(a, eventId);
+    await cacheTeamPage(a, eventId, 2, {
+      changes: [
+        {
+          seq: 3,
+          case_id: caseId,
+          kind: "archive",
+          data: { id: caseId, version: 3, tombstone: true },
+        },
+        {
+          seq: 4,
+          case_id: null,
+          kind: "event-close",
+          data: {
+            status: "applied",
+            seq: 4,
+            event: {
+              ...event,
+              status: "closed",
+              change_seq: 4,
+              next_ticket_no: 2,
+            },
+          },
+        },
+      ],
+      cursor: 4,
+    });
+    const final = await readTeamEvent(a, eventId);
+    const b = (await activateTeamAccount(accountB))!;
+    const bMissing = (await readTeamEvent(b, eventId)) === undefined;
+    let staleRead = false,
+      staleWrite = false;
+    try {
+      await readTeamEvent(a, eventId);
+    } catch {
+      staleRead = true;
+    }
+    try {
+      await cacheTeamBootstrap(a, eventId, bootstrap);
+    } catch {
+      staleWrite = true;
+    }
+    await cacheTeamBootstrap(b, eventId, bootstrap);
+    const newA = (await activateTeamAccount(accountA))!;
+    let oldGeneration = false;
+    try {
+      await readTeamEvent(a, eventId);
+    } catch {
+      oldGeneration = true;
+    }
+    const retained = await readTeamEvent(newA, eventId);
+    await activateTeamAccount(null);
+    let logout = false;
+    try {
+      await readTeamEvent(newA, eventId);
+    } catch {
+      logout = true;
+    }
+    return {
+      aborted,
+      rollback,
+      races: races.map((r) => r.status).sort(),
+      committed,
+      rewound,
+      gap,
+      unchanged,
+      withNote,
+      final,
+      bMissing,
+      staleRead,
+      staleWrite,
+      oldGeneration,
+      retained,
+      logout,
+    };
+  });
+  expect(result.aborted).toBe(true);
+  expect(result.rollback?.cursor).toBe(0);
+  expect(result.rollback?.cases).toEqual([]);
+  expect(result.races).toEqual(["fulfilled", "rejected"]);
+  expect(result.committed?.cursor).toBe(1);
+  expect(result.committed?.cases).toHaveLength(1);
+  expect(result.committed?.event.next_ticket_no).toBe(2);
+  expect(result.rewound).toBe(true);
+  expect(result.gap).toBe(true);
+  expect(result.unchanged).toEqual(result.committed);
+  expect(result.withNote?.notes).toHaveLength(1);
+  expect(result.final?.cursor).toBe(4);
+  expect(result.final?.event.status).toBe("closed");
+  expect(result.final?.cases).toEqual([]);
+  expect(result.final?.notes).toEqual([]);
+  expect(
+    result.bMissing &&
+      result.staleRead &&
+      result.staleWrite &&
+      result.oldGeneration &&
+      result.logout,
+  ).toBe(true);
+  expect(result.retained).toEqual(result.final);
+});
+
+test("another tab's account switch rejects an already-running tab's handles", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/demo");
+  const other = await context.newPage();
+  await other.goto("/demo");
+  const accountId = "10000000-0000-4000-8000-000000000001";
+  const session = await page.evaluate(async (id) => {
+    const url = "/src/local/team-cache.ts";
+    const { activateTeamAccount }: typeof import("../src/local/team-cache") =
+      await import(url);
+    return (await activateTeamAccount(id))!;
+  }, accountId);
+  await other.evaluate(async () => {
+    const url = "/src/local/team-cache.ts";
+    const { activateTeamAccount }: typeof import("../src/local/team-cache") =
+      await import(url);
+    await activateTeamAccount(crypto.randomUUID());
+  });
+  const rejected = await page.evaluate(async (handle) => {
+    const url = "/src/local/team-cache.ts";
+    const { readTeamEvent }: typeof import("../src/local/team-cache") =
+      await import(url);
+    try {
+      await readTeamEvent(handle, crypto.randomUUID());
+      return false;
+    } catch {
+      return true;
+    }
+  }, session);
+  expect(rejected).toBe(true);
+});

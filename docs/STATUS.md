@@ -244,3 +244,197 @@ verified. Required Linux CI pending; no merge/deployment/hosted migration yet.
 Codex/codex-automation labels are unavailable. Existing dependency PRs lack an
 established required defect/unblock; red checks and placeholder PR #12 not waived.
 Next: exact-head CI/merge verification, then server workflow commands and team auth.
+
+Day 7 completed 2026-12-01T11:16:52.477630+00:00. PR #22 reviewed head9da8b2e passed required Linux
+CI46634059106: check,11 domain tests,build,89 SQL assertions,six DB races,five
+real Chromium REST contracts and48 Chromium/Firefox/WebKit demo tests. Normal
+SHA-bound squash merge7dea4c95d57fa1b79b4245c4e308d4d5206bcb9d verified; main
+fast-forwarded and tree-identical to tested head. Post-merge check,11 domain tests
+and build passed. December1 actual commits345a690/7ccde66/9da8b2e against target5;
+no padding. November30 fed8a95 integrated, not counted again. No frontend deploy
+or hosted migration; production1507fff synthetic journey verified earlier today.
+Weekly Ponytail/Thermo audit resolved duplicate SQL/orchestration; no remaining
+structural blocker found in this slice. No quota failure or paid resources.
+Next: server status/outcome/reassignment/event-close commands, then actual OAuth,
+account isolation and transactional team sync. PWA/storage/update safety, ORDS
+export, close checklist, device/load/clean-checkout/pilot/release gates remain.
+Day6 overlap interruption used Day7 recovery time; January5 deadline unchanged.
+Final merge evidence remains locally modified for the next meaningful commit.
+
+December 1 completed-day recovery: verified PR22 merge and retained daily target5/three source commits. Security PR23 upgrades only dev transitive cross-spawn7.0.6 to7.1.2, fixing Windows command/argument injection. Reviewed full lock diff, ESLint-only dependency path, registry integrity, published source and prepare:husky lifecycle metadata. No structural findings; no application code or hosted changes. Exact-head1fe6d50 required Linux CI46634982210 passed install/check/domain/build/DB/real REST/all-three-engine demo tests; normally SHA-bound squash merged686230c9002146b721bb77935a58d91d62bcffa3. Main safely fast-forwarded preserving dirty evidence; committed tree identical to reviewed head. Post-merge npm ci reports zero advisories;11 domain tests/build pass. Initial check caught new checkpoint formatting; correcting then repeating. Windows behavior untested. PR24/19/2 checks red; green PR20/1 are routine upgrades without established necessary fix and deferred. PR12 unchanged placeholder with no checks. No new implementation target, padding commit or deployment; checkpoint/status evidence retained for next meaningful work. Next server workflow commands then OAuth/team sync; remaining v1 scope and January5 deadline unchanged.
+
+2 December — Day 8, build/team-workflow. Retained previous final evidence and
+verified stale writer PID absent before atomic lock acquisition. Daily random
+target five. Open PR triage: #24/#2 red, #12 placeholder/no checks; #20/#19/#1
+green routine upgrades with no established required fix, deferred.
+Added additive local-only case workflow migration: assigned repairer wait/resume,
+coordinator reassignment/unassignment to current members, coordinator closure with
+explicit repaired/repairable/end-of-life outcome. Uses existing event lock,
+hashed receipt, version conflict and feed transaction. Closed cases cannot reopen
+or reassign; append-only context notes remain possible while event is open.
+Working-tree check, eleven domain tests, build and SQL/race regressions pass.
+No frontend deployment or hosted migration. Next: expanded outcome/revocation
+regressions and real browser lost responses/concurrent workflow tests; strict
+review, required CI. OAuth/team storage/sync remain the critical path; event close,
+PWA/ORDS/device/load/pilot/release acceptance and January5 deadline unchanged.
+
+Day8 workflow verification: ffde922 plus REST test working tree passes 134 SQL
+assertions and six existing DB races; eight Chromium real REST contracts include
+competing status/reassignment, lost reassignment/outcome responses and immediate
+former-assignee denial. Check, eleven domain tests and build pass. Next: commit
+REST coverage, add event-close server gate before team client integration.
+
+Day8 event-close increment: coordinator/owner RPC serializes closure against the
+reviewed repair cursor and membership version, rejects unfinished nonarchived
+cases, atomically stores a hashed receipt and event-close feed entry, and rejects
+late writes. Event feed now permits a null case_id only for event-close; clients
+must branch on kind. Local SQL: 156 assertions plus six DB races pass. Nine real
+Chromium REST contracts pass, including concurrent close retries with a lost
+response. Browser workflow race assertion corrected to accept and verify either
+stale conflict or immediate former-assignee permission denial, depending on which
+transaction commits first. Thirty-two Chromium/WebKit regressions passed before
+the backend-only closure increment. Check/eleven domain tests/build pass.
+Production1507fff intake/claim/note/reload verified; initial smoke selector assumed
+Kettle, corrected to actual synthetic fault text. No new deployment/hosted writes.
+Next: strict final review, protocol documentation, required Linux CI and merge.
+
+Day8 strict self-review recorded in decisions/008-team-workflow-review.md. Kept
+canonical event transaction and direct payload/permission rules; no wrappers or
+new dependencies. Fixed terminal null-outcome constraint and race-test permission
+assumption. Additive outcome/closure feed contracts documented for future client,
+including old receipts and null event entity identity. Three source commits so far:
+ffde922,99d13a7,a9c1f7f. Next: required Linux exact-head CI and normal protected merge.
+
+PR25 https://github.com/ITJayasuriya/repairrelay/pull/25 opened at reviewed
+f6c51f15d9227b1015d64d41f34e56cf0ba7214d; required Linux CI pending. Four coherent
+commits ffde922/99d13a7/a9c1f7f/f6c51f1 against target5; no padding. Codex and
+codex-automation labels unavailable. Initial push auto-review rejected unverified
+destination; read-only Git remote/public repository/scope verification resolved
+it and the retry succeeded. No remaining approval or credential blocker.
+Next: exact-head required CI, normal protected merge and main verification.
+
+Day8 exit checkpoint 2026-12-01T20:03:53.552211+00:00: PR25 exact reviewed head f6c51f1 still has
+required quality in progress (run46733169172). State awaiting_ci, not completed_day.
+No merge/deployment claimed. Four substantive commits vs target5; no padding or
+quota failure. Local final check passes. Preserve dirty final checkpoint/status;
+next existing run finishes CI/merge then OAuth/team persistence. Own lock released.
+
+December2 recovery: PR25 quality46733169172 failed only the Chromium full-outbox
+fixture timeout; SQL/races and nine real REST contracts passed,47/48 demo cases
+passed. Replaced499 sequential setup writes with the existing validated atomic
+backup restore. Real save still verifies499-to500 acceptance,501st rejection,
+identical retry and unchanged500 case/journal counts. No timeout increase or
+retry mask. Local check,11 domain tests,build and32 Chromium/WebKit tests pass;
+full local browser suite9.9s versus17.9s before repair. Ponytail/Thermo review
+keeps the setup in this single test using existing domain/restore APIs; no new
+production abstractions or structural findings. This is the fifth substantive
+daily commit, retaining the original target5. Next exact-head Linux CI/merge;
+no hosted migration or frontend deployment is needed for this backend/test slice.
+
+Recovery exit 2026-12-02T16:15:48.572134+00:00: fifth commit47c5124 pushed and confirmed as PR25 head.
+Local156 SQL assertions,6 DB races and9 real Chromium REST contracts pass again;
+production1507fff intake/claim/note/reload passes in a fresh browser profile.
+No check run is attached to47c5124 yet; superseded quality46733169172 cannot
+authorize merge. Checkpoint awaiting_ci,not completed_day; no merge,hosted
+migration or deployment claimed. Next existing run inspects exact-head quality
+and missing trigger if necessary,merges only after green,then main verification.
+Daily target5/actual5 retained. OAuth/account isolation/team sync remain next;
+client close checklist,PWA/update safety,ORDS export,device/load/clean-checkout,
+pilot evidence and release gates remain open;January5 deadline unchanged.
+CI recovery consumed this bounded session;no quota failure or scope dropped.
+Final evidence remains dirty for next meaningful work;own writer lock released.
+
+3 December — Day 9 in progress, target three retained. PR25 exact head47c5124
+passed required Linux quality46927050560 (all steps, database/REST and three-engine
+browser suites). Reviewed actual migration/test diff; no new structural blocker.
+Automatic approval review rejected SHA-bound squash merge because it found no
+trusted user merge authorization; PR25 remains open, not merged. No bypass used.
+
+Today's first slice: Zod contracts for real team event/case/note/bootstrap/feed
+shapes. Rejects cross-event/entity mismatches, duplicate bootstraps, inconsistent
+outcomes, unsafe counters, feed gaps and cursor jumps before storage. Check,
+14 domain/contract tests and build passed. Team cache and browser tests in progress.
+Next: finish transactional cursor/cache persistence and account-generation guards,
+full local regressions, strict review and update existing PR25. No hosted writes.
+
+Day 9 cache slice: account/event compound-key IndexedDB snapshots, atomic feed plus
+cursor commits, archive removal of cases/notes and event-close metadata. Shared
+account generation invalidates previous handles across tabs and logout without
+clearing other accounts' data. This is a storage guard, not wired OAuth or an
+access-control boundary; no team UI/outbox/sender yet. All 36 Chromium/WebKit
+regressions,14 unit/contract tests,check/build,156 SQL assertions,six DB races
+and nine real REST contracts pass. Local Firefox remains unrun.
+Ponytail/Thermo review retained one snapshot record per partition, avoided a second
+projection model and fixed membership-version rewind and stale tombstone handling.
+Next: exercise actual REST bootstrap/pages through this cache before PR update.
+
+Day 9 actual REST integration passes: owner bootstrap at cursor3, real workflow
+pages4–6, event-close page7 and full browser reload retain canonical outcome,
+note and closed event. Ten Chromium REST contracts now pass. Review/limits in
+decisions/009-team-cache.md. No team auth/commands UI or envelope performance claim.
+PR triage:1/2 action upgrades and12 placeholders remain unchanged;3 closed,23
+merged previously;24 grouped11 dependency updates requires compatibility/current
+CI review and is not merged opportunistically. PR25 needs current-head CI after
+push plus owner merge approval. Main and hosted deployment remain unchanged.
+Next critical path: OAuth/account lifecycle, team outbox/projection/push/pull and
+conflict UX; PWA/update/storage safety,ORDS export,client close checklist,device/load,
+clean checkout,pilot/release remain. January5 unchanged; missing human validation
+and remaining software scope are explicit. No quota failure encountered.
+
+Day 9 final 2026-12-03T04:56:55.560846+00:00: commits7037048,035c260,a7aa8b5 (target3,actual3)
+pushed to existing PR25,description updated. Exact a7aa8b5 check,14 unit/contract
+tests,build and10 real Chromium REST/cache contracts pass.36 Chromium/WebKit
+and156 SQL/six races passed on the same cache source tree. Required Linux
+CI47038828416 is in progress at final read; no new-head green claim or merge.
+Live1507fff intake/claim/note/reload passed in fresh Chromium; no deployment.
+State awaiting_ci,not completed_day; owner approval needed for merge because
+automatic approval review rejected scheduled authority. No bypass. Next recovery
+retains target3/actual3,checks exact-head CI and respects approval blocker. Final
+post-push checkpoint evidence stays locally modified for next meaningful work.
+Own writer lock released at exit. Full team/PWA/ORDS/release scope remains open.
+
+Day 9 recovery 2026-12-03T13:48:56.128164+00:00: exact PR25 head a7aa8b59e63e77baf439f13f4db9ff2a2a06e571
+confirmed unchanged; required Linux quality47038828416 passed. CI evidence:14
+unit/contract tests,54 Chromium/Firefox/WebKit tests,check/build and all local
+DB/REST steps passed,including actual REST/cache reload. No rerun claimed.
+Target3/actual3 source commits retained; no new implementation or padding commit.
+State corrected to blocked_other: CI resolved; earlier automatic approval
+rejection still requires owner approval to retry merge. No bypass or retry made.
+Reviewed download/cache modules against recorded Ponytail/Thermo findings; no
+new structural finding. Open PR19/20 patch dependencies have green older CI but
+are not critical-path blockers; grouped24/action upgrades/placeholder12 remain
+deferred pending their own current-base compatibility review. No merge,hosted
+mutation or deployment. Production remains1507fff; live journey was verified in
+today’s primary run,not repeated here. Preserve final dirty checkpoint/status.
+Next: owner-authorized exact-head merge,main verification,then OAuth/account
+lifecycle and transactional team outbox. Full v1 remains incomplete;January5
+unchanged. Own writer lock released after atomic checkpoint update.
+
+4 December — Day 10 in progress; daily random target two. Existing PR25 still
+open; prior automatic approval merge rejection retained, no retry or bypass.
+Added team cache v2 outbox with account/event/command compound keys. Provisional
+intake and dependent notes persist in a single guarded transaction; workspace
+reads snapshot and pending intent atomically. No local ticket/owner allocation.
+Retries preserve normalized intent and dependency IDs, changed identity content
+rejects, per-case FIFO is serialized across writers. Closed events retain intent.
+Initial eight team cache/outbox Chromium/WebKit tests pass, including abort after
+write, concurrent retries/duplicate intake, dependent note order, refresh and
+account isolation. Fourteen unit/contract tests, check/build passed before adding
+browser fixtures. Next: migration/role/cap/two-tab coverage, strict review and full
+regressions, then update existing PR25. This slice has no OAuth, sender, team UI or
+acknowledgment handling; server RPCs remain the authority. No hosted mutation or
+deployment. Remaining v1 and January5 deadline unchanged.
+
+Day 10 final storage review: v1-to-v2 cache upgrade retains snapshots/control;
+repairer intake and unassigned notes reject; actual 499->500 save succeeds and
+501st rejects while retries remain possible. Two real tabs serialize dependent
+notes. Review added runtime durable-command validation and rejects corrupted
+identity/order/dependency chains without deleting intent. No new structural
+finding; decision010 records boundaries and sender prerequisites. Full final
+source-tree check,14 unit/contract tests,build and42 Chromium/WebKit tests pass.
+An added test initially omitted the context fixture; fixed before final checks.
+Existing live demo intake/claim/note/reload passes in fresh Chromium after fixing
+a verification selector that assumed a category. No UI changes or deployment.
+Next: push existing PR25 for required exact-head Linux CI; merge still blocked by
+prior automatic approval rejection. OAuth and account lifecycle, sender/receipts,
+conflicts/team UI, PWA, ORDS and release/pilot scope remain. No quota failure.

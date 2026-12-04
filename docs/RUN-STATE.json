@@ -1,32 +1,26 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-01",
+  "local_date": "2026-12-04",
   "state": "awaiting_ci",
-  "planned_daily_goal": "Resume unfinished repair command backend: reconcile tests, verify database/browser races and required CI",
-  "commit_target": 5,
+  "planned_daily_goal": "Transactional provisional team intake and dependent immutable notes with browser recovery coverage",
+  "commit_target": 2,
   "completed_unit_ids": [
-    "command-race-rest-regressions",
-    "consistent-event-bootstrap",
-    "weekly-source-review"
+    "transactional-provisional-intake-notes",
+    "cache-upgrade-outbox-integrity-browser-regressions"
   ],
-  "actual_commit_shas": [
-    "345a690bfcf37af2b3958323f6c785f4783c3037",
-    "7ccde665c78d97168bc4407fa6d937bd4af23d3b"
-  ],
-  "branch": "build/team-commands",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
-  "last_tested_sha": "7ccde665c78d97168bc4407fa6d937bd4af23d3b",
+  "actual_commit_shas": ["08047ef3d346df3504758cc9ef5293d104b3c038"],
+  "branch": "build/team-workflow",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
+  "last_tested_sha": "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571",
   "actual_test_results": [
-    "check, eleven domain tests and build passed",
-    "32 Chromium/WebKit demo tests passed",
-    "89 SQL assertions and six DB races passed",
-    "five real Chromium REST contracts passed including bootstrap",
-    "production 1507fff intake/claim/note/reload passed"
+    "Final source tree: check,14 unit/contract tests,build passed",
+    "42 Chromium/WebKit tests passed including migration,cap,two-tab,corruption and prior demo/cache journeys",
+    "Live existing production intake/claim/note/reload passed in fresh Chromium"
   ],
-  "next_action": "Required Linux quality CI on PR22 must pass at reviewed head; recheck head and merge normally, then verify merge tree. No frontend deployment/hosted migration for backend-only work.",
-  "dirty_files": [],
-  "blocker": null,
-  "updated_at": "2026-12-01T11:11:11.807124+00:00",
+  "next_action": "Commit reviewed migration/integrity/boundary coverage, push existing PR25, inspect required Linux CI at new exact head. Do not retry previously rejected merge without owner approval. Then OAuth/account lifecycle and immutable RPC sender/receipt handling.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "blocker": "Auto-review rejected PR25 merge despite scheduled merge authority; owner approval needed before merging.",
+  "updated_at": "2026-12-04T01:12:52.098552+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -43,16 +37,35 @@
     }
   },
   "ci": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46185508049",
-    "tested_sha": "58ce0d3ebb4a2d8eda8fe123d1f14ed76b584c4a",
-    "result": "quality passed: 11 domain tests, 30 SQL assertions, two database concurrency tests, 48 Chromium/Firefox/WebKit browser tests"
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47038828416",
+    "tested_sha": "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571",
+    "result": "success; required quality passed at exact a7aa8b5: check,14 unit/contract,build,DB assertions/races,10 real Chromium REST/cache contracts,54 Chromium/Firefox/WebKit browser tests"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/17",
-  "merged_sha": "9db5dd45661ea34830aaea3b52d4fe68a6634952",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
+  "merged_sha": "7dea4c95d57fa1b79b4245c4e308d4d5206bcb9d",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
+  },
+  "delivery_notes": "December3 target3/actual3 implementation complete on PR25; exact-head required CI now passed. Merge blocked by prior automatic approval rejection requiring owner action, not CI. No new commits,merge,deployment,hosted writes or quota failure in recovery. Jan5 deadline unchanged; team/PWA/export/release incomplete.",
+  "recovery_security": {
+    "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
+    "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
+    "merged_sha": "686230c9002146b721bb77935a58d91d62bcffa3",
+    "ci": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46634982210",
+    "review": "lockfile only; registry integrity and published scripts/source inspected; no structural findings; Linux quality including DB and three-browser suites passed; Windows untested",
+    "post_merge": "npm ci (zero advisories),11 domain tests,build passed; initial check failed only newly-written checkpoint formatting; format and repeat check next"
+  },
+  "previous_day": {
+    "local_date": "2026-12-03",
+    "commit_target": 3,
+    "actual_commit_shas": [
+      "7037048af917a13dc4c568d1809007ef7e05a080",
+      "035c2609fb5be88281d09cfca67686b561d8fdbc",
+      "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571"
+    ],
+    "state": "blocked_other"
   }
 }
