@@ -1,22 +1,26 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-04",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Transactional provisional team intake and dependent immutable notes with browser recovery coverage",
   "commit_target": 2,
-  "completed_unit_ids": ["transactional-provisional-intake-notes"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "transactional-provisional-intake-notes",
+    "cache-upgrade-outbox-integrity-browser-regressions"
+  ],
+  "actual_commit_shas": ["08047ef3d346df3504758cc9ef5293d104b3c038"],
   "branch": "build/team-workflow",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
   "last_tested_sha": "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571",
   "actual_test_results": [
-    "14 unit/contract tests,check,build passed before browser fixture additions",
-    "8 targeted Chromium/WebKit team cache/outbox tests passed"
+    "Final source tree: check,14 unit/contract tests,build passed",
+    "42 Chromium/WebKit tests passed including migration,cap,two-tab,corruption and prior demo/cache journeys",
+    "Live existing production intake/claim/note/reload passed in fresh Chromium"
   ],
-  "next_action": "Commit outbox and initial browser coverage; add migration/role/cap/two-tab regressions, strict review, full local checks, then push existing PR25 for exact-head CI.",
+  "next_action": "Commit reviewed migration/integrity/boundary coverage, push existing PR25, inspect required Linux CI at new exact head. Do not retry previously rejected merge without owner approval. Then OAuth/account lifecycle and immutable RPC sender/receipt handling.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Auto-review rejected PR25 merge despite scheduled merge authority; owner approval needed before merging.",
-  "updated_at": "2026-12-04T01:09:13.362773+00:00",
+  "updated_at": "2026-12-04T01:12:52.098552+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

@@ -22,15 +22,16 @@ export const teamIntentSchema = z.discriminatedUnion("kind", [
     .strict(),
 ]);
 export type TeamIntent = z.infer<typeof teamIntentSchema>;
-export type PendingTeamCommand = {
-  accountId: string;
-  eventId: string;
-  commandId: string;
-  intent: TeamIntent;
-  baseVersion: number;
-  dependsOn: string | null;
-  ordinal: number;
-};
+const pendingTeamCommandSchema = z.object({
+  accountId: z.uuid(),
+  eventId: z.uuid(),
+  commandId: z.uuid(),
+  intent: teamIntentSchema,
+  baseVersion: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  dependsOn: z.uuid().nullable(),
+  ordinal: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+});
+export type PendingTeamCommand = z.infer<typeof pendingTeamCommandSchema>;
 
 // Read snapshot + intent in one transaction. No local ticket or owner is authority.
 export async function readTeamWorkspace(session: Session, eventId: string) {
@@ -48,6 +49,23 @@ export async function readTeamWorkspace(session: Session, eventId: string) {
         .where("[accountId+eventId]")
         .equals([session.accountId, eventId])
         .sortBy("ordinal");
+      const lastByCase = new Map<string, string>();
+      let ordinal = 0;
+      for (const row of pending) {
+        const c = pendingTeamCommandSchema.parse(row);
+        if (
+          c.accountId !== session.accountId ||
+          c.eventId !== eventId ||
+          c.commandId !== c.intent.commandId ||
+          c.ordinal <= ordinal ||
+          c.dependsOn !== (lastByCase.get(c.intent.caseId) ?? null)
+        )
+          throw new Error(
+            "Inconsistent team outbox. Preserve storage for recovery.",
+          );
+        ordinal = c.ordinal;
+        lastByCase.set(c.intent.caseId, c.commandId);
+      }
       // Provisional intake and notes remain separate from confirmed server fields.
       return { snapshot, pending };
     },

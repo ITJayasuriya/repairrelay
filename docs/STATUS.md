@@ -424,3 +424,17 @@ browser fixtures. Next: migration/role/cap/two-tab coverage, strict review and f
 regressions, then update existing PR25. This slice has no OAuth, sender, team UI or
 acknowledgment handling; server RPCs remain the authority. No hosted mutation or
 deployment. Remaining v1 and January5 deadline unchanged.
+
+Day 10 final storage review: v1-to-v2 cache upgrade retains snapshots/control;
+repairer intake and unassigned notes reject; actual 499->500 save succeeds and
+501st rejects while retries remain possible. Two real tabs serialize dependent
+notes. Review added runtime durable-command validation and rejects corrupted
+identity/order/dependency chains without deleting intent. No new structural
+finding; decision010 records boundaries and sender prerequisites. Full final
+source-tree check,14 unit/contract tests,build and42 Chromium/WebKit tests pass.
+An added test initially omitted the context fixture; fixed before final checks.
+Existing live demo intake/claim/note/reload passes in fresh Chromium after fixing
+a verification selector that assumed a category. No UI changes or deployment.
+Next: push existing PR25 for required exact-head Linux CI; merge still blocked by
+prior automatic approval rejection. OAuth and account lifecycle, sender/receipts,
+conflicts/team UI, PWA, ORDS and release/pilot scope remain. No quota failure.
