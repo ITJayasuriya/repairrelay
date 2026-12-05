@@ -55,7 +55,7 @@ export const teamBootstrapSchema = z.object({
 });
 export type TeamSnapshot = z.infer<typeof teamBootstrapSchema>;
 
-const applied = z.object({
+export const teamAppliedSchema = z.object({
   status: z.literal("applied"),
   seq: counter.positive(),
   case: teamCaseSchema,
@@ -66,7 +66,7 @@ const change = z.discriminatedUnion("kind", [
     seq: counter.positive(),
     case_id: z.uuid(),
     kind: z.enum(["create", "claim", "note", "status", "reassign", "close"]),
-    data: applied,
+    data: teamAppliedSchema,
   }),
   z.object({
     seq: counter.positive(),

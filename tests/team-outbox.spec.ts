@@ -53,6 +53,7 @@ test("team provisional intake and dependent notes survive rollback, races and re
         teamCache.control,
         teamCache.events,
         teamCache.commands,
+        teamCache.deliveries,
         async () => {
           await queueTeamIntent(session, eventId, create);
           throw new Error("Injected disk failure after outbox write");
@@ -379,7 +380,7 @@ test("v1 cache upgrades retain snapshots; repairer rules and queue bound preserv
       version: teamCache.verno,
     };
   });
-  expect(result.version).toBe(2);
+  expect(result.version).toBe(3);
   expect(result.upgraded.snapshot.cases).toHaveLength(1);
   expect(result.upgraded.snapshot.event.next_ticket_no).toBe(2);
   expect(result.upgraded.pending).toEqual([]);

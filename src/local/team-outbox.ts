@@ -84,8 +84,18 @@ export async function queueTeamIntent(
     teamCache.control,
     teamCache.events,
     teamCache.commands,
+    teamCache.deliveries,
     async () => {
       const { snapshot, pending } = await readTeamWorkspace(session, eventId);
+      const delivered = await teamCache.deliveries.get([
+        session.accountId,
+        eventId,
+        intent.commandId,
+      ]);
+      if (delivered?.result)
+        throw new Error(
+          "Command is already acknowledged. Do not reuse its identity.",
+        );
       const previous = pending.find((c) => c.commandId === intent.commandId);
       if (previous) {
         if (JSON.stringify(previous.intent) !== JSON.stringify(intent))

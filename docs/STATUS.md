@@ -438,3 +438,97 @@ a verification selector that assumed a category. No UI changes or deployment.
 Next: push existing PR25 for required exact-head Linux CI; merge still blocked by
 prior automatic approval rejection. OAuth and account lifecycle, sender/receipts,
 conflicts/team UI, PWA, ORDS and release/pilot scope remain. No quota failure.
+
+Day 10 exit 2026-12-04T01:14:21.460664+00:00: target2/actual2 commits08047ef and6a11703
+pushed to existing PR25 at6a117036ff249d11f9abfd65393d125b4b8bb66f. Ten real
+local Supabase Chromium REST/cache contracts additionally pass. Final check
+passes; source tree unchanged from passing14 unit/build/42 browser suite.
+GitHub connector currently returns no workflow runs or combined statuses for
+this head; Linux CI is unconfirmed, never waived. Checkpoint awaiting_ci. Prior
+merge approval rejection still applies; no merge retry, hosted change or deploy.
+Final checkpoint/status deliberately remain dirty with post-push evidence. Own
+writer lock released on exit. Next existing run checks this exact head/CI (and
+missing trigger if still absent), then OAuth/account lifecycle and sender.
+
+December4 recovery 2026-12-04T13:49:08.332698+00:00: unchanged PR25 head6a11703 confirmed.
+Required CI47242437101 attempt1 was cancelled during browser installation;
+check,unit,build and database steps passed, browser steps skipped. Retried the
+cancelled quality job once; new job145090722079 is in_progress at setup.
+No source/test/deployment changes or additional commits; daily target2/actual2
+retained. Existing local14 unit/42 Chromium-WebKit/10 REST-cache passing results
+remain prior-run evidence, not rerun. Prior automatic approval merge rejection
+requires owner approval; no merge retry or bypass. Checkpoint awaiting_ci.
+Next existing run checks attempt2 at exact head, then auth/sender implementation.
+Full v1 remains incomplete; January5 deadline unchanged. Own writer lock released
+on exit; final checkpoint/status preserved locally for next meaningful commit.
+
+December4 additional recovery 2026-12-04T14:55:26.836746+00:00: PR25 unchanged head6a11703;
+CI47242437101 attempt2 quality success verified via run/jobs/logs. Check,14
+unit/contract,build,DB suites,10 real REST/cache browser contracts and63
+Chromium/Firefox/WebKit tests passed. CI tested GitHub merge checkout e78640e
+(head6a11703 into unchanged main686230c). No local test rerun claimed.
+Daily target2/actual2 retained (08047ef,6a11703); no new source work or padding.
+Checkpoint blocked_other: CI resolved,prior automatic approval merge rejection
+for missing trusted merge authorization still requires owner approval;no retry.
+Open PR1/2/12/19/20/24 heads unchanged from prior triage; dependency compatibility
+reviews remain deferred and placeholder12 is not integrated. No merge,hosted
+mutation,deployment or quota failure. Live1507fff prior evidence retained,not
+reverified here. Pending integration dates from December2; no completed-day
+claim. January5 unchanged; remaining OAuth/account lifecycle,sender/receipts,
+team/conflict UI,PWA,ORDS,device/load/pilot/release scope stays explicit.
+Next owner approval,then recheck head/CI and normal merge/main verification.
+Final checkpoint/status preserved locally;own writer lock released on exit.
+
+December4 owner-approved integration 2026-12-04T15:19:18.667547+00:00: owner explicitly confirmed
+scheduled merge approval in chat. Rechecked PR25 head6a11703,required quality
+success,unchanged base686230c and main ruleset (zero separate approvals required,
+resolved threads,strict quality,no bypass). Ponytail/Thermo review of actual
+contracts/cache/outbox,migrations and regression diff found no new structural
+blocker; no dependency/grant expansion or file crossing1,000 lines. Normal
+SHA-bound squash merge succeeded as49039fc5975a5f0018d2f870484f76c89dbceda6.
+PR closure/merge SHA independently re-read; no fabricated review approval.
+Local main fast-forwarded using ancestor/CAS guard; tree identical to tested
+head6a11703 and both dirty evidence files preserved. Post-merge check,14 unit
+tests and build passed. Main CI47363269785 is in_progress at last read; not
+claimed passed. Pre-merge Linux CI passed63 three-engine browser tests plus
+DB/REST suites as above. PR description corrected to remove stale blocker.
+Daily target2/actual2 unchanged; completed_day now records integrated storage
+goal. No frontend deployment or hosted migration for unexposed team groundwork.
+Next existing run cheaply checks main CI; next implementation remains OAuth/
+account lifecycle,immutable dependent sender/receipts,team conflicts/UI,then
+PWA,ORDS,close checklist,device/load/pilot/release. V1 incomplete;Jan5 unchanged.
+Merge authorization blocker resolved;explicit owner approval persists. Final
+checkpoint/status remain dirty for next meaningful commit;own lock released.
+
+December5 implementation on build/team-sender: retained random target two.
+Main CI47363269785 confirmed green. Open PR1/2/12/19/20/24 are not mergeable;
+placeholder12 remains untrusted and dependency compatibility review deferred.
+Implemented cache v3 frozen RPC envelopes and event-lifetime local receipts;
+create/note sends preserve original hash inputs after loss/reload. Feed pulls
+remain authoritative and receipts never manufacture a cursor. Acknowledgment
+atomically records receipt, removes pending intent and releases only a dependent
+append-only note with confirmed base version. Foreground sync is bounded and
+checks account generation before requests and persistence. Fixed-account/token
+transport is required; production OAuth adapter and warning UI remain next.
+Real local Supabase browser contracts pass (11 groups), including actual lost
+create and dependent note responses, reload/retry, exactly one ticket/two notes,
+receipt history and base versions 0/1/2. Local initial browser attempts could not
+start because pinned browser binaries were missing; installed Chromium/WebKit.
+No hosted data, dependencies, frontend UI or deployment changed. Existing public
+demo verification and full local regression results to be recorded after checks.
+Next: review/test/PR this sender, then OAuth lifecycle and team screens/conflicts,
+two-tab lease, PWA/update/storage recovery, ORDS export/close checklist, device/
+load/accessibility/pilot/release. Full v1 incomplete; January5 unchanged.
+
+December5 validation on8a486d9 plus real-REST regression working tree:
+check,14 unit tests and build passed;44 Chromium/WebKit tests passed. Eleven
+local Supabase Chromium browser contract groups passed. Final bounded-feed
+adjustment permits success on the twentieth page; affected sender tests rerun
+next before PR. Decision011 records strict review and remaining boundaries.
+Core8a486d9 committed. Initial live verification saved intake/claim/note but its
+reload selector assumed Kettle; corrected category-independent selector pending.
+No product defect inferred from that verification-script timeout.
+
+Final affected tests after bounded-feed adjustment:2/2 Chromium/WebKit sender
+regressions and all11 real local Supabase browser contract groups passed.
+Required Linux CI remains a merge gate; local Firefox was not run.
