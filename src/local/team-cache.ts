@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable, type Table } from "dexie";
 import { z } from "zod";
+import type { TeamDelivery } from "./team-delivery";
 import type { PendingTeamCommand } from "./team-outbox";
 import {
   parseTeamBootstrap,
@@ -21,6 +22,7 @@ export const teamCache = new Dexie("repairrelay-team-cache-v1") as Dexie & {
   control: EntityTable<ActiveAccount, "id">;
   events: Table<CachedEvent, [string, string]>;
   commands: Table<PendingTeamCommand, [string, string, string]>;
+  deliveries: Table<TeamDelivery, [string, string, string]>;
 };
 teamCache
   .version(1)
@@ -30,6 +32,13 @@ teamCache.version(2).stores({
   control: "id",
   events: "[accountId+eventId], accountId",
   commands: "[accountId+eventId+commandId], [accountId+eventId]",
+});
+
+teamCache.version(3).stores({
+  control: "id",
+  events: "[accountId+eventId], accountId",
+  commands: "[accountId+eventId+commandId], [accountId+eventId]",
+  deliveries: "[accountId+eventId+commandId], [accountId+eventId]",
 });
 
 export async function activateTeamAccount(
