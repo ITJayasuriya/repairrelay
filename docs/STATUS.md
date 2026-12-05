@@ -519,3 +519,16 @@ demo verification and full local regression results to be recorded after checks.
 Next: review/test/PR this sender, then OAuth lifecycle and team screens/conflicts,
 two-tab lease, PWA/update/storage recovery, ORDS export/close checklist, device/
 load/accessibility/pilot/release. Full v1 incomplete; January5 unchanged.
+
+December5 validation on8a486d9 plus real-REST regression working tree:
+check,14 unit tests and build passed;44 Chromium/WebKit tests passed. Eleven
+local Supabase Chromium browser contract groups passed. Final bounded-feed
+adjustment permits success on the twentieth page; affected sender tests rerun
+next before PR. Decision011 records strict review and remaining boundaries.
+Core8a486d9 committed. Initial live verification saved intake/claim/note but its
+reload selector assumed Kettle; corrected category-independent selector pending.
+No product defect inferred from that verification-script timeout.
+
+Final affected tests after bounded-feed adjustment:2/2 Chromium/WebKit sender
+regressions and all11 real local Supabase browser contract groups passed.
+Required Linux CI remains a merge gate; local Firefox was not run.

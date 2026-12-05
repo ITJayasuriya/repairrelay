@@ -4,19 +4,23 @@
   "state": "in_progress",
   "planned_daily_goal": "Immutable retry-safe team sender with transactional acknowledgments and dependent ordering",
   "commit_target": 2,
-  "completed_unit_ids": [],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "immutable-team-delivery",
+    "real-sender-response-loss-regressions"
+  ],
+  "actual_commit_shas": ["8a486d9"],
   "branch": "build/team-sender",
   "open_pr": null,
-  "last_tested_sha": "49039fc5975a5f0018d2f870484f76c89dbceda6",
+  "last_tested_sha": "8a486d9",
   "actual_test_results": [
-    "Working tree check,14 unit tests,build passed before final bounded-pull adjustment",
-    "11 real local Supabase browser contract groups passed including sender loss/reload dependencies; full Chromium/WebKit suite running"
+    "check,14 unit/contract tests,build passed on final source",
+    "44 Chromium/WebKit tests passed; affected sender2/2 rerun after final bounded-pull adjustment passed",
+    "11 real local Supabase Chromium browser contract groups passed on final source"
   ],
-  "next_action": "Complete sender regression/review, commit core and real REST regression evidence, push PR and inspect required CI",
+  "next_action": "Commit real sender regression/review evidence and push PR; await required Linux quality",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-05T14:35:59.269080+00:00",
+  "updated_at": "2026-12-05T14:37:34.760747+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

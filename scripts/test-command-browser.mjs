@@ -50,6 +50,7 @@ const token = (actor) => {
 };
 const actors = [randomUUID(), randomUUID(), randomUUID()];
 const event = randomUUID();
+const senderEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
 // Fail before starting a server or creating fixtures if local prerequisites are missing.
@@ -404,10 +405,170 @@ try {
   console.log(
     "PASS: actual REST bootstrap and workflow/closure pages persist atomically through reload",
   );
+  assert.equal(
+    (
+      await rpc(0, "create_event", {
+        p_event_id: senderEvent,
+        p_title: "Synthetic sender",
+        p_event_date: "2026-12-05",
+        p_timezone: "UTC",
+      })
+    ).http,
+    200,
+  );
+  const senderBootstrap = await rpc(0, "bootstrap_repair_event", {
+    p_event_id: senderEvent,
+  });
+  assert.equal(senderBootstrap.http, 200);
+  const senderFixture = await pages[0].evaluate(
+    async ({ account, event, snapshot }) => {
+      const { activateTeamAccount, cacheTeamBootstrap } =
+        await import("/src/local/team-cache.ts");
+      const { queueTeamIntent } = await import("/src/local/team-outbox.ts");
+      const session = await activateTeamAccount(account);
+      await cacheTeamBootstrap(session, event, snapshot);
+      const caseId = crypto.randomUUID();
+      const create = {
+        commandId: crypto.randomUUID(),
+        caseId,
+        kind: "create",
+        payload: { category: "Other", fault: "Synthetic sender" },
+      };
+      await queueTeamIntent(session, event, create);
+      for (const body of ["First offline context", "Second offline context"])
+        await queueTeamIntent(session, event, {
+          commandId: crypto.randomUUID(),
+          caseId,
+          kind: "note",
+          payload: { body },
+        });
+      return { session, create };
+    },
+    { account: actors[0], event: senderEvent, snapshot: senderBootstrap.data },
+  );
+  const send = () =>
+    pages[0].evaluate(
+      async ({ session, event, url, key, access }) => {
+        const { syncTeamEvent } = await import("/src/sync/team-sync.ts");
+        const { readTeamWorkspace } = await import("/src/local/team-outbox.ts");
+        const request = async (name, args) => {
+          const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
+            method: "POST",
+            headers: {
+              apikey: key,
+              Authorization: `Bearer ${access}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(args),
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!response.ok) throw new Error("RPC rejected");
+          return response.json();
+        };
+        let failed = false;
+        try {
+          await syncTeamEvent(session, event, {
+            accountId: session.accountId,
+            apply: (envelope) => request("apply_repair_command", envelope),
+            pull: (id, after) =>
+              request("pull_repair_changes", {
+                p_event_id: id,
+                p_after: after,
+              }),
+          });
+        } catch {
+          failed = true;
+        }
+        return { failed, workspace: await readTeamWorkspace(session, event) };
+      },
+      {
+        session: senderFixture.session,
+        event: senderEvent,
+        url: local.API_URL,
+        key: local.ANON_KEY,
+        access: token(actors[0]),
+      },
+    );
+  await pages[0].route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  const lostCreate = await send();
+  assert.equal(lostCreate.failed, true);
+  assert.equal(lostCreate.workspace.pending.length, 3);
+  assert.equal(lostCreate.workspace.snapshot.cases.length, 0);
+  await pages[0].reload();
+  // Lose the first dependent note response after the retried create is acknowledged.
+  let lostNote = false;
+  await pages[0].route("**/rpc/apply_repair_command", async (route) => {
+    if (!lostNote && route.request().postDataJSON().p_kind === "note") {
+      lostNote = true;
+      await route.fetch();
+      await route.abort("failed");
+    } else await route.continue();
+  });
+  const lost = await send();
+  assert.equal(lost.failed, true);
+  assert.equal(lost.workspace.pending.length, 2);
+  assert.equal(lost.workspace.snapshot.cases.length, 1);
+  await pages[0].unroute("**/rpc/apply_repair_command");
+  await pages[0].reload();
+  const done = await send();
+  assert.equal(done.failed, false);
+  assert.equal(done.workspace.pending.length, 0);
+  assert.equal(done.workspace.snapshot.notes.length, 2);
+  assert.equal(done.workspace.snapshot.cursor, 3);
+  assert.equal(
+    sql(
+      `select count(*) from public.applied_commands where event_id='${senderEvent}'`,
+    ),
+    "3",
+  );
+  assert.equal(
+    sql(`select next_ticket_no from public.events where id='${senderEvent}'`),
+    "2",
+  );
+  const receipts = await pages[0].evaluate(
+    async ({ session, event, create }) => {
+      const { teamCache } = await import("/src/local/team-cache.ts");
+      const { queueTeamIntent } = await import("/src/local/team-outbox.ts");
+      let rejected = false;
+      try {
+        await queueTeamIntent(session, event, create);
+      } catch {
+        rejected = true;
+      }
+      return {
+        rejected,
+        rows: await teamCache.deliveries
+          .where("[accountId+eventId]")
+          .equals([session.accountId, event])
+          .toArray(),
+      };
+    },
+    {
+      session: senderFixture.session,
+      event: senderEvent,
+      create: senderFixture.create,
+    },
+  );
+  assert.equal(receipts.rejected, true);
+  assert.deepEqual(
+    receipts.rows.map((r) => r.envelope.p_base_version).sort(),
+    [0, 1, 2],
+  );
+  assert.ok(receipts.rows.every((r) => r.result));
+  console.log(
+    "PASS: real sender retries lost create/note responses across reload, orders dependent notes, retains receipts and allocates one ticket",
+  );
 } finally {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id='${event}';delete from public.applied_commands where event_id='${event}';delete from public.case_notes where event_id='${event}';delete from public.repair_cases where event_id='${event}';delete from public.event_members where event_id='${event}';delete from public.events where id='${event}';delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}');delete from public.events where id in ('${event}','${senderEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }
