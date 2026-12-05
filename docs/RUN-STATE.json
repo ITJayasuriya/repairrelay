@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-04",
-  "state": "awaiting_ci",
-  "planned_daily_goal": "Transactional provisional team intake and dependent immutable notes with browser recovery coverage",
+  "local_date": "2026-12-05",
+  "state": "in_progress",
+  "planned_daily_goal": "Immutable retry-safe team sender with transactional acknowledgments and dependent ordering",
   "commit_target": 2,
   "completed_unit_ids": [
-    "transactional-provisional-intake-notes",
-    "cache-upgrade-outbox-integrity-browser-regressions"
+    "immutable-team-delivery",
+    "real-sender-response-loss-regressions"
   ],
-  "actual_commit_shas": ["08047ef3d346df3504758cc9ef5293d104b3c038"],
-  "branch": "build/team-workflow",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
-  "last_tested_sha": "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571",
+  "actual_commit_shas": ["8a486d9"],
+  "branch": "build/team-sender",
+  "open_pr": null,
+  "last_tested_sha": "8a486d9",
   "actual_test_results": [
-    "Final source tree: check,14 unit/contract tests,build passed",
-    "42 Chromium/WebKit tests passed including migration,cap,two-tab,corruption and prior demo/cache journeys",
-    "Live existing production intake/claim/note/reload passed in fresh Chromium"
+    "check,14 unit/contract tests,build passed on final source",
+    "44 Chromium/WebKit tests passed; affected sender2/2 rerun after final bounded-pull adjustment passed",
+    "11 real local Supabase Chromium browser contract groups passed on final source"
   ],
-  "next_action": "Commit reviewed migration/integrity/boundary coverage, push existing PR25, inspect required Linux CI at new exact head. Do not retry previously rejected merge without owner approval. Then OAuth/account lifecycle and immutable RPC sender/receipt handling.",
+  "next_action": "Commit real sender regression/review evidence and push PR; await required Linux quality",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Auto-review rejected PR25 merge despite scheduled merge authority; owner approval needed before merging.",
-  "updated_at": "2026-12-04T01:12:52.098552+00:00",
+  "blocker": null,
+  "updated_at": "2026-12-05T14:37:34.760747+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -37,19 +37,23 @@
     }
   },
   "ci": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47038828416",
-    "tested_sha": "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571",
-    "result": "success; required quality passed at exact a7aa8b5: check,14 unit/contract,build,DB assertions/races,10 real Chromium REST/cache contracts,54 Chromium/Firefox/WebKit browser tests"
+    "tested_sha": "6a117036ff249d11f9abfd65393d125b4b8bb66f",
+    "run_id": 47242437101,
+    "job_id": 145090722079,
+    "result": "Attempt2 quality success: check,14 unit/contract tests,build,DB suites,10 real REST/browser-cache contracts and63 Chromium/Firefox/WebKit tests passed.",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47242437101",
+    "attempt": 2,
+    "ci_checkout_sha": "e78640e4f941b947f0cf29d357fe855413f07313"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/22",
-  "merged_sha": "7dea4c95d57fa1b79b4245c4e308d4d5206bcb9d",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
+  "merged_sha": "49039fc5975a5f0018d2f870484f76c89dbceda6",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December3 target3/actual3 implementation complete on PR25; exact-head required CI now passed. Merge blocked by prior automatic approval rejection requiring owner action, not CI. No new commits,merge,deployment,hosted writes or quota failure in recovery. Jan5 deadline unchanged; team/PWA/export/release incomplete.",
+  "delivery_notes": "December4 target2/actual2 retained; PR25 normal SHA-bound squash merged49039fc after explicit owner approval and green required quality check. Local main tree matches tested head; post-merge check,14 unit tests,build passed. No hosted migration or frontend deployment for unexposed team groundwork. Full v1 incomplete;Jan5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
     "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
@@ -59,13 +63,19 @@
     "post_merge": "npm ci (zero advisories),11 domain tests,build passed; initial check failed only newly-written checkpoint formatting; format and repeat check next"
   },
   "previous_day": {
-    "local_date": "2026-12-03",
-    "commit_target": 3,
+    "local_date": "2026-12-04",
+    "commit_target": 2,
     "actual_commit_shas": [
-      "7037048af917a13dc4c568d1809007ef7e05a080",
-      "035c2609fb5be88281d09cfca67686b561d8fdbc",
-      "a7aa8b59e63e77baf439f13f4db9ff2a2a06e571"
+      "08047ef3d346df3504758cc9ef5293d104b3c038",
+      "6a117036ff249d11f9abfd65393d125b4b8bb66f"
     ],
-    "state": "blocked_other"
-  }
+    "state": "completed_day"
+  },
+  "post_merge_ci": {
+    "run_id": 47363269785,
+    "sha": "49039fc5975a5f0018d2f870484f76c89dbceda6",
+    "status": "success",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47363269785"
+  },
+  "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }
