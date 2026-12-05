@@ -1,26 +1,30 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-05",
+  "local_date": "2026-12-06",
   "state": "in_progress",
-  "planned_daily_goal": "Immutable retry-safe team sender with transactional acknowledgments and dependent ordering",
-  "commit_target": 2,
-  "completed_unit_ids": [
-    "immutable-team-delivery",
-    "real-sender-response-loss-regressions"
-  ],
-  "actual_commit_shas": ["8a486d9"],
-  "branch": "build/team-sender",
+  "planned_daily_goal": "Integrate verified sender; fixed-account authenticated transport with timeout and account lifecycle recovery",
+  "commit_target": 5,
+  "completed_unit_ids": ["verified-fixed-account-transport"],
+  "actual_commit_shas": [],
+  "branch": "build/team-auth-transport",
   "open_pr": null,
-  "last_tested_sha": "8a486d9",
+  "last_tested_sha": "b6cbb93258fe36b667503c8cbebe6a10eb685ac2 plus transport working tree",
   "actual_test_results": [
-    "check,14 unit/contract tests,build passed on final source",
-    "44 Chromium/WebKit tests passed; affected sender2/2 rerun after final bounded-pull adjustment passed",
-    "11 real local Supabase Chromium browser contract groups passed on final source"
+    "check,23 unit/contract tests,build passed",
+    "44 Chromium/WebKit browser tests passed; local Firefox unrun",
+    "12 real local Supabase Chromium contract groups passed, including actual Auth verification, expired token, offline/reconnect and lost sender responses",
+    "Read-only production1507fff mobile page/revision/intake control passed; live mutation rejected by auto-review and not retried"
   ],
-  "next_action": "Commit real sender regression/review evidence and push PR; await required Linux quality",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit verified transport; commit real Auth/sender regression coverage and review decision; open PR and inspect required exact-head CI",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "src/api/team-transport.ts",
+    "src/api/team-transport.test.ts",
+    "scripts/test-command-browser.mjs"
+  ],
   "blocker": null,
-  "updated_at": "2026-12-05T14:37:34.760747+00:00",
+  "updated_at": "2026-12-05T19:56:26.011308+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -37,23 +41,21 @@
     }
   },
   "ci": {
-    "tested_sha": "6a117036ff249d11f9abfd65393d125b4b8bb66f",
-    "run_id": 47242437101,
-    "job_id": 145090722079,
-    "result": "Attempt2 quality success: check,14 unit/contract tests,build,DB suites,10 real REST/browser-cache contracts and63 Chromium/Firefox/WebKit tests passed.",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47242437101",
-    "attempt": 2,
-    "ci_checkout_sha": "e78640e4f941b947f0cf29d357fe855413f07313"
+    "tested_sha": "b1baf7aae6d30008a326da9cdc755008a0a12a97",
+    "run_id": 47531633331,
+    "job_id": 145709906424,
+    "result": "in_progress; no pass claimed",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47531633331"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/25",
-  "merged_sha": "49039fc5975a5f0018d2f870484f76c89dbceda6",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/26",
+  "merged_sha": "b6cbb93258fe36b667503c8cbebe6a10eb685ac2",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December4 target2/actual2 retained; PR25 normal SHA-bound squash merged49039fc after explicit owner approval and green required quality check. Local main tree matches tested head; post-merge check,14 unit tests,build passed. No hosted migration or frontend deployment for unexposed team groundwork. Full v1 incomplete;Jan5 unchanged.",
+  "delivery_notes": "December5 target2/actual2. Sender infrastructure tested/pushed PR26, not merged/deployed. Live existing demo verified after correcting two selector assumptions. No hosted changes or quota failure; full v1 incomplete,January5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
     "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
@@ -63,13 +65,13 @@
     "post_merge": "npm ci (zero advisories),11 domain tests,build passed; initial check failed only newly-written checkpoint formatting; format and repeat check next"
   },
   "previous_day": {
-    "local_date": "2026-12-04",
+    "local_date": "2026-12-05",
+    "state": "awaiting_ci",
     "commit_target": 2,
     "actual_commit_shas": [
-      "08047ef3d346df3504758cc9ef5293d104b3c038",
-      "6a117036ff249d11f9abfd65393d125b4b8bb66f"
-    ],
-    "state": "completed_day"
+      "8a486d99c7f381d075b54f5f3d681203770219ae",
+      "b1baf7aae6d30008a326da9cdc755008a0a12a97"
+    ]
   },
   "post_merge_ci": {
     "run_id": 47363269785,

@@ -532,3 +532,37 @@ No product defect inferred from that verification-script timeout.
 Final affected tests after bounded-feed adjustment:2/2 Chromium/WebKit sender
 regressions and all11 real local Supabase browser contract groups passed.
 Required Linux CI remains a merge gate; local Firefox was not run.
+
+December5 checkpoint 2026-12-05T14:38:41.919064+00:00: target2/actual2 commits8a486d9 and
+b1baf7a pushed PR26 https://github.com/ITJayasuriya/repairrelay/pull/26.
+Required Linux quality47531633331 is in_progress at reviewed headb1baf7a;
+awaiting_ci,not merged or completed_day. Live existing demo intake/claim/note/
+reload passed after correcting verification selectors (fault text,not category
+or assumed ticket padding). No product UI/deployment/hosted mutation or quota
+failure. Review findings resolved as decision011; no structural blocker.
+Next existing run inspect CI at unchanged head,normal SHA-bound merge when
+green,then OAuth fixed-token adapter/lifecycle and team UI/conflicts. Remaining
+v1 scope and Jan5 deadline unchanged. Final checkpoint/status intentionally
+remain dirty for next coherent work;own writer lock released on exit.
+
+6 December — integrated PR26 after exact b1baf7a required Linux quality47531633331
+passed; SHA-bound normal squash b6cbb93258fe36b667503c8cbebe6a10eb685ac2
+independently verified. New branch build/team-auth-transport uses that merge tree;
+prior dirty checkpoint/status evidence preserved. Daily random target five.
+Implemented a fixed-token transport, verified by Auth /user before use; immutable
+endpoint/headers, 15-second timeouts, no automatic retries/redirects/caching or
+cookies. Safe auth/permission/unavailable/rejected errors expose no server payload.
+23 unit tests, check and build pass. 44 Chromium/WebKit regressions pass; local
+Firefox unrun. Real disposable DB suite now uses Auth-admin-created synthetic users
+and the production adapter for sender recovery: account mismatch, expired token,
+offline foreground attempt, reconnect and lost create/note responses preserve
+three commands and produce exactly one ticket/two notes/three receipts. Initial
+failures exposed incomplete SQL-only Auth fixtures and an unwarmed offline test
+module; both fixed. No hosted data or schema mutations. Read-only live1507fff
+mobile demo/revision/intake-control load passed. Automatic approval rejected the
+proposed live synthetic journey as hosted writes; did not retry that action.
+No frontend UI/deployment change; OAuth callback/token refresh lifecycle and team
+screens remain unfinished. Next: strict review, real regression commit/PR and
+required Linux CI, then OAuth/account transitions, team UI/conflicts, two-tab
+lease/reconnect, PWA, ORDS,close checklist,device/load/pilot/release. V1 incomplete;
+January5 unchanged. Two substantive units planned, rather than padding to five.
