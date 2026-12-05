@@ -4,18 +4,21 @@
   "state": "in_progress",
   "planned_daily_goal": "Integrate verified sender; fixed-account authenticated transport with timeout and account lifecycle recovery",
   "commit_target": 5,
-  "completed_unit_ids": ["verified-fixed-account-transport"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "verified-fixed-account-transport",
+    "real-auth-sender-regressions"
+  ],
+  "actual_commit_shas": ["1b27266"],
   "branch": "build/team-auth-transport",
   "open_pr": null,
-  "last_tested_sha": "b6cbb93258fe36b667503c8cbebe6a10eb685ac2 plus transport working tree",
+  "last_tested_sha": "1b27266 plus integration/review working tree",
   "actual_test_results": [
     "check,23 unit/contract tests,build passed",
     "44 Chromium/WebKit browser tests passed; local Firefox unrun",
     "12 real local Supabase Chromium contract groups passed, including actual Auth verification, expired token, offline/reconnect and lost sender responses",
     "Read-only production1507fff mobile page/revision/intake control passed; live mutation rejected by auto-review and not retried"
   ],
-  "next_action": "Commit verified transport; commit real Auth/sender regression coverage and review decision; open PR and inspect required exact-head CI",
+  "next_action": "Push reviewed transport branch and open PR; required Linux quality must pass at exact head before normal merge",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -24,7 +27,7 @@
     "scripts/test-command-browser.mjs"
   ],
   "blocker": null,
-  "updated_at": "2026-12-05T19:56:26.011308+00:00",
+  "updated_at": "2026-12-05T19:57:31.601886+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

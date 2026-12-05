@@ -566,3 +566,13 @@ screens remain unfinished. Next: strict review, real regression commit/PR and
 required Linux CI, then OAuth/account transitions, team UI/conflicts, two-tab
 lease/reconnect, PWA, ORDS,close checklist,device/load/pilot/release. V1 incomplete;
 January5 unchanged. Two substantive units planned, rather than padding to five.
+
+December6 final local validation: check,23 unit/contract tests and build pass;
+44 local Chromium/WebKit tests pass. All12 local Supabase Chromium contract
+groups pass again after adding real verified-bootstrap assertions (cursor3,
+one case,two notes). Decision012 records Ponytail/Thermo self-review: no structural
+blocker; fixed contextual typing and simplified Auth403 classification. Core
+1b27266 committed; integration/review is the second substantive unit. Target5,
+actual2 intended; no padding. No OAuth/UI/full-v1 completion claimed. Next: push
+PR at final reviewed head and inspect required Linux quality; no deployment is
+needed for this unexposed adapter. Existing main now includes PR26 sender only.
