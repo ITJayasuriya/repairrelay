@@ -177,3 +177,14 @@ test("a switch during cache commit clears authority after the stale activation",
   expect(writes).toEqual([null, account, null]);
   owner.dispose();
 });
+
+test("an anonymous initial session invalidates authority left by a prior app visit", async () => {
+  const owner = createTeamAuth(config);
+  auth.getSession.mockResolvedValueOnce({ data: { session: null } });
+  notify("INITIAL_SESSION", null);
+  await expect(owner.connect()).rejects.toMatchObject({
+    reason: "authentication",
+  });
+  expect(mocks.activate).toHaveBeenLastCalledWith(null);
+  owner.dispose();
+});

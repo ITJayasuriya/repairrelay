@@ -49,6 +49,7 @@ const token = (actor, exp = Math.floor(Date.now() / 1000) + 600) => {
   return `${body}.${createHmac("sha256", secret).update(body).digest("base64url")}`;
 };
 const actors = [randomUUID(), randomUUID(), randomUUID()];
+const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
 const senderEvent = randomUUID();
 const caseId = randomUUID();
@@ -76,6 +77,7 @@ try {
         id,
         email: `${id}@example.invalid`,
         email_confirm: true,
+        password: authPassword,
       }),
       signal: AbortSignal.timeout(10000),
     });
@@ -632,6 +634,123 @@ try {
     [0, 1, 2],
   );
   assert.ok(receipts.rows.every((r) => r.result));
+  const lifecycle = await pages[0].evaluate(
+    async ({ url, key, account, other, password, event }) => {
+      const { createTeamAuth } = await import("/src/api/team-auth.ts");
+      const { teamCache, requireActive } =
+        await import("/src/local/team-cache.ts");
+      const { queueTeamIntent, readTeamWorkspace } =
+        await import("/src/local/team-outbox.ts");
+      const owner = createTeamAuth({ url, publishableKey: key });
+      try {
+        const { error } = await owner.auth.signInWithPassword({
+          email: `${account}@example.invalid`,
+          password,
+        });
+        if (error) throw new Error("Local fixture login failed");
+        const first = await owner.connect();
+        await queueTeamIntent(first.session, event, {
+          commandId: crypto.randomUUID(),
+          caseId: crypto.randomUUID(),
+          kind: "create",
+          payload: { category: "Other", fault: "Retain across logout" },
+        });
+        const before = await readTeamWorkspace(first.session, event);
+        const refreshed = await owner.auth.refreshSession();
+        if (refreshed.error) throw new Error("Local refresh failed");
+        const second = await owner.connect();
+        await requireActive(first.session);
+        const switchResult = await owner.auth.signInWithPassword({
+          email: `${other}@example.invalid`,
+          password,
+        });
+        if (switchResult.error) throw new Error("Local account switch failed");
+        const switched = await owner.connect();
+        let isolation = false;
+        try {
+          await switched.transport.bootstrap(event);
+        } catch {
+          isolation = true;
+        }
+        let oldHandleRejected = false;
+        try {
+          await requireActive(first.session);
+        } catch {
+          oldHandleRejected = true;
+        }
+        const otherPending = await teamCache.commands
+          .where("[accountId+eventId]")
+          .equals([other, event])
+          .count();
+        await owner.auth.signInWithPassword({
+          email: `${account}@example.invalid`,
+          password,
+        });
+        await owner.connect();
+        await owner.signOut();
+        let staleRejected = false;
+        try {
+          await requireActive(second.session);
+        } catch {
+          staleRejected = true;
+        }
+        const retained = await teamCache.commands
+          .where("[accountId+eventId]")
+          .equals([account, event])
+          .count();
+        let anonymousRejected = false;
+        try {
+          await owner.connect();
+        } catch {
+          anonymousRejected = true;
+        }
+        await owner.auth.signInWithPassword({
+          email: `${account}@example.invalid`,
+          password,
+        });
+        const recovered = await owner.connect();
+        const after = await readTeamWorkspace(recovered.session, event);
+        return {
+          isolation,
+          oldHandleRejected,
+          otherPending,
+          staleRejected,
+          anonymousRejected,
+          retained,
+          before: before.pending.length,
+          after: after.pending.length,
+          changedGeneration:
+            recovered.session.generation !== first.session.generation,
+          cursor: (await recovered.transport.bootstrap(event)).cursor,
+        };
+      } finally {
+        owner.dispose();
+      }
+    },
+    {
+      url: local.API_URL,
+      key: local.ANON_KEY,
+      account: actors[0],
+      other: actors[1],
+      password: authPassword,
+      event: senderEvent,
+    },
+  );
+  assert.deepEqual(lifecycle, {
+    isolation: true,
+    oldHandleRejected: true,
+    otherPending: 0,
+    staleRejected: true,
+    anonymousRejected: true,
+    retained: 1,
+    before: 1,
+    after: 1,
+    changedGeneration: true,
+    cursor: 3,
+  });
+  console.log(
+    "PASS: real SDK login/refresh/logout/reauth preserve pending work and reject stale account generations",
+  );
   console.log(
     "PASS: real sender retries lost create/note responses across reload, orders dependent notes, retains receipts and allocates one ticket",
   );

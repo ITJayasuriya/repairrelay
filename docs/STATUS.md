@@ -603,3 +603,17 @@ review serializes cache activation/invalidation so the later transition wins.
 Initial real local Auth login/refresh/logout/reauth with a pending draft passes;
 repeat after final race fix and full browser regressions next. Team entry screens,
 actual Google consent and hosted callback are not delivered by this module.
+
+Day13 verification: 48 Chromium/WebKit tests passed. Real local Auth also verifies
+A→B→A isolation: B cannot bootstrap A's event, receives none of A's pending
+commands; logout/reauth gives A a new generation and its one pending draft.
+Strict review caught initial anonymous startup leaving prior cache authority;
+fixed and covered. Now35 unit/contract tests, check/build pass. Decision013 records
+integration contract/limits and review. Read-only production mobile HTTP200 and
+heading verified; an assumed Register item selector matched zero controls, so no
+intake journey claim. No hosted mutation or deployment. Next: affected regression
+rerun, PR with required Linux CI; then team entry/callback routes, pending-work
+logout review and actual Google consent. V1 remains incomplete; Jan5 unchanged.
+Final affected reruns passed: all13 real local DB browser groups and4 PKCE cases
+in Chromium/WebKit after the anonymous-initial-session fix. Local Firefox unrun;
+Linux CI remains required. No codex/codex-automation labels exist in repository.

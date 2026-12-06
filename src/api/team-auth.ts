@@ -33,7 +33,7 @@ export function createTeamAuth(config: {
     },
   });
   let revision = 0;
-  let account: string | null = null;
+  let account: string | null | undefined;
   let disposed = false;
   let transition = Promise.resolve();
   const { data } = auth.onAuthStateChange((_event, session) => {
