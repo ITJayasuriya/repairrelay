@@ -42,10 +42,10 @@ const local = JSON.parse(
   }),
 );
 assert.equal(local.API_URL, "http://127.0.0.1:54321");
-const token = (actor) => {
+const token = (actor, exp = Math.floor(Date.now() / 1000) + 600) => {
   const encode = (value) =>
     Buffer.from(JSON.stringify(value)).toString("base64url");
-  const body = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: actor, role: "authenticated", aud: "authenticated", exp: Math.floor(Date.now() / 1000) + 600 })}`;
+  const body = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: actor, role: "authenticated", aud: "authenticated", exp })}`;
   return `${body}.${createHmac("sha256", secret).update(body).digest("base64url")}`;
 };
 const actors = [randomUUID(), randomUUID(), randomUUID()];
@@ -62,9 +62,27 @@ const server = await createServer({
 await server.listen();
 let browser;
 try {
-  sql(
-    `insert into auth.users(id) values ${actors.map((id) => `('${id}')`).join(",")};`,
-  );
+  // Auth-managed disposable users also support real /auth/v1/user verification.
+  assert.ok(local.SERVICE_ROLE_KEY);
+  for (const id of actors) {
+    const response = await fetch(`${local.API_URL}/auth/v1/admin/users`, {
+      method: "POST",
+      headers: {
+        apikey: local.SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${local.SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        id,
+        email: `${id}@example.invalid`,
+        email_confirm: true,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    assert.equal(response.ok, true, "Local Auth fixture creation failed");
+    const user = await response.json();
+    assert.equal(user.id, id);
+  }
   browser = await chromium.launch();
   const contexts = await Promise.all(actors.map(() => browser.newContext()));
   const pages = await Promise.all(contexts.map((c) => c.newPage()));
@@ -446,49 +464,79 @@ try {
     },
     { account: actors[0], event: senderEvent, snapshot: senderBootstrap.data },
   );
-  const send = () =>
+  const send = (access = token(actors[0])) =>
     pages[0].evaluate(
       async ({ session, event, url, key, access }) => {
         const { syncTeamEvent } = await import("/src/sync/team-sync.ts");
         const { readTeamWorkspace } = await import("/src/local/team-outbox.ts");
-        const request = async (name, args) => {
-          const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
-            method: "POST",
-            headers: {
-              apikey: key,
-              Authorization: `Bearer ${access}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(args),
-            signal: AbortSignal.timeout(10000),
-          });
-          if (!response.ok) throw new Error("RPC rejected");
-          return response.json();
-        };
+        const { createTeamTransport } =
+          await import("/src/api/team-transport.ts");
         let failed = false;
+        let reason;
         try {
-          await syncTeamEvent(session, event, {
-            accountId: session.accountId,
-            apply: (envelope) => request("apply_repair_command", envelope),
-            pull: (id, after) =>
-              request("pull_repair_changes", {
-                p_event_id: id,
-                p_after: after,
-              }),
-          });
-        } catch {
+          const transport = await createTeamTransport(
+            { url, publishableKey: key },
+            session.accountId,
+            access,
+          );
+          await syncTeamEvent(session, event, transport);
+        } catch (error) {
           failed = true;
+          reason = error.reason;
         }
-        return { failed, workspace: await readTeamWorkspace(session, event) };
+        return {
+          failed,
+          reason,
+          workspace: await readTeamWorkspace(session, event),
+        };
       },
       {
         session: senderFixture.session,
         event: senderEvent,
         url: local.API_URL,
         key: local.ANON_KEY,
-        access: token(actors[0]),
+        access,
       },
     );
+  const mismatch = await pages[0].evaluate(
+    async ({ url, key, access, wrongAccount }) => {
+      const { createTeamTransport } =
+        await import("/src/api/team-transport.ts");
+      try {
+        await createTeamTransport(
+          { url, publishableKey: key },
+          wrongAccount,
+          access,
+        );
+        return false;
+      } catch (error) {
+        return { reason: error.reason, message: error.message };
+      }
+    },
+    {
+      url: local.API_URL,
+      key: local.ANON_KEY,
+      access: token(actors[0]),
+      wrongAccount: actors[1],
+    },
+  );
+  assert.equal(mismatch.reason, "authentication", JSON.stringify(mismatch));
+  await pages[0].evaluate(async () => {
+    await import("/src/sync/team-sync.ts");
+  });
+  const expired = await send(
+    token(actors[0], Math.floor(Date.now() / 1000) - 600),
+  );
+  assert.equal(expired.reason, "authentication");
+  assert.equal(expired.workspace.pending.length, 3);
+  await contexts[0].setOffline(true);
+  const disconnected = await send();
+  assert.equal(disconnected.failed, true);
+  assert.equal(disconnected.workspace.pending.length, 3);
+  await contexts[0].setOffline(false);
+  console.log(
+    "PASS: server-verified auth rejects account mismatch; offline foreground pass retains all work before reconnect",
+  );
   await pages[0].route(
     "**/rpc/apply_repair_command",
     async (route) => {
@@ -532,6 +580,28 @@ try {
     sql(`select next_ticket_no from public.events where id='${senderEvent}'`),
     "2",
   );
+  const verifiedSnapshot = await pages[0].evaluate(
+    async ({ url, key, access, account, event }) => {
+      const { createTeamTransport } =
+        await import("/src/api/team-transport.ts");
+      const transport = await createTeamTransport(
+        { url, publishableKey: key },
+        account,
+        access,
+      );
+      return transport.bootstrap(event);
+    },
+    {
+      url: local.API_URL,
+      key: local.ANON_KEY,
+      access: token(actors[0]),
+      account: actors[0],
+      event: senderEvent,
+    },
+  );
+  assert.equal(verifiedSnapshot.cursor, 3);
+  assert.equal(verifiedSnapshot.cases.length, 1);
+  assert.equal(verifiedSnapshot.notes.length, 2);
   const receipts = await pages[0].evaluate(
     async ({ session, event, create }) => {
       const { teamCache } = await import("/src/local/team-cache.ts");
