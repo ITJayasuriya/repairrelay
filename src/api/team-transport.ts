@@ -18,22 +18,8 @@ export async function createTeamTransport(
   accessToken: string,
 ) {
   z.uuid().parse(accountId);
-  const url = new URL(config.url);
-  if (
-    (url.protocol !== "https:" &&
-      !(
-        url.protocol === "http:" &&
-        ["127.0.0.1", "localhost"].includes(url.hostname)
-      )) ||
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash ||
-    url.pathname !== "/" ||
-    !config.publishableKey ||
-    !accessToken
-  )
-    throw new Error("Invalid team connection configuration.");
+  const url = teamConnectionUrl(config);
+  if (!accessToken) throw new Error("Missing team access token.");
   const headers = Object.freeze({
     apikey: config.publishableKey,
     Authorization: `Bearer ${accessToken}`,
@@ -88,4 +74,26 @@ export async function createTeamTransport(
       }),
   };
   return Object.freeze(transport);
+}
+
+export function teamConnectionUrl(config: {
+  url: string;
+  publishableKey: string;
+}) {
+  const url = new URL(config.url);
+  if (
+    (url.protocol !== "https:" &&
+      !(
+        url.protocol === "http:" &&
+        ["127.0.0.1", "localhost"].includes(url.hostname)
+      )) ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
+    url.pathname !== "/" ||
+    !config.publishableKey
+  )
+    throw new Error("Invalid team connection configuration.");
+  return url;
 }

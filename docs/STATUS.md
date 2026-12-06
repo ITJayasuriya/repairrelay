@@ -576,3 +576,30 @@ blocker; fixed contextual typing and simplified Auth403 classification. Core
 actual2 intended; no padding. No OAuth/UI/full-v1 completion claimed. Next: push
 PR at final reviewed head and inspect required Linux quality; no deployment is
 needed for this unexposed adapter. Existing main now includes PR26 sender only.
+
+December6 final checkpoint 2026-12-05T19:58:34.425333+00:00: PR27 head89a9024 quality47562561454
+in_progress; awaiting_ci, no merge/deployment claimed. Target5/actual2 source
+commits1b27266360bf24ef28c839e151d4633d66a52f75 and
+89a9024bc28604d2ba66dcdd9c1385fe518dcc98. Post-merge PR26 main CI47561967774
+success at b6cbb93. Codex/codex-automation labels unavailable. Next existing
+run checks exact-head CI and merges normally when green, then OAuth lifecycle
+and team UI. Final evidence files intentionally dirty; own lock released on exit.
+
+December6 recovery 2026-12-06T13:51:23.046147+00:00: PR27 reviewed at exact89a9024; required Linux quality47562561454 passed check/unit/build, SQL authorization/races,12 real local DB browser groups and66 Chromium/Firefox/WebKit tests. Strict Ponytail/Thermo self-review found no new structural blocker; no independent approval claimed. Normal SHA-bound squash merge9ce46d422d3474465d47a0f5def06f38e0a93554 verified through GitHub. Local main advanced safely with identical tested tree; dirty progress records preserved. Post-merge check,23 unit/contract tests and build passed. New main CI47657307621 is in progress,not claimed passed. Public demo HTML/assets returned HTTP200; no interactive live journey rerun,no deployment or hosted mutation. No UI changes in this recovery. Daily target5/actual2 source commits1b27266/89a9024 retained without padding.
+
+PR triage: PR31 fails npm ci because TypeScript7.0.2 exceeds typescript-eslint8.74 supported <6.1 range; no force install/merge. New PR28 setup-node major and PR29/30 dependency minors have green CI but need separate actual compatibility/necessity review; not merged merely to clear queue. Prior PR2 remains red,PR12 placeholder remains untouched; PR19/20 not reviewed for current head compatibility.
+
+Daily transport goal integrated; completed_day. Next existing invocation cheaply triages main CI,then next daily goal OAuth login/callback/refresh/account transition recovery. Team screens/conflicts,two-tab lease/reconnect,PWA/update/storage safety,ORDS export,close checklist,load/device/a11y/clean-checkout/pilot/release remain. Full v1 incomplete,January5 deadline unchanged. No quota failure or owner action required for independent implementation. Final checkpoint/status intentionally local for the next meaningful work.
+
+7 December — PKCE session boundary on build/team-oauth-session; retained daily
+target four. Main CI47657307621 passed. PR31 remains red (TypeScript7 peer
+compatibility); green dependency PRs still require necessity/compatibility review.
+Added team-only SDK owner with PKCE, explicit callback exchange/URL scrubbing,
+automatic SDK refresh, fixed-token remote identity verification before cache
+activation and identity-transition invalidation. Logout retains all records.
+Auth and transport reuse endpoint validation. No demo initialization or UI change.
+34 unit/contract tests pass, including a switch during IndexedDB activation;
+review serializes cache activation/invalidation so the later transition wins.
+Initial real local Auth login/refresh/logout/reauth with a pending draft passes;
+repeat after final race fix and full browser regressions next. Team entry screens,
+actual Google consent and hosted callback are not delivered by this module.
