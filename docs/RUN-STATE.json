@@ -1,33 +1,27 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-06",
+  "local_date": "2026-12-07",
   "state": "in_progress",
-  "planned_daily_goal": "Integrate verified sender; fixed-account authenticated transport with timeout and account lifecycle recovery",
-  "commit_target": 5,
+  "planned_daily_goal": "PKCE OAuth session boundary and account recovery with retained pending work",
+  "commit_target": 4,
   "completed_unit_ids": [
-    "verified-fixed-account-transport",
-    "real-auth-sender-regressions"
+    "pkce-session-boundary",
+    "auth-callback-and-real-account-lifecycle-regressions"
   ],
-  "actual_commit_shas": ["1b27266"],
-  "branch": "build/team-auth-transport",
+  "actual_commit_shas": ["bdaf160"],
+  "branch": "build/team-oauth-session",
   "open_pr": null,
-  "last_tested_sha": "1b27266 plus integration/review working tree",
+  "last_tested_sha": "9ce46d422d3474465d47a0f5def06f38e0a93554",
   "actual_test_results": [
-    "check,23 unit/contract tests,build passed",
-    "44 Chromium/WebKit browser tests passed; local Firefox unrun",
-    "12 real local Supabase Chromium contract groups passed, including actual Auth verification, expired token, offline/reconnect and lost sender responses",
-    "Read-only production1507fff mobile page/revision/intake control passed; live mutation rejected by auto-review and not retried"
+    "check,35 unit/contract tests,build passed",
+    "48 Chromium/WebKit tests passed before final anonymous startup fix; affected rerun next",
+    "13 real local Supabase browser groups passed before anonymous-startup fix, including actual SDK refresh, account switch isolation and retained pending draft",
+    "Read-only production mobile browser HTTP200, heading The repair bench; no live mutation"
   ],
-  "next_action": "Push reviewed transport branch and open PR; required Linux quality must pass at exact head before normal merge",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "src/api/team-transport.ts",
-    "src/api/team-transport.test.ts",
-    "scripts/test-command-browser.mjs"
-  ],
+  "next_action": "Rerun affected PKCE/local Auth tests after anonymous-startup fix; publish reviewed PR and inspect required exact-head Linux CI",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-05T19:57:31.601886+00:00",
+  "updated_at": "2026-12-06T19:48:29.498063+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -44,21 +38,21 @@
     }
   },
   "ci": {
-    "tested_sha": "b1baf7aae6d30008a326da9cdc755008a0a12a97",
-    "run_id": 47531633331,
-    "job_id": 145709906424,
-    "result": "in_progress; no pass claimed",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47531633331"
+    "tested_sha": "89a9024bc28604d2ba66dcdd9c1385fe518dcc98",
+    "run_id": 47562561454,
+    "job_id": 145806962263,
+    "result": "success at exact reviewed head; check/unit/build/SQL/races/real DB browser/all three browser engines passed",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47562561454"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/26",
-  "merged_sha": "b6cbb93258fe36b667503c8cbebe6a10eb685ac2",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/27",
+  "merged_sha": "9ce46d422d3474465d47a0f5def06f38e0a93554",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December5 target2/actual2. Sender infrastructure tested/pushed PR26, not merged/deployed. Live existing demo verified after correcting two selector assumptions. No hosted changes or quota failure; full v1 incomplete,January5 unchanged.",
+  "delivery_notes": "December6 target5/actual2 source commits retained. Recovery SHA-bound squash merged PR27 as9ce46d4 after exact-head required CI and strict self-review; post-merge checks pass. No padding commits or deployment/hosted mutation. Full v1 incomplete,January5 unchanged. Final evidence remains locally modified for next meaningful work.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
     "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
@@ -77,10 +71,10 @@
     ]
   },
   "post_merge_ci": {
-    "run_id": 47363269785,
-    "sha": "49039fc5975a5f0018d2f870484f76c89dbceda6",
-    "status": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47363269785"
+    "sha": "9ce46d422d3474465d47a0f5def06f38e0a93554",
+    "run_id": 47657307621,
+    "status": "in_progress",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47657307621"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }
