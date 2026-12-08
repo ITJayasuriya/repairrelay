@@ -1,33 +1,24 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-06",
+  "local_date": "2026-12-08",
   "state": "in_progress",
-  "planned_daily_goal": "Integrate verified sender; fixed-account authenticated transport with timeout and account lifecycle recovery",
-  "commit_target": 5,
-  "completed_unit_ids": [
-    "verified-fixed-account-transport",
-    "real-auth-sender-regressions"
-  ],
-  "actual_commit_shas": ["1b27266"],
-  "branch": "build/team-auth-transport",
+  "planned_daily_goal": "Team entry and callback screens with pending-work logout review",
+  "commit_target": 4,
+  "completed_unit_ids": ["team-entry-logout-review"],
+  "actual_commit_shas": ["599de1f"],
+  "branch": "build/team-entry",
   "open_pr": null,
-  "last_tested_sha": "1b27266 plus integration/review working tree",
+  "last_tested_sha": "3654278bb3b3e12ff7ef3dfe66005998183edcc5",
   "actual_test_results": [
-    "check,23 unit/contract tests,build passed",
-    "44 Chromium/WebKit browser tests passed; local Firefox unrun",
-    "12 real local Supabase Chromium contract groups passed, including actual Auth verification, expired token, offline/reconnect and lost sender responses",
-    "Read-only production1507fff mobile page/revision/intake control passed; live mutation rejected by auto-review and not retried"
+    "PR32 exact1da9f869 required LinuxCI47693802760 success: check,35unit,build,SQL authorization/races,13 real disposable DB browser groups,72 Chromium/Firefox/WebKit tests",
+    "Postmerge3654278: check,35unit,build,48 local Chromium/WebKit tests passed",
+    "Read-only production mobile HTTP200, heading The repair bench and revision1507fff verified; no interactive live journey or deployment",
+    "Postmerge mainCI47834816390 in_progress at final read; not claimed passed"
   ],
-  "next_action": "Push reviewed transport branch and open PR; required Linux quality must pass at exact head before normal merge",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "src/api/team-transport.ts",
-    "src/api/team-transport.test.ts",
-    "scripts/test-command-browser.mjs"
-  ],
+  "next_action": "Complete local DB and full browser regressions; review exact diff, commit failure hardening and open PR for required Linux CI",
+  "dirty_files": ["src/main.tsx", "tests/team-entry.spec.ts"],
   "blocker": null,
-  "updated_at": "2026-12-05T19:57:31.601886+00:00",
+  "updated_at": "2026-12-08T02:10:20.085222+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -44,21 +35,20 @@
     }
   },
   "ci": {
-    "tested_sha": "b1baf7aae6d30008a326da9cdc755008a0a12a97",
-    "run_id": 47531633331,
-    "job_id": 145709906424,
-    "result": "in_progress; no pass claimed",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47531633331"
+    "tested_sha": "1da9f869fa38adae879fb2ca93568b8d773d18ef",
+    "run_id": 47693802760,
+    "result": "success",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47693802760"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/26",
-  "merged_sha": "b6cbb93258fe36b667503c8cbebe6a10eb685ac2",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/32",
+  "merged_sha": "3654278bb3b3e12ff7ef3dfe66005998183edcc5",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December5 target2/actual2. Sender infrastructure tested/pushed PR26, not merged/deployed. Live existing demo verified after correcting two selector assumptions. No hosted changes or quota failure; full v1 incomplete,January5 unchanged.",
+  "delivery_notes": "December7 retained target4/actual2 substantive source commits bdaf160/1da9f86; recovery reviewed and normally SHA-bound merged PR32 as3654278. No new source commits, padding, deployment, hosted mutation or quota failure. Daily session boundary goal integrated; full v1 incomplete and Jan5 unchanged. Final progress evidence intentionally dirty.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
     "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
@@ -77,10 +67,10 @@
     ]
   },
   "post_merge_ci": {
-    "run_id": 47363269785,
-    "sha": "49039fc5975a5f0018d2f870484f76c89dbceda6",
-    "status": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47363269785"
+    "sha": "3654278bb3b3e12ff7ef3dfe66005998183edcc5",
+    "run_id": 47834816390,
+    "status": "in_progress",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47834816390"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }

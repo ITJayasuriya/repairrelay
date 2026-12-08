@@ -576,3 +576,109 @@ blocker; fixed contextual typing and simplified Auth403 classification. Core
 actual2 intended; no padding. No OAuth/UI/full-v1 completion claimed. Next: push
 PR at final reviewed head and inspect required Linux quality; no deployment is
 needed for this unexposed adapter. Existing main now includes PR26 sender only.
+
+December6 final checkpoint 2026-12-05T19:58:34.425333+00:00: PR27 head89a9024 quality47562561454
+in_progress; awaiting_ci, no merge/deployment claimed. Target5/actual2 source
+commits1b27266360bf24ef28c839e151d4633d66a52f75 and
+89a9024bc28604d2ba66dcdd9c1385fe518dcc98. Post-merge PR26 main CI47561967774
+success at b6cbb93. Codex/codex-automation labels unavailable. Next existing
+run checks exact-head CI and merges normally when green, then OAuth lifecycle
+and team UI. Final evidence files intentionally dirty; own lock released on exit.
+
+December6 recovery 2026-12-06T13:51:23.046147+00:00: PR27 reviewed at exact89a9024; required Linux quality47562561454 passed check/unit/build, SQL authorization/races,12 real local DB browser groups and66 Chromium/Firefox/WebKit tests. Strict Ponytail/Thermo self-review found no new structural blocker; no independent approval claimed. Normal SHA-bound squash merge9ce46d422d3474465d47a0f5def06f38e0a93554 verified through GitHub. Local main advanced safely with identical tested tree; dirty progress records preserved. Post-merge check,23 unit/contract tests and build passed. New main CI47657307621 is in progress,not claimed passed. Public demo HTML/assets returned HTTP200; no interactive live journey rerun,no deployment or hosted mutation. No UI changes in this recovery. Daily target5/actual2 source commits1b27266/89a9024 retained without padding.
+
+PR triage: PR31 fails npm ci because TypeScript7.0.2 exceeds typescript-eslint8.74 supported <6.1 range; no force install/merge. New PR28 setup-node major and PR29/30 dependency minors have green CI but need separate actual compatibility/necessity review; not merged merely to clear queue. Prior PR2 remains red,PR12 placeholder remains untouched; PR19/20 not reviewed for current head compatibility.
+
+Daily transport goal integrated; completed_day. Next existing invocation cheaply triages main CI,then next daily goal OAuth login/callback/refresh/account transition recovery. Team screens/conflicts,two-tab lease/reconnect,PWA/update/storage safety,ORDS export,close checklist,load/device/a11y/clean-checkout/pilot/release remain. Full v1 incomplete,January5 deadline unchanged. No quota failure or owner action required for independent implementation. Final checkpoint/status intentionally local for the next meaningful work.
+
+7 December — PKCE session boundary on build/team-oauth-session; retained daily
+target four. Main CI47657307621 passed. PR31 remains red (TypeScript7 peer
+compatibility); green dependency PRs still require necessity/compatibility review.
+Added team-only SDK owner with PKCE, explicit callback exchange/URL scrubbing,
+automatic SDK refresh, fixed-token remote identity verification before cache
+activation and identity-transition invalidation. Logout retains all records.
+Auth and transport reuse endpoint validation. No demo initialization or UI change.
+34 unit/contract tests pass, including a switch during IndexedDB activation;
+review serializes cache activation/invalidation so the later transition wins.
+Initial real local Auth login/refresh/logout/reauth with a pending draft passes;
+repeat after final race fix and full browser regressions next. Team entry screens,
+actual Google consent and hosted callback are not delivered by this module.
+
+Day13 verification: 48 Chromium/WebKit tests passed. Real local Auth also verifies
+A→B→A isolation: B cannot bootstrap A's event, receives none of A's pending
+commands; logout/reauth gives A a new generation and its one pending draft.
+Strict review caught initial anonymous startup leaving prior cache authority;
+fixed and covered. Now35 unit/contract tests, check/build pass. Decision013 records
+integration contract/limits and review. Read-only production mobile HTTP200 and
+heading verified; an assumed Register item selector matched zero controls, so no
+intake journey claim. No hosted mutation or deployment. Next: affected regression
+rerun, PR with required Linux CI; then team entry/callback routes, pending-work
+logout review and actual Google consent. V1 remains incomplete; Jan5 unchanged.
+Final affected reruns passed: all13 real local DB browser groups and4 PKCE cases
+in Chromium/WebKit after the anonymous-initial-session fix. Local Firefox unrun;
+Linux CI remains required. No codex/codex-automation labels exist in repository.
+
+December7 checkpoint 2026-12-06T19:50:16.767850+00:00: PR32 exact1da9f86 published; required
+Linux CI47693802760 in_progress, not claimed green. Source commits bdaf160 and
+1da9f86, target4/actual2; no padding. State awaiting_ci. Initial push rejection
+(private-egress classification) resolved after GitHub confirmed public visibility
+and matching origin; evidence-backed retry succeeded. No owner action needed.
+No deployment/hosted mutation/quota failure. Final evidence intentionally dirty.
+Next existing run: exact-head CI/review/normal SHA-bound merge, main verification;
+then team screens and Google callback/consent validation. V1 incomplete.
+
+December7 recovery 2026-12-07T13:51:11.874998+00:00: PR32 exact1da9f869 passed required Linux
+quality47693802760: check,35 unit/contract tests,build,SQL authorization/races,
+13 real disposable DB browser groups and72 Chromium/Firefox/WebKit tests.
+Re-reviewed full source/test diff with Ponytail/Thermo; no new structural
+blockers or dependency changes. Self-review only; no fabricated approval.
+Normal SHA-bound squash merged3654278bb3b3e12ff7ef3dfe66005998183edcc5.
+Local main advanced safely with identical tested tree, preserving dirty evidence.
+Postmerge check,35 unit tests,build and48 local Chromium/WebKit tests passed.
+MainCI47834816390 remains in_progress at final read; not claimed green.
+Read-only360px production smoke HTTP200,The repair bench,revision1507fff.
+No deployment,interactive live mutation,hosted migration or quota failure.
+
+Daily PKCE boundary goal integrated; completed_day, target4/actual2 source
+commits bdaf160/1da9f86 retained. Recovery added no source/padding commits.
+PR33 new minimatch patch green but not reviewed for necessity/compatibility;
+PR31 still red; other dependency PRs remain separately reviewable. No owner
+action blocks independent work. Existing issues4–9 remain open; external pilot
+evidence missing. Full v1 incomplete; January5 deadline unchanged.
+Next: cheaply inspect mainCI,then team entry/callback and pending-work logout
+review,actual Google consent;team UI/conflicts,two-tab lease/reconnect,PWA,ORDS,
+close checklist,device/load/a11y/clean-checkout/pilot/release. Final evidence
+intentionally stays dirty for the next meaningful implementation commit.
+
+8 December — Day 14 in progress on build/team-entry, retained random target four.
+Team-only /events and /auth/callback entry now uses one SDK owner; demo has a
+separate link/store and never constructs Auth. Explicit online identity check,
+Google entry, callback failure scrubbing, account-scoped transactional recovery
+download and cancel/keep-work logout review implemented. No event editing or
+sending is exposed yet. Recovery file is manual evidence, not an import/ORDS format.
+Check,35 unit tests,build and eight affected Chromium/WebKit tests passed before
+final typography refinement. Actual SDK against intercepted synthetic Auth verifies
+account-only download excludes credentials/other-account work, frozen envelopes,
+logout retention, focus return and Chromium axe. Mobile/desktop screenshots inspected.
+Main CI47834816390 failed at Supabase startup (runner port54322 already occupied),
+not a failed product assertion; one failed-job rerun requested, pending. Necessary
+open dependency PRs remain separately reviewable; incompatible PR31 and placeholder
+PR12 remain unmerged. Next: failure/reconnect/stale-generation regressions, full
+local browser/real DB regression, strict review and required Linux PR CI.
+
+Day14 verification: final source check,35 unit tests,build,54 Chromium/WebKit tests
+and13 real disposable Supabase browser groups passed. Includes actual database
+concurrent claim, lost create/note responses across reload, Auth refresh/logout,
+account switching and offline foreground recovery. New entry tests use synthetic
+intercepted Auth and real IndexedDB, not Google consent. Chunk-load failure now
+scrubs callback secrets and offers recovery navigation. Stale account recovery
+handles reject; denied/offline Auth can retry without exposing server payloads.
+Ponytail/Thermo self-review in decisions/014-team-entry.md resolved ineffective
+focus handling, heading/spacing and missing chunk rejection; no new dependencies.
+Postmerge mainCI47834816390 rerun succeeded; initial runner port collision resolved.
+Next: PR exact-head required Linux CI, then normal reviewed-head integration.
+Target4 remains; two substantive units implemented without padding. Remaining v1
+critical path: organiser/event/member UI; intake/claim/workflow/conflict/sync screens;
+two-tab lease and reconnect scheduling; PWA/storage/update safety; ORDS mapping/export;
+close checklist; hosted additive migrations/OAuth journey; load/device/a11y,
+contributor setup/pilot/release. January5 unchanged; full v1 is incomplete.
