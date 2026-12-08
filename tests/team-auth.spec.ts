@@ -3,10 +3,13 @@ import { expect, test } from "@playwright/test";
 test("PKCE login stores a verifier; rejected callback is scrubbed without authenticating", async ({
   page,
 }) => {
-  await page.goto(
-    "/auth/callback?error=access_denied&error_description=private#secret",
-  );
+  await page.goto("/demo");
   const result = await page.evaluate(async () => {
+    history.replaceState(
+      null,
+      "",
+      "/auth/callback?error=access_denied&error_description=private#secret",
+    );
     const url = "/src/api/team-auth.ts";
     const { createTeamAuth }: typeof import("../src/api/team-auth") =
       await import(url);
@@ -70,8 +73,9 @@ test("callback code exchange uses PKCE and sanitized URL even on Auth rejection"
       });
     },
   );
-  await page.goto("/auth/callback?code=synthetic-code");
+  await page.goto("/demo");
   const result = await page.evaluate(async () => {
+    history.replaceState(null, "", "/auth/callback?code=synthetic-code");
     const url = "/src/api/team-auth.ts";
     const { createTeamAuth }: typeof import("../src/api/team-auth") =
       await import(url);
