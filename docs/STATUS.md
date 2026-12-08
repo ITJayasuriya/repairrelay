@@ -665,3 +665,20 @@ not a failed product assertion; one failed-job rerun requested, pending. Necessa
 open dependency PRs remain separately reviewable; incompatible PR31 and placeholder
 PR12 remain unmerged. Next: failure/reconnect/stale-generation regressions, full
 local browser/real DB regression, strict review and required Linux PR CI.
+
+Day14 verification: final source check,35 unit tests,build,54 Chromium/WebKit tests
+and13 real disposable Supabase browser groups passed. Includes actual database
+concurrent claim, lost create/note responses across reload, Auth refresh/logout,
+account switching and offline foreground recovery. New entry tests use synthetic
+intercepted Auth and real IndexedDB, not Google consent. Chunk-load failure now
+scrubs callback secrets and offers recovery navigation. Stale account recovery
+handles reject; denied/offline Auth can retry without exposing server payloads.
+Ponytail/Thermo self-review in decisions/014-team-entry.md resolved ineffective
+focus handling, heading/spacing and missing chunk rejection; no new dependencies.
+Postmerge mainCI47834816390 rerun succeeded; initial runner port collision resolved.
+Next: PR exact-head required Linux CI, then normal reviewed-head integration.
+Target4 remains; two substantive units implemented without padding. Remaining v1
+critical path: organiser/event/member UI; intake/claim/workflow/conflict/sync screens;
+two-tab lease and reconnect scheduling; PWA/storage/update safety; ORDS mapping/export;
+close checklist; hosted additive migrations/OAuth journey; load/device/a11y,
+contributor setup/pilot/release. January5 unchanged; full v1 is incomplete.

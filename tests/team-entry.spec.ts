@@ -43,12 +43,29 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
     { accountId },
   );
   await page.route("https://example.supabase.co/auth/v1/user", (route) =>
-    route.fulfill({ json: { id: accountId } }),
+    route.fulfill({ status: 401, json: { message: "Private auth payload" } }),
   );
   await page.route("https://example.supabase.co/auth/v1/logout**", (route) =>
     route.fulfill({ status: 204 }),
   );
   await page.goto("/events");
+  await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  await expect(page.getByRole("alert")).toContainText("authentication");
+  await expect(
+    page.getByRole("heading", { name: "Account confirmed" }),
+  ).toHaveCount(0);
+  await page.route("https://example.supabase.co/auth/v1/user", (route) =>
+    route.abort("internetdisconnected"),
+  );
+  await page.context().setOffline(true);
+  await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  await expect(page.getByRole("alert")).toContainText("unavailable");
+  await page.context().setOffline(false);
+  await page.unroute("https://example.supabase.co/auth/v1/user");
+  await page.route("https://example.supabase.co/auth/v1/user", (route) =>
+    route.fulfill({ json: { id: accountId } }),
+  );
+
   await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
   await expect(
     page.getByRole("heading", { name: "Account confirmed" }),
@@ -98,8 +115,21 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
       return eventId;
     };
     await seed(crypto.randomUUID(), "Other account private draft");
-    return { eventId: await seed(accountId, "Hinge pending") };
+    const eventId = await seed(accountId, "Hinge pending");
+    const session = (await activateTeamAccount(accountId))!;
+    const recoveryUrl = "/src/local/team-recovery.ts";
+    const { exportTeamRecovery }: typeof import("../src/local/team-recovery") =
+      await import(recoveryUrl);
+    await activateTeamAccount(crypto.randomUUID());
+    let staleRejected = false;
+    try {
+      await exportTeamRecovery(session);
+    } catch {
+      staleRejected = true;
+    }
+    return { eventId, staleRejected };
   }, accountId);
+  expect(fixture.staleRejected).toBe(true);
   // Reconfirm after the deliberately simulated A-B-A transition.
   await page.reload();
   await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
@@ -176,6 +206,21 @@ test("unconfigured team callback scrubs provider errors and demo remains indepen
     page.getByRole("heading", { name: "The repair bench" }),
   ).toBeVisible();
   await context.setOffline(true);
+  await expect(
+    page.getByRole("heading", { name: "The repair bench" }),
+  ).toBeVisible();
+});
+
+test("failed team chunk load scrubs callback and gives a usable recovery route", async ({
+  page,
+}) => {
+  await page.route("**/src/team/TeamApp.tsx*", (route) => route.abort());
+  await page.goto("/auth/callback?code=synthetic-secret#private");
+  await expect(
+    page.getByRole("heading", { name: "Team connection unavailable" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL("/events");
+  await page.getByRole("link", { name: "Open the local demo" }).click();
   await expect(
     page.getByRole("heading", { name: "The repair bench" }),
   ).toBeVisible();
