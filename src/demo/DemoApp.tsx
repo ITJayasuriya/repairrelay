@@ -95,6 +95,7 @@ export function DemoApp() {
           RepairRelay
         </a>
         <span className="mode">Local demo · no account needed</span>
+        <a href="/events">Team sign-in</a>
         <a href="https://github.com/ITJayasuriya/repairrelay">Source</a>
       </header>
       <main>
