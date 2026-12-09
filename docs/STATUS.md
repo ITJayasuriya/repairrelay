@@ -739,3 +739,15 @@ change or deployment. Team editing, sync/conflict UI, lease/reconnect, PWA/stora
 updates, ORDS export, close checklist, device/load/pilot/release remain unfinished.
 New npm audit reports Wrangler/miniflare/ws development-only high advisory
 GHSA-37g9-w4hg-h9qr; inspecting compatible targeted fix. January5 unchanged.
+
+December9 final source verification: check,35unit,build,54Chromium/WebKit pass;
+14 real local Supabase browser groups pass again, now including rendered cross-tab
+account invalidation. Chromium axe and360px/1280px screenshots inspected. Text
+input touch height corrected to existing44px control pattern. Security Wrangler
+4.172.1 patch reviewed/installed; npm audit reports zero vulnerabilities and CLI
+version smoke passes. Clean npmci verification pending final read. Decision015
+records self-review and limits; no structural blocker. Source ab0ddec/a06eca2 plus
+final input/cross-tab/review increment; target4 retained, no padding. Next: push
+reviewed final head, required Linux CI, normal SHA-bound merge if green. No new
+production release or hosted mutation; existing demo read-only360px HTTP200 and
+heading/no overflow verified. Fullv1 incomplete, January5 unchanged.

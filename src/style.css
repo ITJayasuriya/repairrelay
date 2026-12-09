@@ -127,6 +127,7 @@ textarea,
 button {
   font: inherit;
 }
+input[type="text"],
 select,
 textarea {
   width: 100%;
@@ -382,7 +383,7 @@ footer {
   padding: 0;
 }
 .team-tickets li {
-  border-top: 1px solid var(--line, #ccc);
+  border-top: 1px solid #c9c5b9;
   padding-block: 1rem;
   overflow-wrap: anywhere;
 }

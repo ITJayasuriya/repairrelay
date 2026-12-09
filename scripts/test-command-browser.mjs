@@ -813,8 +813,30 @@ try {
     { account: actors[0], event: senderEvent },
   );
   assert.deepEqual(retainedWorkspace, { cases: 1, pending: 1 });
+  await pages[0].getByLabel("Event ID", { exact: true }).fill(senderEvent);
+  await pages[0]
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  const otherTab = await contexts[0].newPage();
+  await otherTab.goto(
+    `http://127.0.0.1:${server.httpServer.address().port}/demo`,
+  );
+  await otherTab.evaluate(async () => {
+    const { activateTeamAccount } = await import("/src/local/team-cache.ts");
+    await activateTeamAccount(null);
+  });
+  await pages[0]
+    .getByRole("alert")
+    .filter({ hasText: "Account or device storage changed" })
+    .waitFor();
+  assert.equal(
+    await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
+    0,
+  );
+  await otherTab.close();
   console.log(
-    "PASS: rendered workspace downloads real event and provisional work; offline/unauthorized reads hide stale authority without deleting recovery data",
+    "PASS: rendered workspace downloads real event and provisional work; offline/unauthorized reads and cross-tab invalidation hide stale authority without deleting recovery data",
   );
   console.log(
     "PASS: real sender retries lost create/note responses across reload, orders dependent notes, retains receipts and allocates one ticket",

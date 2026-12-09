@@ -4,20 +4,35 @@
   "state": "in_progress",
   "planned_daily_goal": "Verified event workspace and membership refresh",
   "commit_target": 4,
-  "completed_unit_ids": ["security-pr33-merged"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "security-pr33-merged",
+    "verified-event-workspace",
+    "wrangler-websocket-security-patch",
+    "real-database-workspace-cross-tab-review"
+  ],
+  "actual_commit_shas": ["ab0ddecc6a57a8ff28cd0399611220f325de8910", "a06eca2"],
   "branch": "build/team-workspace",
   "open_pr": null,
   "last_tested_sha": "4de6e8bd467d4160b7b7be54017decc0ce1d8bd1",
   "actual_test_results": [
-    "check,35 unit,build passed on workspace source",
-    "Real disposable local Supabase browser suite:14 groups passed including rendered workspace, Auth, reconnection, lost responses and races",
-    "52 unaffected browser tests passed; affected6 rerun pending after mock offline interception correction"
+    "check,35unit,build passed on final source",
+    "54 Chromium/WebKit full suite passed",
+    "14 real disposable local Supabase Chromium groups passed including rendered workspace/offline/cross-event denial/cross-tab invalidation",
+    "Chromium axe passed;360px/1280px screenshots inspected, no overflow",
+    "npm audit zero vulnerabilities; Wrangler4.172.1 version smoke passed",
+    "Existing public demo readonly360px HTTP200/heading/nooverflow; no new deployment"
   ],
-  "next_action": "Commit verified workspace, then inspect targeted Wrangler advisory fix before final checks/PR",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit reviewed input/cross-tab evidence; verify clean npmci then push exact final head and create one PR for required Linux CI",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/decisions/015-team-workspace.md",
+    "scripts/test-command-browser.mjs",
+    "src/style.css",
+    "src/team/TeamWorkspace.tsx"
+  ],
   "blocker": null,
-  "updated_at": "2026-12-09T16:06:30.757109+00:00",
+  "updated_at": "2026-12-09T16:08:54.066481+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

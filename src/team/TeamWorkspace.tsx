@@ -93,6 +93,7 @@ export function TeamWorkspace({
         <label htmlFor="event-id">Event ID</label>
         <input
           id="event-id"
+          type="text"
           required
           value={eventId}
           onChange={(e) => setEventId(e.target.value)}
