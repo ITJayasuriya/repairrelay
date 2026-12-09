@@ -682,3 +682,60 @@ critical path: organiser/event/member UI; intake/claim/workflow/conflict/sync sc
 two-tab lease and reconnect scheduling; PWA/storage/update safety; ORDS mapping/export;
 close checklist; hosted additive migrations/OAuth journey; load/device/a11y,
 contributor setup/pilot/release. January5 unchanged; full v1 is incomplete.
+
+December8 checkpoint 2026-12-08T02:21:34.207720+00:00: PR34 exact5e149baf75eca936fbd6825193e916494705a9b6 required LinuxCI47970000613
+in_progress,not merged/deployed. Commits599de1f/d9b1bbc/5e149ba;target4/actual3.
+Final six affected entry tests and revision build passed at5e149ba; full54 local
+browsers and13 realDB groups passed on same product source. Weekly architecture
+audit records remaining v1 gaps and low dev-only minimatch alert2/PR33.
+Read-only production mobileHTTP200/heading/revision1507fff verified. Initial push
+auto-review authority/payload rejection resolved by public origin/full-diff evidence;
+retry succeeded. No owner action needed,quota failure,hosted mutation or deployment.
+Next existing run: exact-headCI34/review/normal merge/main checks,then security33
+and verified event workspace. Fullv1 incomplete,Jan5 unchanged. Final evidence
+intentionally dirty;own writer lock released on exit.
+
+December8 recovery 2026-12-08T16:02:25.250546+00:00: PR34 exact5e149ba required LinuxCI47970000613
+passed quality including database and all three browser engines. Full current diff
+Ponytail/Thermo self-review found no new structural blocker; normal SHA-bound squash
+merged4de6e8bd467d4160b7b7be54017decc0ce1d8bd1. Local main advanced with tree
+equality guard; dirty final evidence preserved. Postmerge check,35unit,build and
+54Chromium/WebKit tests passed. MainCI48100211035 still in progress at final read.
+
+SecurityPR33 lockfile-only minimatch11.0.10 reviewed: registry tarball SHA512 matches,
+Node24 compatible, no install hooks, source uses null-prototype option copy; local
+cache-poison advisory regression and normal nocase check pass. Its original green
+103ba08 head was blocked from normal merge by strict up-to-date protection. Used
+GitHub expected-head branch update; refreshed diffa4e1f0f remains the same lockfile
+patch. CI48100591296 pending; not merged, no protection bypass or auto-merge.
+Next existing run recheck exact head/CI/diff, normal merge only when green, then
+postmerge npmci/check/unit/build. No separate monitoring task.
+
+Readonly360px live demo HTTP200/revision1507fff/heading/no overflow; screenshot
+inspected. No interactive live rerun, deployment or hosted database mutation.
+Team entry is integrated source, not deployed team functionality. Target4/actual3
+source commits599de1f/d9b1bbc/5e149ba retained; recovery creates no padding commits.
+No quota failure; no owner action needed. Next feature is verified event download
+and workspace with membership refresh. Remaining v1/team conflict/lease/PWA/export/
+closure/device/load/pilot/release scope and Jan5 deadline remain unchanged.
+Final checkpoint/status stay intentionally dirty for next meaningful work.
+
+9 December — Verified event workspace in progress, daily target four chosen once.
+Security PR33 exact a4e1f0f reviewed against its unchanged lockfile-only diff;
+required CI48100591296 passed and normal SHA-bound squash e4bf361 merged.
+Main48100211035 passed. Preserved prior dirty final evidence when advancing.
+Team connection now downloads an explicit event ID after online identity and
+server membership verification. Validated snapshot/cursor commits before success;
+confirmed tickets/owners and notes stay separate from provisional device work.
+Refresh rechecks membership; failed/offline/denied refresh hides stale authority
+without deleting snapshot, pending intents or frozen deliveries. Live IndexedDB
+subscription invalidates display on account-generation changes. No writes sent.
+Check,35 unit,build passed. Real local Supabase browser14 groups passed including
+rendered workspace with retained provisional intake, actual offline failure and
+cross-event denial. Initial mocked offline test still fulfilled network requests;
+corrected explicit Auth abort (real database offline test already passed).
+Full local suite52 unaffected passed; affected six rerun pending. No hosted data
+change or deployment. Team editing, sync/conflict UI, lease/reconnect, PWA/storage
+updates, ORDS export, close checklist, device/load/pilot/release remain unfinished.
+New npm audit reports Wrangler/miniflare/ws development-only high advisory
+GHSA-37g9-w4hg-h9qr; inspecting compatible targeted fix. January5 unchanged.

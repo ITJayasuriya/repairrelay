@@ -1,24 +1,23 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-08",
+  "local_date": "2026-12-09",
   "state": "in_progress",
-  "planned_daily_goal": "Team entry and callback screens with pending-work logout review",
+  "planned_daily_goal": "Verified event workspace and membership refresh",
   "commit_target": 4,
-  "completed_unit_ids": ["team-entry-logout-review"],
-  "actual_commit_shas": ["599de1f"],
-  "branch": "build/team-entry",
+  "completed_unit_ids": ["security-pr33-merged"],
+  "actual_commit_shas": [],
+  "branch": "build/team-workspace",
   "open_pr": null,
-  "last_tested_sha": "3654278bb3b3e12ff7ef3dfe66005998183edcc5",
+  "last_tested_sha": "4de6e8bd467d4160b7b7be54017decc0ce1d8bd1",
   "actual_test_results": [
-    "PR32 exact1da9f869 required LinuxCI47693802760 success: check,35unit,build,SQL authorization/races,13 real disposable DB browser groups,72 Chromium/Firefox/WebKit tests",
-    "Postmerge3654278: check,35unit,build,48 local Chromium/WebKit tests passed",
-    "Read-only production mobile HTTP200, heading The repair bench and revision1507fff verified; no interactive live journey or deployment",
-    "Postmerge mainCI47834816390 in_progress at final read; not claimed passed"
+    "check,35 unit,build passed on workspace source",
+    "Real disposable local Supabase browser suite:14 groups passed including rendered workspace, Auth, reconnection, lost responses and races",
+    "52 unaffected browser tests passed; affected6 rerun pending after mock offline interception correction"
   ],
-  "next_action": "Complete local DB and full browser regressions; review exact diff, commit failure hardening and open PR for required Linux CI",
-  "dirty_files": ["src/main.tsx", "tests/team-entry.spec.ts"],
+  "next_action": "Commit verified workspace, then inspect targeted Wrangler advisory fix before final checks/PR",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-08T02:10:20.085222+00:00",
+  "updated_at": "2026-12-09T16:06:30.757109+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -35,27 +34,24 @@
     }
   },
   "ci": {
-    "tested_sha": "1da9f869fa38adae879fb2ca93568b8d773d18ef",
-    "run_id": 47693802760,
-    "result": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47693802760"
+    "tested_sha": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
+    "run_id": 48100591296,
+    "result": "in_progress at final read; setup job",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48100591296"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/32",
-  "merged_sha": "3654278bb3b3e12ff7ef3dfe66005998183edcc5",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/34",
+  "merged_sha": "e4bf361c0f234dc3573188b95b5e37b9295cb496",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December7 retained target4/actual2 substantive source commits bdaf160/1da9f86; recovery reviewed and normally SHA-bound merged PR32 as3654278. No new source commits, padding, deployment, hosted mutation or quota failure. Daily session boundary goal integrated; full v1 incomplete and Jan5 unchanged. Final progress evidence intentionally dirty.",
+  "delivery_notes": "December8 target4/actual3 source commits retained. PR34 exact5e149ba green Linux CI reviewed and normal SHA-bound squash merged4de6e8b; local main identical tree safely advanced preserving dirty evidence. Postmerge check35unit/build54ChromiumWebKit pass. Security33 reviewed/refreshed, awaits new CI; no bypass/padding/new source commit/deployment/hosted mutation/quota failure. Fullv1 incomplete; Jan5 unchanged.",
   "recovery_security": {
-    "pr": "https://github.com/ITJayasuriya/repairrelay/pull/23",
-    "reviewed_head": "1fe6d50aa6e44e26ab13f766290ca76d1f875bd4",
-    "merged_sha": "686230c9002146b721bb77935a58d91d62bcffa3",
-    "ci": "https://github.com/ITJayasuriya/repairrelay/actions/runs/46634982210",
-    "review": "lockfile only; registry integrity and published scripts/source inspected; no structural findings; Linux quality including DB and three-browser suites passed; Windows untested",
-    "post_merge": "npm ci (zero advisories),11 domain tests,build passed; initial check failed only newly-written checkpoint formatting; format and repeat check next"
+    "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
+    "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
+    "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
     "local_date": "2026-12-05",
@@ -67,10 +63,9 @@
     ]
   },
   "post_merge_ci": {
-    "sha": "3654278bb3b3e12ff7ef3dfe66005998183edcc5",
-    "run_id": 47834816390,
-    "status": "in_progress",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/47834816390"
+    "sha": "4de6e8bd467d4160b7b7be54017decc0ce1d8bd1",
+    "run_id": 48100211035,
+    "status": "in_progress at final read"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }

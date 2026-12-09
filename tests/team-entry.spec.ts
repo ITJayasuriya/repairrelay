@@ -133,6 +133,127 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   // Reconfirm after the deliberately simulated A-B-A transition.
   await page.reload();
   await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  const snapshot = await page.evaluate(
+    async ({ accountId, eventId }) => {
+      const cacheUrl = "/src/local/team-cache.ts";
+      const { teamCache }: typeof import("../src/local/team-cache") =
+        await import(cacheUrl);
+      return (await teamCache.events.get([accountId, eventId]))!.snapshot;
+    },
+    { accountId, eventId: fixture.eventId },
+  );
+  const confirmedId = "20000000-0000-4000-8000-000000000001";
+  snapshot.cases.push({
+    id: confirmedId,
+    event_id: fixture.eventId,
+    ticket_no: 1,
+    category: "Lamp",
+    fault: "Switch does not latch",
+    assigned_to: accountId,
+    status: "in-progress",
+    outcome: null,
+    version: 1,
+    archived_at: null,
+  });
+  snapshot.cursor = snapshot.event.change_seq = 1;
+  snapshot.event.next_ticket_no = 2;
+  let requests = 0;
+  await page.route(
+    "https://example.supabase.co/rest/v1/rpc/bootstrap_repair_event",
+    async (route) => {
+      requests++;
+      expect(route.request().postDataJSON()).toEqual({
+        p_event_id: fixture.eventId,
+      });
+      await route.fulfill({ json: snapshot });
+    },
+  );
+  await page.getByLabel("Event ID", { exact: true }).fill("invalid");
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Event could not be downloaded",
+  );
+  expect(requests).toBe(0);
+  await page.getByLabel("Event ID", { exact: true }).fill(fixture.eventId);
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Synthetic event" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Ticket 1 · Lamp", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Last confirmed role:", { exact: false }),
+  ).toContainText("owner");
+  await page
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  await expect(
+    page.getByText("Provisional intake · no ticket allocated"),
+  ).toBeVisible();
+  await expect(page.getByText("Hinge pending", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Other account private draft", { exact: true }),
+  ).toHaveCount(0);
+  if (browserName === "chromium") {
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.screenshot({
+        path: testInfo.outputPath(`team-workspace-${width}.png`),
+        fullPage: true,
+      });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+  }
+  snapshot.role = "repairer";
+  snapshot.event.membership_version++;
+  await page
+    .getByRole("button", { name: "Refresh membership and queue" })
+    .click();
+  await expect(
+    page.getByText("Last confirmed role:", { exact: false }),
+  ).toContainText("repairer");
+  await page.route("https://example.supabase.co/auth/v1/user", (route) =>
+    route.abort("internetdisconnected"),
+  );
+  await page.context().setOffline(true);
+  await expect(
+    page.getByText("Switch does not latch", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Refresh membership and queue" })
+    .click();
+  await expect(page.getByRole("alert")).toContainText("unavailable");
+  await expect(
+    page.getByRole("heading", { name: "Synthetic event" }),
+  ).toHaveCount(0);
+  await page.context().setOffline(false);
+  await page.unroute("https://example.supabase.co/auth/v1/user");
+  await page.route("https://example.supabase.co/auth/v1/user", (route) =>
+    route.fulfill({ json: { id: accountId } }),
+  );
+  await page.route(
+    "https://example.supabase.co/rest/v1/rpc/bootstrap_repair_event",
+    (route) =>
+      route.fulfill({ status: 403, json: { message: "private payload" } }),
+  );
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await expect(page.getByRole("alert")).toContainText("permission");
+  await expect(
+    page.getByText("Switch does not latch", { exact: true }),
+  ).toHaveCount(0);
+  // A denied refresh hides stale authority but retains the snapshot and pending intent for recovery.
   await page.getByRole("button", { name: "Review sign out" }).click();
   await expect(
     page.getByRole("heading", { name: "Keep your handoff work" }),
