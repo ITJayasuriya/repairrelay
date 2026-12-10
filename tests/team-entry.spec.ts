@@ -199,6 +199,67 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   await expect(
     page.getByText("Other account private draft", { exact: true }),
   ).toHaveCount(0);
+  await page.context().setOffline(true);
+  await page.getByLabel("Item category", { exact: true }).fill("Radio");
+  await page
+    .getByLabel("Fault description", { exact: true })
+    .fill("Dial jammed");
+  await page.evaluate(async () => {
+    const url = "/src/local/team-cache.ts";
+    const { teamCache }: typeof import("../src/local/team-cache") =
+      await import(url);
+    let fail = true;
+    teamCache.commands.hook("creating", () => {
+      if (fail) {
+        fail = false;
+        throw new DOMException("Synthetic quota failure", "QuotaExceededError");
+      }
+    });
+  });
+  await page.getByRole("button", { name: "Save provisional intake" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Could not save on this device",
+  );
+  await expect(
+    page.getByLabel("Fault description", { exact: true }),
+  ).toHaveValue("Dial jammed");
+  await expect(
+    page.getByText("queued changes on this device", { exact: false }),
+  ).toContainText("1 queued");
+  await expect(
+    page.locator("li").filter({ hasText: "Dial jammed" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Save provisional intake" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("button", { name: "Save provisional intake" }),
+  ).toBeFocused();
+  await expect(page.getByText("Dial jammed", { exact: true })).toBeVisible();
+  const provisional = page
+    .getByRole("listitem")
+    .filter({ hasText: "Dial jammed" });
+  await provisional
+    .getByLabel("Handoff note", { exact: true })
+    .fill("Keep the original dial");
+  await provisional.getByRole("button", { name: "Save pending note" }).click();
+  await expect(
+    page.getByText("Keep the original dial", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("queued changes on this device", { exact: false }),
+  ).toContainText("3 queued");
+  await expect(page.getByRole("heading", { name: /^Ticket/ })).toHaveCount(1);
+  await page.context().setOffline(false);
+  await page.route(
+    "https://example.supabase.co/rest/v1/rpc/apply_repair_command",
+    (route) =>
+      route.fulfill({ status: 503, json: { message: "Private payload" } }),
+  );
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await expect(page.getByRole("alert")).toContainText("unavailable");
+  await expect(
+    page.getByText("queued changes on this device", { exact: false }),
+  ).toContainText("3 queued");
   if (browserName === "chromium") {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     for (const width of [360, 1280]) {
@@ -259,7 +320,7 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
     page.getByRole("heading", { name: "Keep your handoff work" }),
   ).toBeFocused();
   await expect(
-    page.getByText("1 queued change on this account at review time."),
+    page.getByText("3 queued changes on this account at review time."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Stay signed in" }).click();
   await expect(
@@ -274,7 +335,7 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   const recovery = JSON.parse(raw);
   expect(recovery.workspaces).toHaveLength(1);
   expect(recovery.workspaces[0].eventId).toBe(fixture.eventId);
-  expect(recovery.workspaces[0].pending).toHaveLength(1);
+  expect(recovery.workspaces[0].pending).toHaveLength(3);
   expect(recovery.workspaces[0].deliveries).toHaveLength(1);
   expect(raw).toContain("Hinge pending");
   expect(raw).not.toMatch(/Other account private|access_token|refresh_token/);
@@ -305,7 +366,7 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
       deliveries: await teamCache.deliveries.count(),
     };
   });
-  expect(retained).toEqual({ active: null, commands: 2, deliveries: 2 });
+  expect(retained).toEqual({ active: null, commands: 4, deliveries: 2 });
 });
 
 test("unconfigured team callback scrubs provider errors and demo remains independent offline", async ({

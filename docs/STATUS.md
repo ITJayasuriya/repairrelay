@@ -774,3 +774,11 @@ hosted mutations or deployment. Check,35unit,build and54Chromium/WebKit passed;
 intake/dependent note, failed sync retention and reconnect allocation exactly once.
 Next: storage failure/focus regression, strict current-diff review, push expanded
 PR35 and required Linux CI. Fullv1 and January5 deadline unchanged.
+
+December10 review increment: storage quota injection rolls back without false
+save and retains input. Keyboard retry preserves focus; removed stale read-only
+team-entry copy. Full54 browser tests passed before final refinements; all6
+affected Chromium/WebKit tests then passed. SQL authorization and six race groups
+pass. Decision016 records strict self-review, no structural blocker; no new
+packages/model wrappers. Prior PR35 head c98c363 infrastructure retry now green,
+but new intake head needs fresh required CI. Mobile/desktop and axe inspected.

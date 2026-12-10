@@ -73,7 +73,7 @@ export function TeamApp({
           </h2>
           <p className="notice">
             {session
-              ? "Identity confirmed online. Download an event below; queued changes are not sent from this screen."
+              ? "Identity confirmed online. Download an event below. Use its sync button to send queued changes."
               : "Sign in online to confirm your identity. Signing out keeps this device’s team work for the same account."}
           </p>
           {!owner ? (
@@ -213,7 +213,7 @@ export function TeamApp({
           />
         )}
         <footer>
-          Team editing screens are still being built.{" "}
+          Team claims, outcomes and conflict review are still being built.{" "}
           <a href="/demo">Use the independent local demo</a> for a complete
           practice workflow.
         </footer>

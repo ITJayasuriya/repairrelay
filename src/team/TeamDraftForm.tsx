@@ -47,7 +47,7 @@ export function TeamDraftForm({
         }
       }}
     >
-      <fieldset disabled={disabled || saving}>
+      <fieldset disabled={disabled}>
         <legend>{caseId ? "Add a handoff note" : "Provisional intake"}</legend>
         {!caseId && (
           <>
@@ -55,6 +55,7 @@ export function TeamDraftForm({
             <input
               type="text"
               id={`${prefix}-category`}
+              readOnly={saving}
               required
               maxLength={80}
               value={category}
@@ -67,6 +68,7 @@ export function TeamDraftForm({
         </label>
         <textarea
           id={`${prefix}-body`}
+          readOnly={saving}
           required
           maxLength={caseId ? 2000 : 500}
           value={body}
@@ -75,7 +77,7 @@ export function TeamDraftForm({
         <p className="hint">
           Use repair details only. Leave out visitor names and contact details.
         </p>
-        <button>
+        <button aria-disabled={saving}>
           {saving
             ? "Saving…"
             : caseId
