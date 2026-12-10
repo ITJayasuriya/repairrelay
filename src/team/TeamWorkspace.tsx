@@ -6,6 +6,9 @@ import { TeamRequestError } from "../api/team-transport";
 import { cacheTeamBootstrap, type Session } from "../local/team-cache";
 import { readTeamWorkspace } from "../local/team-outbox";
 
+import { TeamDraftForm } from "./TeamDraftForm";
+import { syncTeamEvent } from "../sync/team-sync";
+
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
 
 export function TeamWorkspace({
@@ -20,6 +23,7 @@ export function TeamWorkspace({
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [confirmedAt, setConfirmedAt] = useState("");
   const [busy, setBusy] = useState(false);
+  const [syncMessage, setSyncMessage] = useState("");
   const [error, setError] = useState("");
   const generation = useRef(0);
   useEffect(() => {
@@ -42,6 +46,35 @@ export function TeamWorkspace({
     });
     return () => subscription.unsubscribe();
   }, [session, opened]);
+  async function sync() {
+    const captured = ++generation.current;
+    setBusy(true);
+    setError("");
+    setSyncMessage("");
+    try {
+      const connected = await owner.connect();
+      if (
+        connected.session.accountId !== session.accountId ||
+        connected.session.generation !== session.generation
+      )
+        throw new TeamRequestError("authentication");
+      await syncTeamEvent(session, opened, connected.transport);
+      if (captured !== generation.current) return;
+      setWorkspace(await readTeamWorkspace(session, opened));
+      setSyncMessage(
+        "Sync pass finished. Check queued changes before leaving the bench.",
+      );
+    } catch (cause) {
+      if (captured !== generation.current) return;
+      setError(
+        cause instanceof TeamRequestError
+          ? cause.message
+          : "Sync stopped. Device work is retained. Retry or download a recovery record before signing out.",
+      );
+    } finally {
+      if (captured === generation.current) setBusy(false);
+    }
+  }
   async function download(id: string) {
     const captured = ++generation.current;
     setBusy(true);
@@ -81,8 +114,9 @@ export function TeamWorkspace({
       <h2 id="workspace-heading">Download your event</h2>
       <p>
         Ask your organiser for the event ID. Download requires an online
-        membership check. This screen reads the shared queue; it sends no queued
-        changes.
+        membership check. Save intake and handoff notes on this device, then
+        sync explicitly when connected. Ticket numbers and ownership require
+        server confirmation.
       </p>
       <form
         onSubmit={(e) => {
@@ -107,7 +141,7 @@ export function TeamWorkspace({
       </form>
       <p role="status">
         {busy
-          ? "Checking membership and saving event…"
+          ? "Working with the event…"
           : workspace
             ? "Event saved on this device."
             : "No event open."}
@@ -135,6 +169,18 @@ export function TeamWorkspace({
           <button disabled={busy} onClick={() => void download(opened)}>
             Refresh membership and queue
           </button>
+          <button disabled={busy} onClick={() => void sync()}>
+            Sync queued changes
+          </button>
+          <p role="status">{syncMessage}</p>
+          {workspace.snapshot.event.status === "open" &&
+            workspace.snapshot.role !== "repairer" && (
+              <TeamDraftForm
+                session={session}
+                eventId={opened}
+                disabled={busy}
+              />
+            )}
           <h3>Confirmed tickets</h3>
           {workspace.snapshot.cases.length === 0 ? (
             <p>No confirmed tickets yet.</p>
@@ -154,6 +200,16 @@ export function TeamWorkspace({
                       "Unassigned"
                     )}
                   </p>
+                  {workspace.snapshot.event.status === "open" &&
+                    (workspace.snapshot.role !== "repairer" ||
+                      repair.assigned_to === session.accountId) && (
+                      <TeamDraftForm
+                        session={session}
+                        eventId={opened}
+                        caseId={repair.id}
+                        disabled={busy}
+                      />
+                    )}
                   {workspace.snapshot.notes
                     .filter((note) => note.case_id === repair.id)
                     .map((note) => (
@@ -179,6 +235,16 @@ export function TeamWorkspace({
                         ? command.intent.payload.fault
                         : command.intent.payload.body}
                     </p>
+                    {command.intent.kind === "create" &&
+                      workspace.snapshot.event.status === "open" &&
+                      workspace.snapshot.role !== "repairer" && (
+                        <TeamDraftForm
+                          session={session}
+                          eventId={opened}
+                          caseId={command.intent.caseId}
+                          disabled={busy}
+                        />
+                      )}
                   </li>
                 ))}
               </ul>

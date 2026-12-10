@@ -781,6 +781,42 @@ try {
     .click();
   await pages[0].getByText("Retain across logout", { exact: true }).waitFor();
   await contexts[0].setOffline(true);
+  await pages[0].getByLabel("Item category", { exact: true }).fill("Radio");
+  await pages[0]
+    .getByLabel("Fault description", { exact: true })
+    .fill("Dial jammed");
+  await pages[0]
+    .getByRole("button", { name: "Save provisional intake" })
+    .click();
+  await pages[0].getByText("Dial jammed", { exact: true }).waitFor();
+  const provisional = pages[0]
+    .getByRole("listitem")
+    .filter({ hasText: "Dial jammed" });
+  await provisional
+    .getByLabel("Handoff note", { exact: true })
+    .fill("Keep the original dial");
+  await provisional.getByRole("button", { name: "Save pending note" }).click();
+  await pages[0].getByText("Keep the original dial", { exact: true }).waitFor();
+  await pages[0].getByRole("button", { name: "Sync queued changes" }).click();
+  await pages[0]
+    .getByRole("alert")
+    .filter({ hasText: "unavailable" })
+    .waitFor();
+  await contexts[0].setOffline(false);
+  await pages[0].getByRole("button", { name: "Sync queued changes" }).click();
+  await pages[0].getByText("Sync pass finished.", { exact: false }).waitFor();
+  await pages[0].getByRole("heading", { name: /^Ticket 3/ }).waitFor();
+  await pages[0].getByText("Keep the original dial", { exact: true }).waitFor();
+  assert.match(
+    await pages[0]
+      .getByText("queued changes on this device", { exact: false })
+      .innerText(),
+    /^0 queued/,
+  );
+  console.log(
+    "PASS: rendered offline intake/dependent note survive failed sync and reconnect to real allocated tickets exactly once",
+  );
+  await contexts[0].setOffline(true);
   await pages[0]
     .getByRole("button", { name: "Refresh membership and queue" })
     .click();
@@ -812,7 +848,7 @@ try {
     },
     { account: actors[0], event: senderEvent },
   );
-  assert.deepEqual(retainedWorkspace, { cases: 1, pending: 1 });
+  assert.deepEqual(retainedWorkspace, { cases: 3, pending: 0 });
   await pages[0].getByLabel("Event ID", { exact: true }).fill(senderEvent);
   await pages[0]
     .getByRole("button", { name: "Download event", exact: true })
