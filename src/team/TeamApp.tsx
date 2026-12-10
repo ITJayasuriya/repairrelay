@@ -4,6 +4,8 @@ import { TeamRequestError } from "../api/team-transport";
 import { exportTeamRecovery } from "../local/team-recovery";
 import type { Session } from "../local/team-cache";
 
+import { TeamWorkspace } from "./TeamWorkspace";
+
 type Owner = ReturnType<typeof createTeamAuth>;
 export function TeamApp({
   owner,
@@ -71,7 +73,7 @@ export function TeamApp({
           </h2>
           <p className="notice">
             {session
-              ? "Identity confirmed online. No event is open and no queued changes have been sent."
+              ? "Identity confirmed online. Download an event below. Use its sync button to send queued changes."
               : "Sign in online to confirm your identity. Signing out keeps this device’s team work for the same account."}
           </p>
           {!owner ? (
@@ -203,8 +205,15 @@ export function TeamApp({
             </p>
           )}
         </section>
+        {owner && session && review === null && (
+          <TeamWorkspace
+            key={session.generation}
+            owner={owner}
+            session={session}
+          />
+        )}
         <footer>
-          Team event screens are still being built.{" "}
+          Team claims, outcomes and conflict review are still being built.{" "}
           <a href="/demo">Use the independent local demo</a> for a complete
           practice workflow.
         </footer>

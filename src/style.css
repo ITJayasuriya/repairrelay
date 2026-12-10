@@ -127,6 +127,7 @@ textarea,
 button {
   font: inherit;
 }
+input[type="text"],
 select,
 textarea {
   width: 100%;
@@ -375,4 +376,19 @@ footer {
 }
 .team-entry .handoff p {
   margin-block: 0.5rem;
+}
+
+.team-tickets {
+  list-style: none;
+  padding: 0;
+}
+.team-tickets li {
+  border-top: 1px solid #c9c5b9;
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
+}
+.team-tickets h4 {
+  font-size: 1rem;
+  margin-block: 0 0.5rem;
+  font-variant-numeric: tabular-nums;
 }

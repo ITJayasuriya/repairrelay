@@ -751,6 +751,129 @@ try {
   console.log(
     "PASS: real SDK login/refresh/logout/reauth preserve pending work and reject stale account generations",
   );
+  // Exercise the rendered workspace against the same real local Auth/database.
+  await pages[0].route("**/src/team/TeamApp.tsx*", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replace(
+        /import\.meta\.env\.VITE_SUPABASE_URL/g,
+        JSON.stringify(local.API_URL),
+      )
+      .replace(
+        /import\.meta\.env\.VITE_SUPABASE_PUBLISHABLE_KEY/g,
+        JSON.stringify(local.ANON_KEY),
+      );
+    await route.fulfill({ response, body });
+  });
+  await pages[0].goto(
+    `http://127.0.0.1:${server.httpServer.address().port}/events`,
+  );
+  await pages[0]
+    .getByRole("button", { name: "Confirm existing sign-in" })
+    .click();
+  await pages[0].getByLabel("Event ID", { exact: true }).fill(senderEvent);
+  await pages[0]
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  await pages[0]
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  await pages[0].getByText("Retain across logout", { exact: true }).waitFor();
+  await contexts[0].setOffline(true);
+  await pages[0].getByLabel("Item category", { exact: true }).fill("Radio");
+  await pages[0]
+    .getByLabel("Fault description", { exact: true })
+    .fill("Dial jammed");
+  await pages[0]
+    .getByRole("button", { name: "Save provisional intake" })
+    .click();
+  await pages[0].getByText("Dial jammed", { exact: true }).waitFor();
+  const provisional = pages[0]
+    .getByRole("listitem")
+    .filter({ hasText: "Dial jammed" });
+  await provisional
+    .getByLabel("Handoff note", { exact: true })
+    .fill("Keep the original dial");
+  await provisional.getByRole("button", { name: "Save pending note" }).click();
+  await pages[0].getByText("Keep the original dial", { exact: true }).waitFor();
+  await pages[0].getByRole("button", { name: "Sync queued changes" }).click();
+  await pages[0]
+    .getByRole("alert")
+    .filter({ hasText: "unavailable" })
+    .waitFor();
+  await contexts[0].setOffline(false);
+  await pages[0].getByRole("button", { name: "Sync queued changes" }).click();
+  await pages[0].getByText("Sync pass finished.", { exact: false }).waitFor();
+  await pages[0].getByRole("heading", { name: /^Ticket 3/ }).waitFor();
+  await pages[0].getByText("Keep the original dial", { exact: true }).waitFor();
+  assert.match(
+    await pages[0]
+      .getByText("queued changes on this device", { exact: false })
+      .innerText(),
+    /^0 queued/,
+  );
+  console.log(
+    "PASS: rendered offline intake/dependent note survive failed sync and reconnect to real allocated tickets exactly once",
+  );
+  await contexts[0].setOffline(true);
+  await pages[0]
+    .getByRole("button", { name: "Refresh membership and queue" })
+    .click();
+  await pages[0]
+    .getByRole("alert")
+    .filter({ hasText: "unavailable" })
+    .waitFor();
+  assert.equal(
+    await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
+    0,
+  );
+  await contexts[0].setOffline(false);
+  await pages[0].getByLabel("Event ID", { exact: true }).fill(randomUUID());
+  await pages[0]
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await pages[0].getByRole("alert").filter({ hasText: "permission" }).waitFor();
+  const retainedWorkspace = await pages[0].evaluate(
+    async ({ account, event }) => {
+      const { teamCache } = await import("/src/local/team-cache.ts");
+      return {
+        cases: (await teamCache.events.get([account, event])).snapshot.cases
+          .length,
+        pending: await teamCache.commands
+          .where("[accountId+eventId]")
+          .equals([account, event])
+          .count(),
+      };
+    },
+    { account: actors[0], event: senderEvent },
+  );
+  assert.deepEqual(retainedWorkspace, { cases: 3, pending: 0 });
+  await pages[0].getByLabel("Event ID", { exact: true }).fill(senderEvent);
+  await pages[0]
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  const otherTab = await contexts[0].newPage();
+  await otherTab.goto(
+    `http://127.0.0.1:${server.httpServer.address().port}/demo`,
+  );
+  await otherTab.evaluate(async () => {
+    const { activateTeamAccount } = await import("/src/local/team-cache.ts");
+    await activateTeamAccount(null);
+  });
+  await pages[0]
+    .getByRole("alert")
+    .filter({ hasText: "Account or device storage changed" })
+    .waitFor();
+  assert.equal(
+    await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
+    0,
+  );
+  await otherTab.close();
+  console.log(
+    "PASS: rendered workspace downloads real event and provisional work; offline/unauthorized reads and cross-tab invalidation hide stale authority without deleting recovery data",
+  );
   console.log(
     "PASS: real sender retries lost create/note responses across reload, orders dependent notes, retains receipts and allocates one ticket",
   );
