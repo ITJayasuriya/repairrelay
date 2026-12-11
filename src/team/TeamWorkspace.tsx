@@ -4,8 +4,10 @@ import { z } from "zod";
 import type { createTeamAuth } from "../api/team-auth";
 import { TeamRequestError } from "../api/team-transport";
 import { cacheTeamBootstrap, type Session } from "../local/team-cache";
-import { readTeamWorkspace } from "../local/team-outbox";
+import { queueTeamIntent, readTeamWorkspace } from "../local/team-outbox";
 
+import { TeamConflictError } from "../local/team-delivery";
+import { TeamCaseActions } from "./TeamCaseActions";
 import { TeamDraftForm } from "./TeamDraftForm";
 import { syncTeamEvent } from "../sync/team-sync";
 
@@ -46,7 +48,7 @@ export function TeamWorkspace({
     });
     return () => subscription.unsubscribe();
   }, [session, opened]);
-  async function sync() {
+  async function sync(claimCaseId?: string) {
     const captured = ++generation.current;
     setBusy(true);
     setError("");
@@ -58,6 +60,17 @@ export function TeamWorkspace({
         connected.session.generation !== session.generation
       )
         throw new TeamRequestError("authentication");
+      if (claimCaseId) {
+        if (!navigator.onLine) throw new Error("Claim requires a connection.");
+        const fresh = await connected.transport.bootstrap(opened);
+        await cacheTeamBootstrap(session, opened, fresh);
+        await queueTeamIntent(session, opened, {
+          commandId: crypto.randomUUID(),
+          caseId: claimCaseId,
+          kind: "claim",
+          payload: {},
+        });
+      }
       await syncTeamEvent(session, opened, connected.transport);
       if (captured !== generation.current) return;
       setWorkspace(await readTeamWorkspace(session, opened));
@@ -67,7 +80,7 @@ export function TeamWorkspace({
     } catch (cause) {
       if (captured !== generation.current) return;
       setError(
-        cause instanceof TeamRequestError
+        cause instanceof TeamRequestError || cause instanceof TeamConflictError
           ? cause.message
           : "Sync stopped. Device work is retained. Retry or download a recovery record before signing out.",
       );
@@ -200,6 +213,19 @@ export function TeamWorkspace({
                       "Unassigned"
                     )}
                   </p>
+                  {workspace.snapshot.event.status === "open" && (
+                    <TeamCaseActions
+                      session={session}
+                      eventId={opened}
+                      repair={repair}
+                      role={workspace.snapshot.role}
+                      pending={workspace.pending.some(
+                        (c) => c.intent.caseId === repair.id,
+                      )}
+                      disabled={busy}
+                      claim={() => sync(repair.id)}
+                    />
+                  )}
                   {workspace.snapshot.event.status === "open" &&
                     (workspace.snapshot.role !== "repairer" ||
                       repair.assigned_to === session.accountId) && (
@@ -228,12 +254,20 @@ export function TeamWorkspace({
                     <p>
                       {command.intent.kind === "create"
                         ? "Provisional intake · no ticket allocated"
-                        : "Pending note · not confirmed"}
+                        : command.intent.kind === "note"
+                          ? "Pending note · not confirmed"
+                          : `Pending ${command.intent.kind} · not confirmed`}
                     </p>
                     <p>
                       {command.intent.kind === "create"
                         ? command.intent.payload.fault
-                        : command.intent.payload.body}
+                        : command.intent.kind === "note"
+                          ? command.intent.payload.body
+                          : command.intent.kind === "status"
+                            ? `Requested progress: ${command.intent.payload.status}`
+                            : command.intent.kind === "close"
+                              ? `Requested outcome: ${command.intent.payload.outcome}`
+                              : "Claim requested; ownership is not confirmed"}
                     </p>
                     {command.intent.kind === "create" &&
                       workspace.snapshot.event.status === "open" &&

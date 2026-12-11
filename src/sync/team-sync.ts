@@ -6,6 +6,7 @@ import {
 } from "../local/team-cache";
 import { readTeamWorkspace } from "../local/team-outbox";
 import {
+  TeamConflictError,
   acknowledgeTeamDelivery,
   parseTeamReceipt,
   prepareTeamDelivery,
@@ -61,7 +62,13 @@ export async function syncTeamEvent(
     await guard();
     const result = await transport.apply(envelope);
     // Validate before any subsequent request, including rejecting conflicts/errors.
-    const receipt = parseTeamReceipt(session, envelope, result);
+    let receipt;
+    try {
+      receipt = parseTeamReceipt(session, envelope, result);
+    } catch (cause) {
+      if (cause instanceof TeamConflictError) await pull();
+      throw cause;
+    }
     await guard();
     await pull(receipt.seq);
     await acknowledgeTeamDelivery(session, envelope, receipt);

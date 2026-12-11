@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { teamAppliedSchema } from "../api/team-contract";
+import { teamAppliedSchema, teamCaseSchema } from "../api/team-contract";
 import { requireActive, teamCache, type Session } from "./team-cache";
 import { readTeamWorkspace, teamIntentSchema } from "./team-outbox";
 
@@ -9,10 +9,15 @@ const envelopeSchema = z.object({
   p_command_id: z.uuid(),
   p_case_id: z.uuid(),
   p_base_version: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
-  p_kind: z.enum(["create", "note"]),
+  p_kind: z.enum(["create", "note", "claim", "status", "close"]),
   p_payload: z.union([
     z.object({ category: z.string(), fault: z.string() }).strict(),
     z.object({ body: z.string() }).strict(),
+    z.object({}).strict(),
+    z.object({ status: z.enum(["in-progress", "waiting-for-part"]) }).strict(),
+    z
+      .object({ outcome: z.enum(["repaired", "repairable", "end-of-life"]) })
+      .strict(),
   ]),
 });
 export type TeamEnvelope = z.infer<typeof envelopeSchema>;
@@ -78,12 +83,31 @@ export async function prepareTeamDelivery(session: Session, eventId: string) {
   );
 }
 
+export class TeamConflictError extends Error {
+  constructor() {
+    super(
+      "This ticket changed on the server. Your pending intent is retained. Review the confirmed ticket and download a recovery record before resolving.",
+    );
+  }
+}
+
 // Receipt never advances the feed. Pull through its sequence before acknowledging.
 export function parseTeamReceipt(
   session: Session,
   envelope: TeamEnvelope,
   input: unknown,
 ) {
+  const conflict = z
+    .object({ status: z.literal("conflict"), case: teamCaseSchema })
+    .safeParse(input);
+  if (conflict.success) {
+    if (
+      conflict.data.case.id !== envelope.p_case_id ||
+      conflict.data.case.event_id !== envelope.p_event_id
+    )
+      throw new Error("Wrong conflict identity.");
+    throw new TeamConflictError();
+  }
   const result = teamAppliedSchema.parse(input);
   if (
     result.case.event_id !== envelope.p_event_id ||
@@ -93,6 +117,17 @@ export function parseTeamReceipt(
         !("category" in envelope.p_payload) ||
         result.case.category !== envelope.p_payload.category ||
         result.case.fault !== envelope.p_payload.fault)) ||
+    (["claim", "status", "close"].includes(envelope.p_kind) &&
+      result.case.version !== envelope.p_base_version + 1) ||
+    (envelope.p_kind === "claim" &&
+      (result.case.assigned_to !== session.accountId ||
+        result.case.status !== "in-progress")) ||
+    (envelope.p_kind === "status" &&
+      (!("status" in envelope.p_payload) ||
+        result.case.status !== envelope.p_payload.status)) ||
+    (envelope.p_kind === "close" &&
+      (!("outcome" in envelope.p_payload) ||
+        result.case.outcome !== envelope.p_payload.outcome)) ||
     (envelope.p_kind === "note") !== (result.note !== null) ||
     (result.note &&
       (result.note.id !== envelope.p_command_id ||

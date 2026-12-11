@@ -782,3 +782,67 @@ affected Chromium/WebKit tests then passed. SQL authorization and six race group
 pass. Decision016 records strict self-review, no structural blocker; no new
 packages/model wrappers. Prior PR35 head c98c363 infrastructure retry now green,
 but new intake head needs fresh required CI. Mobile/desktop and axe inspected.
+
+December10 pushed two actual commits54c8368/7bea9b0 (target2) to existing PR35:
+https://github.com/ITJayasuriya/repairrelay/pull/35. Current head7bea9b0 requires
+LinuxCI48540847877, in progress; not merged. No codex labels available. Existing
+live demo1507fff HTTP200 verified with synthetic intake/claim/note/reload/offline
+note; mobile screenshot inspected/no overflow. No deployment/hosted mutation or
+usage failure. Prior c98 CI retry green does not authorize current-head merge.
+Next existing run review exact head/checks then normal SHA-bound merge/postmerge.
+Claims/status/outcomes/conflicts,organiser UI,lease/reconnect,PWA/storage updates,
+ORDS/export/close checklist,device/load/a11y/clean-checkout/pilot/release remain.
+January5 unchanged; fullv1 incomplete. Preserve final dirty checkpoint/status.
+
+December10 recovery: required CI48540847877 at exact reviewed7bea9b0 passed
+check,35 unit,build,SQL authorization/six race groups,15 real local database
+browser groups and81 Chromium/Firefox/WebKit tests. Re-reviewed source, tests and
+Wrangler lockfile delta against decisions015/016: no unresolved structural
+finding, no file over1000 lines, no duplicated transport/outbox state. This is
+sole-maintainer self-review; no independent approval fabricated.
+PR35 normal SHA-bound squash merged as a22457baf7478f27b6b726272979b3acd16633a4.
+GitHub first merge response timed out; merge status reconciled and confirmed.
+Local main fast-forwarded safely; final dirty records restored from named stash.
+Committed tree matches reviewed7bea9b0 exactly. Main check,35unit and build pass;
+first check caught checkpoint JSON formatting, corrected atomically. Main
+CI48559183485 pending at this checkpoint. Target2/actual2 daily source commits
+54c8368/7bea9b0 retained; no extra implementation/padding commit in recovery.
+Existing live demo1507fff HTTP200: actual disposable Chromium360px synthetic
+intake/claim/offline note/reload persistence passed with no horizontal overflow.
+No deployment, hosted mutation or quota failure. Hosted team integration is not
+claimed. Remaining PRs triaged:31/2 red,12 known placeholder/no checks; green
+dependency bumps lack demonstrated necessity/current-main compatibility review
+and are not merged merely to clear the queue.
+Next daily work: confirmed online claim, assigned status/outcome editing and
+lossless conflict review; then organiser flows,lease/reconnect,PWA/storage/update,
+ORDS/export/close,device/load/a11y/clean-checkout/pilot/release. Fullv1 incomplete;
+January5 unchanged. Final postmerge records preserved for next meaningful commit.
+
+December10 recovery final 2026-12-10T13:47:06.938079+00:00: mainCI48559183485 completed success at
+a22457b. Daily goal completed; no deployment. Same-day recovery should cheaply
+triage necessary PRs then skip duplicate implementation. Final checkpoint/status
+remain intentionally dirty for the next meaningful implementation commit.
+
+December11 daily target four, implementation on build/team-actions. Added typed
+claim/status/close intents through the existing transactional outbox and frozen
+receipts. Field changes require a confirmed open case with no pending predecessor;
+only append-only notes rebase after acknowledgments. Receipt validation checks
+claimed account, incremented version and requested progress/outcome. Conflicts
+pull the confirmed feed while retaining original frozen intent, then stop visibly.
+Check/38unit/build passed before final focus refinement. Real local database
+browser suite passed including rendered online claim/offline progress/outcome.
+Chromium/WebKit regression suite running. Next: lost claim response/stale progress
+regressions, keyboard/mobile inspection and strict review before PR/required CI.
+No hosted mutation/deployment. Full conflict resolution UI remains a separate
+acceptance gap; retained conflict intent can be downloaded in recovery records.
+
+December11 verification: full54Chromium/WebKit passed, then final6team-entry
+checks passed after focus/spacing/footer fixes. Expanded realDB browser suite
+passed17 groups including lost claim acknowledgment, offline claim refusal,
+keyboard focus retained after progress save, offline progress/explicit outcome,
+and stale progress versus a concurrent server note (intent byte-for-byte intact).
+SQL authorization and six race groups passed. Check/38unit/build passed.
+360px/1280px actual screenshots inspected; Chromium axe/no overflow passed.
+Review removed native disabling of focused progress controls, added action gaps,
+removed wire JSON from pending display and corrected obsolete footer copy.
+Next: final permission regression and extraction verification, PR required CI.

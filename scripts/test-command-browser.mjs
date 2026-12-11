@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import {
+  verifyWorkspaceActions,
+  verifyWorkspaceConflict,
+} from "./test-workspace-actions.mjs";
 import { createHmac, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createServer } from "vite";
@@ -816,6 +820,7 @@ try {
   console.log(
     "PASS: rendered offline intake/dependent note survive failed sync and reconnect to real allocated tickets exactly once",
   );
+  await verifyWorkspaceActions(pages[0], contexts[0], actors[0]);
   await contexts[0].setOffline(true);
   await pages[0]
     .getByRole("button", { name: "Refresh membership and queue" })
@@ -854,6 +859,9 @@ try {
     .getByRole("button", { name: "Download event", exact: true })
     .click();
   await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  await verifyWorkspaceConflict(pages[0], actors[0], senderEvent, (args) =>
+    rpc(0, "apply_repair_command", args),
+  );
   const otherTab = await contexts[0].newPage();
   await otherTab.goto(
     `http://127.0.0.1:${server.httpServer.address().port}/demo`,

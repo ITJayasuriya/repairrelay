@@ -333,11 +333,35 @@ test("v1 cache upgrades retain snapshots; repairer rules and queue bound preserv
       payload: { body: "Context" },
     };
     await reject(() => queueTeamIntent(session, eventId, note));
+    await reject(() =>
+      queueTeamIntent(session, eventId, {
+        commandId: crypto.randomUUID(),
+        caseId,
+        kind: "status",
+        payload: { status: "waiting-for-part" },
+      }),
+    );
     await cacheTeamBootstrap(session, eventId, {
       ...snapshot,
       cases: snapshot.cases.map((c) => ({ ...c, assigned_to: accountId })),
     });
+    await reject(() =>
+      queueTeamIntent(session, eventId, {
+        commandId: crypto.randomUUID(),
+        caseId,
+        kind: "close",
+        payload: { outcome: "repaired" },
+      }),
+    );
     const first = await queueTeamIntent(session, eventId, note);
+    await reject(() =>
+      queueTeamIntent(session, eventId, {
+        commandId: crypto.randomUUID(),
+        caseId,
+        kind: "status",
+        payload: { status: "waiting-for-part" },
+      }),
+    );
     // Seed valid intent history, then exercise the real 499->500->501 save boundary.
     let previousId = first.commandId;
     await teamCache.commands.bulkAdd(
@@ -384,7 +408,7 @@ test("v1 cache upgrades retain snapshots; repairer rules and queue bound preserv
   expect(result.upgraded.snapshot.cases).toHaveLength(1);
   expect(result.upgraded.snapshot.event.next_ticket_no).toBe(2);
   expect(result.upgraded.pending).toEqual([]);
-  expect(result.failures).toEqual([true, true, true, true]);
+  expect(result.failures).toEqual([true, true, true, true, true, true, true]);
   expect(result.count).toBe(500);
   expect(result.retried).toEqual(result.first);
 });
