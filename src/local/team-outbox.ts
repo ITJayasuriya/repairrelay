@@ -20,6 +20,34 @@ export const teamIntentSchema = z.discriminatedUnion("kind", [
       payload: z.object({ body: text(2000) }).strict(),
     })
     .strict(),
+  z
+    .object({
+      commandId: z.uuid(),
+      caseId: z.uuid(),
+      kind: z.literal("claim"),
+      payload: z.object({}).strict(),
+    })
+    .strict(),
+  z
+    .object({
+      commandId: z.uuid(),
+      caseId: z.uuid(),
+      kind: z.literal("status"),
+      payload: z
+        .object({ status: z.enum(["in-progress", "waiting-for-part"]) })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      commandId: z.uuid(),
+      caseId: z.uuid(),
+      kind: z.literal("close"),
+      payload: z
+        .object({ outcome: z.enum(["repaired", "repairable", "end-of-life"]) })
+        .strict(),
+    })
+    .strict(),
 ]);
 export type TeamIntent = z.infer<typeof teamIntentSchema>;
 const pendingTeamCommandSchema = z.object({
@@ -119,6 +147,23 @@ export async function queueTeamIntent(
           throw new Error("Intake requires a coordinator.");
         if (repair || chain.length)
           throw new Error("Case identity already exists.");
+      } else if (intent.kind !== "note") {
+        if (!repair || chain.length || repair.outcome !== null)
+          throw new Error(
+            "Sync existing work and use an open confirmed case before changing fields.",
+          );
+        if (intent.kind === "claim") {
+          if (repair.assigned_to !== null)
+            throw new Error("Case already assigned.");
+        } else {
+          if (!repair.assigned_to) throw new Error("Assignment required.");
+          if (
+            snapshot.role === "repairer" &&
+            (intent.kind === "close" ||
+              repair.assigned_to !== session.accountId)
+          )
+            throw new Error("Case permission denied.");
+        }
       } else {
         if (!repair && !chain.some((c) => c.intent.kind === "create"))
           throw new Error(
