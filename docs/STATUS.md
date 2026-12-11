@@ -835,3 +835,14 @@ Chromium/WebKit regression suite running. Next: lost claim response/stale progre
 regressions, keyboard/mobile inspection and strict review before PR/required CI.
 No hosted mutation/deployment. Full conflict resolution UI remains a separate
 acceptance gap; retained conflict intent can be downloaded in recovery records.
+
+December11 verification: full54Chromium/WebKit passed, then final6team-entry
+checks passed after focus/spacing/footer fixes. Expanded realDB browser suite
+passed17 groups including lost claim acknowledgment, offline claim refusal,
+keyboard focus retained after progress save, offline progress/explicit outcome,
+and stale progress versus a concurrent server note (intent byte-for-byte intact).
+SQL authorization and six race groups passed. Check/38unit/build passed.
+360px/1280px actual screenshots inspected; Chromium axe/no overflow passed.
+Review removed native disabling of focused progress controls, added action gaps,
+removed wire JSON from pending display and corrected obsolete footer copy.
+Next: final permission regression and extraction verification, PR required CI.

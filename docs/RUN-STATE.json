@@ -4,8 +4,8 @@
   "state": "in_progress",
   "planned_daily_goal": "Server-confirmed team claims and repair progress with conflict preservation",
   "commit_target": 4,
-  "completed_unit_ids": [],
-  "actual_commit_shas": [],
+  "completed_unit_ids": ["typed-claim-progress-receipts"],
+  "actual_commit_shas": ["75721d9"],
   "branch": "build/team-actions",
   "open_pr": null,
   "last_tested_sha": "a22457baf7478f27b6b726272979b3acd16633a4",
@@ -13,10 +13,10 @@
     "check,38 unit,build passed before focus refinement",
     "Real localDB browser suite passed with new rendered claim/offline progress/outcome group"
   ],
-  "next_action": "Add lost-claim-response and stale-progress browser regressions; verify focus/screenshots then required CI",
+  "next_action": "Commit verified action UI; finish permission regressions/review and publish PR for required Linux CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-11T16:21:41.863267+00:00",
+  "updated_at": "2026-12-11T16:24:37.759033+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
