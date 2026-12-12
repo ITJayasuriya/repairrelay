@@ -868,3 +868,21 @@ completion or external pilot claim. Final evidence records intentionally dirty
 for next meaningful work; own writer lock released on exit.
 
 December12: PR37 reviewed exact30b0ab8 with requiredLinuxCI48824899245 success; normal SHA-bound squash merged10e5044. Safe main fast-forward preserved final records; committed tree matches reviewed head. New daily target5 chosen once. Implemented per-pass team conflict isolation on build/conflict-isolation: preserve frozen conflicting chain, continue unrelated tickets, pull and report conflict after pass. Check/38unit/build and54Chromium/WebKit pass;17real localDB browser groups pass with independent create/dependent note, unchanged conflict/dependent intents and identical retry bytes. Initial test-only request counting and unsorted IndexedDB comparison corrected. No hosted mutation/deployment. Next: protocol review, PR and requiredCI. Fullv1 remains incomplete, January5 unchanged.
+
+December12 final 2026-12-12T02:47:48.424037+00:00: commits e76a221 and4e33caf (target5/actual2; no padding), PR38 https://github.com/ITJayasuriya/repairrelay/pull/38 exact4e33caf awaiting requiredLinuxCI48921264207. Exact head check/build pass; core code identical to54Chromium/WebKit and17realDB tested tree. Strict review decision018 records direct transient case exclusion, canonical receipt validation and unchanged failure guards; no structural blockers. Previous PR37 mainCI48881323058 success at10e5044. Existing live1507fff HTTP200 actualChromium360 intake/claim/offline note/reload/nooverflow passed. No deployment/hostedmutation/quota failure/new scheduler. Labels codex/codex-automation unavailable. Backlog/openPRs triaged; dependency upgrades not merged without demonstrated necessity/current compatibility review;12 remains placeholder. Next: inspect requiredCI for exactPR38head; normal SHA-bound merge/postmerge or fix; then explicit lossless conflict review/resolution and coordinator reassignment. Remaining organiser/lease/reconnect/PWA/storage/update/ORDS/close/device/load/a11y/cleancheckout/pilot/release scope unchanged; significant v1 work remains, January5 unchanged. Final records intentionally dirty for next meaningful commit; own lock released on exit.
+
+12 December recovery: PR #38 reviewed at exact 4e33caff and required Linux CI
+48921264207 passed; normal SHA-bound squash merged fce186b69845a2549f4ddbfdaf782eb4b3261002.
+Local checkout fast-forwarded without discarding final checkpoint/status records.
+Foreground reconnect implemented on build/foreground-reconnect: one authenticated
+pass for the visible downloaded workspace, with synchronous overlap exclusion and
+manual retry. Failure preserves intent; no new schema/dependency/Background Sync.
+Check, 38 unit, build, 54 Chromium/WebKit and 18 real local-database browser groups
+passed; axe, 360/1280 screenshots and keyboard focus inspected. Decision 019 records
+strict self-review and limits. Initial checkpoint-format warning corrected.
+Next: exact-head required CI and normal merge; then explicit lossless team conflict
+resolution and coordinator reassignment. PR #36 remains red; older dependency
+PRs need current diff/compatibility/up-to-date CI review, no unrelated merges.
+Remaining v1: organiser UI, conflict resolution, lease/backoff, PWA/storage/update
+safety, ORDS mapping/export, close checklist, device/load/a11y/clean-checkout and
+pilot/release evidence. January 5 remains unchanged; full v1 is incomplete.

@@ -1,3 +1,4 @@
+import { setTimeout as delay } from "node:timers/promises";
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -13,6 +14,7 @@ export async function verifyWorkspaceActions(page, context, accountId) {
     true,
   );
   await context.setOffline(false);
+  await page.getByText("Sync pass finished.", { exact: false }).waitFor();
   await page.route(
     "**/rpc/apply_repair_command",
     async (route) => {
@@ -58,7 +60,15 @@ export async function verifyWorkspaceActions(page, context, accountId) {
       true,
     );
   }
+  await page.route("**/auth/v1/user", (route) => route.abort("failed"), {
+    times: 1,
+  });
   await context.setOffline(false);
+  await page.getByRole("alert").filter({ hasText: "unavailable" }).waitFor();
+  await ticket
+    .getByText("This ticket has pending work", { exact: false })
+    .waitFor();
+  assert.match(await ticket.locator(".handoff").innerText(), /in-progress/);
   await page.getByRole("button", { name: "Sync queued changes" }).click();
   await ticket
     .locator(".handoff")
@@ -213,5 +223,56 @@ export async function verifyWorkspaceConflict(page, accountId, eventId, apply) {
   page.off("request", capture);
   console.log(
     "PASS: conflict preserves frozen intent and dependent notes; unrelated intake/note sync once; retry uses identical bytes",
+  );
+}
+
+export async function verifyWorkspaceReconnect(page, context) {
+  const attempts = [];
+  const capture = (request) => {
+    if (request.url().endsWith("/rpc/apply_repair_command"))
+      attempts.push(request.postDataJSON());
+  };
+  let release;
+  let started;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  const firstRequest = new Promise((resolve) => {
+    started = resolve;
+  });
+  await page.route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      started();
+      await gate;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  page.on("request", capture);
+  await context.setOffline(false);
+  await Promise.race([
+    firstRequest,
+    delay(10000).then(() => {
+      throw new Error("Reconnect did not send queued work");
+    }),
+  ]);
+  await page.evaluate(() => {
+    for (let i = 0; i < 5; i++) window.dispatchEvent(new Event("online"));
+  });
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Sync queued changes" })
+      .isDisabled(),
+    true,
+  );
+  assert.equal(attempts.length, 1);
+  release();
+  await page.getByText("Sync pass finished.", { exact: false }).waitFor();
+  page.off("request", capture);
+  assert.equal(attempts.length, 3);
+  assert.equal(new Set(attempts.map((a) => a.p_command_id)).size, 3);
+  console.log(
+    "PASS: foreground reconnect sends pending chains without a click; repeated online hints do not overlap the active pass",
   );
 }

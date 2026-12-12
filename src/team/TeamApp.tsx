@@ -73,7 +73,7 @@ export function TeamApp({
           </h2>
           <p className="notice">
             {session
-              ? "Identity confirmed online. Download an event below. Use its sync button to send queued changes."
+              ? "Identity confirmed online. Download an event below. Its visible tab syncs on reconnect; you can also sync manually."
               : "Sign in online to confirm your identity. Signing out keeps this device’s team work for the same account."}
           </p>
           {!owner ? (
