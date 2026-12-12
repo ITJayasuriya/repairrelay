@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { liveQuery } from "dexie";
 import { z } from "zod";
 import type { createTeamAuth } from "../api/team-auth";
@@ -28,6 +28,7 @@ export function TeamWorkspace({
   const [syncMessage, setSyncMessage] = useState("");
   const [error, setError] = useState("");
   const generation = useRef(0);
+  const operation = useRef(false);
   useEffect(() => {
     return () => {
       generation.current++;
@@ -48,47 +49,65 @@ export function TeamWorkspace({
     });
     return () => subscription.unsubscribe();
   }, [session, opened]);
-  async function sync(claimCaseId?: string) {
-    const captured = ++generation.current;
-    setBusy(true);
-    setError("");
-    setSyncMessage("");
-    try {
-      const connected = await owner.connect();
-      if (
-        connected.session.accountId !== session.accountId ||
-        connected.session.generation !== session.generation
-      )
-        throw new TeamRequestError("authentication");
-      if (claimCaseId) {
-        if (!navigator.onLine) throw new Error("Claim requires a connection.");
-        const fresh = await connected.transport.bootstrap(opened);
-        await cacheTeamBootstrap(session, opened, fresh);
-        await queueTeamIntent(session, opened, {
-          commandId: crypto.randomUUID(),
-          caseId: claimCaseId,
-          kind: "claim",
-          payload: {},
-        });
+  const sync = useCallback(
+    async (claimCaseId?: string) => {
+      if (operation.current) return;
+      operation.current = true;
+      const captured = ++generation.current;
+      setBusy(true);
+      setError("");
+      setSyncMessage("");
+      try {
+        const connected = await owner.connect();
+        if (
+          connected.session.accountId !== session.accountId ||
+          connected.session.generation !== session.generation
+        )
+          throw new TeamRequestError("authentication");
+        if (claimCaseId) {
+          if (!navigator.onLine)
+            throw new Error("Claim requires a connection.");
+          const fresh = await connected.transport.bootstrap(opened);
+          await cacheTeamBootstrap(session, opened, fresh);
+          await queueTeamIntent(session, opened, {
+            commandId: crypto.randomUUID(),
+            caseId: claimCaseId,
+            kind: "claim",
+            payload: {},
+          });
+        }
+        await syncTeamEvent(session, opened, connected.transport);
+        if (captured !== generation.current) return;
+        setWorkspace(await readTeamWorkspace(session, opened));
+        setSyncMessage(
+          "Sync pass finished. Check queued changes before leaving the bench.",
+        );
+      } catch (cause) {
+        if (captured !== generation.current) return;
+        setError(
+          cause instanceof TeamRequestError ||
+            cause instanceof TeamConflictError
+            ? cause.message
+            : "Sync stopped. Device work is retained. Retry or download a recovery record before signing out.",
+        );
+      } finally {
+        operation.current = false;
+        if (captured === generation.current) setBusy(false);
       }
-      await syncTeamEvent(session, opened, connected.transport);
-      if (captured !== generation.current) return;
-      setWorkspace(await readTeamWorkspace(session, opened));
-      setSyncMessage(
-        "Sync pass finished. Check queued changes before leaving the bench.",
-      );
-    } catch (cause) {
-      if (captured !== generation.current) return;
-      setError(
-        cause instanceof TeamRequestError || cause instanceof TeamConflictError
-          ? cause.message
-          : "Sync stopped. Device work is retained. Retry or download a recovery record before signing out.",
-      );
-    } finally {
-      if (captured === generation.current) setBusy(false);
-    }
-  }
+    },
+    [owner, session, opened],
+  );
+  useEffect(() => {
+    if (!opened) return;
+    const reconnect = () => {
+      if (document.visibilityState === "visible") void sync();
+    };
+    window.addEventListener("online", reconnect);
+    return () => window.removeEventListener("online", reconnect);
+  }, [opened, sync]);
   async function download(id: string) {
+    if (operation.current) return;
+    operation.current = true;
     const captured = ++generation.current;
     setBusy(true);
     setError("");
@@ -119,6 +138,7 @@ export function TeamWorkspace({
           : "Event could not be downloaded. Check the event ID and connection. Existing device work is retained.",
       );
     } finally {
+      operation.current = false;
       if (captured === generation.current) setBusy(false);
     }
   }
@@ -128,7 +148,8 @@ export function TeamWorkspace({
       <p>
         Ask your organiser for the event ID. Download requires an online
         membership check. Save intake and handoff notes on this device, then
-        sync explicitly when connected. Ticket numbers and ownership require
+        sync manually or when this visible tab reconnects. A failed pass keeps
+        work queued for review or retry. Ticket numbers and ownership require
         server confirmation.
       </p>
       <form

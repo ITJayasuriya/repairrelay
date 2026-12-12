@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {
   verifyWorkspaceActions,
   verifyWorkspaceConflict,
+  verifyWorkspaceReconnect,
 } from "./test-workspace-actions.mjs";
 import { createHmac, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -806,9 +807,7 @@ try {
     .getByRole("alert")
     .filter({ hasText: "unavailable" })
     .waitFor();
-  await contexts[0].setOffline(false);
-  await pages[0].getByRole("button", { name: "Sync queued changes" }).click();
-  await pages[0].getByText("Sync pass finished.", { exact: false }).waitFor();
+  await verifyWorkspaceReconnect(pages[0], contexts[0]);
   await pages[0].getByRole("heading", { name: /^Ticket 3/ }).waitFor();
   await pages[0].getByText("Keep the original dial", { exact: true }).waitFor();
   assert.match(

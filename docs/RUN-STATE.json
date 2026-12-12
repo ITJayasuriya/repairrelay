@@ -6,22 +6,32 @@
   "commit_target": 5,
   "completed_unit_ids": [
     "conflict-chain-isolation",
-    "real-database-isolation-regression"
+    "real-database-isolation-regression",
+    "foreground-reconnect"
   ],
-  "actual_commit_shas": [],
-  "branch": "build/conflict-isolation",
+  "actual_commit_shas": [
+    "e76a221a1858cabbddcdbd0d3b55f610fc8171e5",
+    "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4"
+  ],
+  "branch": "build/foreground-reconnect",
   "open_pr": null,
-  "last_tested_sha": "10e5044fd1d8c3f57714d92a28e6cd81e33e0daf plus conflict-isolation working tree",
+  "last_tested_sha": "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4",
   "actual_test_results": [
     "check,38 unit,build passed",
     "54 Chromium/WebKit passed",
     "17 real disposable localSupabase browser groups passed; conflict dependencies preserved, independent create/note delivered once, frozen retry byte equality",
-    "Test capture/setup and raw IndexedDB ordering assertions corrected; final suite passed"
+    "Test capture/setup and raw IndexedDB ordering assertions corrected; final suite passed",
+    "Exact4e33caf check and build passed; product code same as browser-tested e76a221",
+    "Production1507fff HTTP200 Chromium360 intake/claim/offline note/reload persistence/no overflow passed; no deployment",
+    "Strict self-review decision018: no new layer/schema/dependency; typed conflict only continuation; other failures abort",
+    "No codex/codex-automation labels available",
+    "Foreground reconnect: check,38unit,build,54Chromium/WebKit,18 real disposable database browser groups passed; five hints coalesced, failure/manual recovery verified; axe and360/1280 screenshots inspected",
+    "PR38 reviewed exact4e33caf requiredLinuxCI48921264207success; SHA-bound normal squash mergefce186b verified"
   ],
-  "next_action": "Commit tested isolation and regression; document protocol and strict review; push PR for required exact-head Linux CI",
+  "next_action": "Commit reviewed foreground reconnect with real browser regression evidence; open PR and inspect required Linux CI. No hosted mutations/deployment.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-12T02:46:06.972064+00:00",
+  "updated_at": "2026-12-12T13:47:25.067141+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -38,20 +48,20 @@
     }
   },
   "ci": {
-    "tested_sha": "30b0ab89c7ef10057f835e3beaa2d7a5562a69bb",
-    "run_id": 48824899245,
-    "result": "success: required quality including database and all-engine browser checks",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48824899245"
+    "tested_sha": "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4",
+    "run_id": 48921264207,
+    "result": "success",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48921264207"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/37",
-  "merged_sha": "10e5044fd1d8c3f57714d92a28e6cd81e33e0daf",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/38",
+  "merged_sha": "fce186b69845a2549f4ddbfdaf782eb4b3261002",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December11 target4/actual3 meaningful commits; no fourth padding commit. PR37 awaiting required LinuxCI; no deployment or hosted mutation. Fullv1 incomplete, January5 unchanged.",
+  "delivery_notes": "December12 target5/actual2 substantive commits. PR37 merged10e5044 with green required and postmergeCI; PR38 awaiting requiredCI. No deployment or hosted mutation; fullv1 incomplete, January5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
@@ -67,8 +77,8 @@
     ]
   },
   "post_merge_ci": {
-    "sha": "a22457baf7478f27b6b726272979b3acd16633a4",
-    "run_id": 48559183485,
+    "sha": "10e5044fd1d8c3f57714d92a28e6cd81e33e0daf",
+    "run_id": 48881323058,
     "status": "success"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
