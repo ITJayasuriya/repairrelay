@@ -1,25 +1,27 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-11",
+  "local_date": "2026-12-12",
   "state": "in_progress",
-  "planned_daily_goal": "Server-confirmed team claims and repair progress with conflict preservation",
-  "commit_target": 4,
+  "planned_daily_goal": "Isolate conflicting ticket chains while syncing unrelated team work",
+  "commit_target": 5,
   "completed_unit_ids": [
-    "typed-claim-progress-receipts",
-    "team-claim-progress-outcome-ui"
+    "conflict-chain-isolation",
+    "real-database-isolation-regression"
   ],
-  "actual_commit_shas": ["75721d9", "dd45ad3"],
-  "branch": "build/team-actions",
+  "actual_commit_shas": [],
+  "branch": "build/conflict-isolation",
   "open_pr": null,
-  "last_tested_sha": "a22457baf7478f27b6b726272979b3acd16633a4",
+  "last_tested_sha": "10e5044fd1d8c3f57714d92a28e6cd81e33e0daf plus conflict-isolation working tree",
   "actual_test_results": [
-    "check,38 unit,build passed before focus refinement",
-    "Real localDB browser suite passed with new rendered claim/offline progress/outcome group"
+    "check,38 unit,build passed",
+    "54 Chromium/WebKit passed",
+    "17 real disposable localSupabase browser groups passed; conflict dependencies preserved, independent create/note delivered once, frozen retry byte equality",
+    "Test capture/setup and raw IndexedDB ordering assertions corrected; final suite passed"
   ],
-  "next_action": "Publish reviewed implementation and browser regression PR; inspect required Linux CI at exact head before merge",
+  "next_action": "Commit tested isolation and regression; document protocol and strict review; push PR for required exact-head Linux CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-11T16:25:31.167553+00:00",
+  "updated_at": "2026-12-12T02:46:06.972064+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -36,34 +38,33 @@
     }
   },
   "ci": {
-    "tested_sha": "7bea9b0bbb1b215a261ee7104db1bfe965d5b871",
-    "run_id": 48540847877,
-    "result": "success: all required check/unit/build/localSQL/races/realDBbrowser and ChromiumFirefoxWebKit passed",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48540847877"
+    "tested_sha": "30b0ab89c7ef10057f835e3beaa2d7a5562a69bb",
+    "run_id": 48824899245,
+    "result": "success: required quality including database and all-engine browser checks",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48824899245"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/35",
-  "merged_sha": "a22457baf7478f27b6b726272979b3acd16633a4",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/37",
+  "merged_sha": "10e5044fd1d8c3f57714d92a28e6cd81e33e0daf",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December10 target2/actual2 source commits54c8368/7bea9b0; PR35 merged a22457b and postmerge CI green. Recovery only reviewed/merged/verified; no deployment or hosted mutation. Fullv1 incomplete; January5 unchanged.",
+  "delivery_notes": "December11 target4/actual3 meaningful commits; no fourth padding commit. PR37 awaiting required LinuxCI; no deployment or hosted mutation. Fullv1 incomplete, January5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-09",
+    "local_date": "2026-12-11",
     "commit_target": 4,
     "actual_commit_shas": [
-      "ab0ddecc6a57a8ff28cd0399611220f325de8910",
-      "a06eca27462cb26ac8c19fccf2138252a0fe0e26",
-      "c98c363447302800bbd00c982acdcb8a5663c8c4"
-    ],
-    "state": "awaiting_ci"
+      "75721d9dee248df4f997c3a067e14a903373bd88",
+      "dd45ad3428c48ff788e314a84d819ce1bd254016",
+      "30b0ab89c7ef10057f835e3beaa2d7a5562a69bb"
+    ]
   },
   "post_merge_ci": {
     "sha": "a22457baf7478f27b6b726272979b3acd16633a4",

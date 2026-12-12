@@ -31,7 +31,11 @@ const deliverySchema = z.object({
 export type TeamDelivery = z.infer<typeof deliverySchema>;
 
 // Freeze before network I/O. Two tabs retrieve the same bytes and retry identity.
-export async function prepareTeamDelivery(session: Session, eventId: string) {
+export async function prepareTeamDelivery(
+  session: Session,
+  eventId: string,
+  blockedCases: ReadonlySet<string> = new Set(),
+) {
   return teamCache.transaction(
     "rw",
     teamCache.control,
@@ -40,7 +44,9 @@ export async function prepareTeamDelivery(session: Session, eventId: string) {
     teamCache.deliveries,
     async () => {
       const { pending } = await readTeamWorkspace(session, eventId);
-      const command = pending.find((c) => c.dependsOn === null);
+      const command = pending.find(
+        (c) => c.dependsOn === null && !blockedCases.has(c.intent.caseId),
+      );
       if (!command) return undefined;
       const key: [string, string, string] = [
         session.accountId,
