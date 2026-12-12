@@ -20,7 +20,7 @@
     "test:db:browser": "node scripts/test-command-browser.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.119.2",
+    "@supabase/supabase-js": "2.120.0",
     "@tanstack/react-query": "5.108.2",
     "dexie": "4.4.7",
     "react": "19.3.1",
