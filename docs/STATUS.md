@@ -846,3 +846,25 @@ SQL authorization and six race groups passed. Check/38unit/build passed.
 Review removed native disabling of focused progress controls, added action gaps,
 removed wire JSON from pending display and corrected obsolete footer copy.
 Next: final permission regression and extraction verification, PR required CI.
+
+December11 final checkpoint 2026-12-11T16:27:14.452945+00:00: PR37
+https://github.com/ITJayasuriya/repairrelay/pull/37 exact30b0ab8 awaiting required
+LinuxCI48824899245 (quality in_progress). Three meaningful commits75721d9,
+dd45ad3,30b0ab8 against retained target4; no padding. Final6outbox permission
+regressions passed in Chromium/WebKit (unassigned progress, repairer closure,
+field edits behind pending notes rejected). Extracted realDB suite17groups passed;
+exact30b0ab8 build passed. Review decision017 records resolved focus, spacing,
+wire-copy and test-file growth findings. No codex labels available.
+Existing public1507fff HTTP200 mobile intake/claim/offline note/reload/nooverflow
+passed; screenshot inspected. Initial live locator assumed Kettle category and
+timed out; corrected to actual ticket selector, passed. No deployment, hosted
+mutation, quota failure or extra scheduler. Next existing run must review exact
+head CI and normal merge/postmerge verification; no auto-merge or bypass.
+Conflict intent is preserved but explicit resolution UI, coordinator reassignment,
+organiser management,lease/reconnect,PWA/storage/update safety,ORDS export and
+close checklist,device/load/a11y/clean-checkout/pilot/release gates remain.
+Day17: significant v1 scope remains; January5 deadline unchanged. No software
+completion or external pilot claim. Final evidence records intentionally dirty
+for next meaningful work; own writer lock released on exit.
+
+December12: PR37 reviewed exact30b0ab8 with requiredLinuxCI48824899245 success; normal SHA-bound squash merged10e5044. Safe main fast-forward preserved final records; committed tree matches reviewed head. New daily target5 chosen once. Implemented per-pass team conflict isolation on build/conflict-isolation: preserve frozen conflicting chain, continue unrelated tickets, pull and report conflict after pass. Check/38unit/build and54Chromium/WebKit pass;17real localDB browser groups pass with independent create/dependent note, unchanged conflict/dependent intents and identical retry bytes. Initial test-only request counting and unsorted IndexedDB comparison corrected. No hosted mutation/deployment. Next: protocol review, PR and requiredCI. Fullv1 remains incomplete, January5 unchanged.

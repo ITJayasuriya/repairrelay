@@ -52,11 +52,14 @@ export async function syncTeamEvent(
     }
     throw new Error("Team feed batch limit reached. Sync again to continue.");
   };
+  const blockedCases = new Set<string>();
+  let conflict: TeamConflictError | undefined;
   for (let sent = 0; sent < 500; sent++) {
     await guard();
-    const envelope = await prepareTeamDelivery(session, eventId);
+    const envelope = await prepareTeamDelivery(session, eventId, blockedCases);
     if (!envelope) {
       await pull();
+      if (conflict) throw conflict;
       return;
     }
     await guard();
@@ -66,11 +69,17 @@ export async function syncTeamEvent(
     try {
       receipt = parseTeamReceipt(session, envelope, result);
     } catch (cause) {
-      if (cause instanceof TeamConflictError) await pull();
-      throw cause;
+      if (!(cause instanceof TeamConflictError)) throw cause;
+      // A version conflict blocks this chain, not unrelated tickets. Other errors
+      // still stop the pass because account, transport or storage may be unsafe.
+      blockedCases.add(envelope.p_case_id);
+      conflict = cause;
+      await pull();
+      continue;
     }
     await guard();
     await pull(receipt.seq);
     await acknowledgeTeamDelivery(session, envelope, receipt);
   }
+  if (conflict) throw conflict;
 }
