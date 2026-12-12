@@ -33,7 +33,7 @@ original intent is retained byte-for-byte. Keyboard focus, Chromium axe and
 360px/1280px screenshots verified. Local Firefox is unrun; Linux CI is required.
 
 Limits: conflict resolution UI is not complete, and one conflict stops the
-foreground pass. Original intent is available through account recovery download;
+foreground pass in this revision (superseded by decision 018). Original intent is available through account recovery download;
 no discard/rebase is offered yet. Coordinator reassignment/handoff, organiser
 flows, offline shell/PWA/update safety and ORDS export remain separate gates.
 No hosted migrations, real Google consent flow, physical device or pilot claim.
