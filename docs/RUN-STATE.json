@@ -4,21 +4,27 @@
   "state": "in_progress",
   "planned_daily_goal": "Serialize foreground team sync across tabs with an expiring transactional lease",
   "commit_target": 4,
-  "completed_unit_ids": ["transactional-team-lease", "two-tab-expiry-fencing"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "transactional-team-lease",
+    "two-tab-expiry-fencing",
+    "v3-frozen-delivery-retention",
+    "real-database-tab-exclusion",
+    "keyboard-ci-state-wait"
+  ],
+  "actual_commit_shas": ["dbeaeee9ff28ff9dd454de105e02c629c73c39f9"],
   "branch": "build/team-sync-lease",
   "open_pr": null,
-  "last_tested_sha": "ffda7ba plus team-sync-lease working tree",
+  "last_tested_sha": "dbeaeee plus reviewed realDB regression/focus wait",
   "actual_test_results": [
     "check,38 unit,build passed",
     "Initial browser suite54passed/2failed only outdated migration version3 expectation; corrected affected8Chromium/WebKit tests passed",
     "Local SQL authorization and six race groups passed",
     "18 real localSupabase browser groups passed including second-tab exclusion during real held delivery"
   ],
-  "next_action": "Finish v3 frozen-delivery upgrade regression, strict review, commit lease and integration regression, push PR for required Linux CI",
+  "next_action": "Commit real database exclusion regression and deterministic keyboard CI fix; push PR and inspect required Linux CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-12T19:54:26.069174+00:00",
+  "updated_at": "2026-12-12T19:56:07.238897+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -64,9 +70,9 @@
     ]
   },
   "post_merge_ci": {
-    "sha": "fce186b69845a2549f4ddbfdaf782eb4b3261002",
-    "run_id": 48981377240,
-    "status": "success"
+    "sha": "ffda7ba79123c0a7c05867ee9fe8df9c8948641e",
+    "run_id": 49018586113,
+    "status": "failure: keyboard focus before fieldset enabled; deterministic wait fix in current branch"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }
