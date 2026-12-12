@@ -99,11 +99,55 @@ export async function verifyWorkspaceConflict(page, accountId, eventId, apply) {
         await teamCache.commands
           .where("[accountId+eventId]")
           .equals([account, event])
-          .toArray()
+          .sortBy("ordinal")
       )[0];
     },
     { account: accountId, event: eventId },
   );
+  const isolation = await page.evaluate(
+    async ({ account, event, caseId }) => {
+      const { teamCache } = await import("/src/local/team-cache.ts");
+      const { queueTeamIntent, readTeamWorkspace } =
+        await import("/src/local/team-outbox.ts");
+      const session = (await teamCache.control.get("active")).session;
+      if (session.accountId !== account)
+        throw new Error("Wrong fixture account");
+      await queueTeamIntent(session, event, {
+        commandId: crypto.randomUUID(),
+        caseId,
+        kind: "note",
+        payload: { body: "Dependent context retained behind conflict" },
+      });
+      const unrelatedId = crypto.randomUUID();
+      await queueTeamIntent(session, event, {
+        commandId: crypto.randomUUID(),
+        caseId: unrelatedId,
+        kind: "create",
+        payload: {
+          category: "Radio",
+          fault: "Independent ticket during conflict",
+        },
+      });
+      await queueTeamIntent(session, event, {
+        commandId: crypto.randomUUID(),
+        caseId: unrelatedId,
+        kind: "note",
+        payload: { body: "Independent dependent note" },
+      });
+      return {
+        unrelatedId,
+        preserved: (await readTeamWorkspace(session, event)).pending.filter(
+          (c) => c.intent.caseId === caseId,
+        ),
+      };
+    },
+    { account: accountId, event: eventId, caseId: queued.intent.caseId },
+  );
+  const attempts = [];
+  const capture = (request) => {
+    if (request.url().endsWith("/rpc/apply_repair_command"))
+      attempts.push(request.postDataJSON());
+  };
   const result = await apply({
     p_event_id: eventId,
     p_command_id: crypto.randomUUID(),
@@ -114,6 +158,7 @@ export async function verifyWorkspaceConflict(page, accountId, eventId, apply) {
   });
   assert.equal(result.http, 200);
   assert.equal(result.data.status, "applied");
+  page.on("request", capture);
   await page.getByRole("button", { name: "Sync queued changes" }).click();
   await page
     .getByRole("alert")
@@ -127,19 +172,46 @@ export async function verifyWorkspaceConflict(page, accountId, eventId, apply) {
     /in-progress/,
   );
   const preserved = await page.evaluate(
-    async ({ account, event }) => {
+    async ({ account, event, caseId }) => {
       const { teamCache } = await import("/src/local/team-cache.ts");
       return (
         await teamCache.commands
           .where("[accountId+eventId]")
           .equals([account, event])
-          .toArray()
-      )[0];
+          .sortBy("ordinal")
+      ).filter((c) => c.intent.caseId === caseId);
     },
-    { account: accountId, event: eventId },
+    { account: accountId, event: eventId, caseId: queued.intent.caseId },
   );
-  assert.deepEqual(preserved, queued);
+  assert.deepEqual(preserved, isolation.preserved);
+  assert.equal(
+    attempts.filter((a) => a.p_case_id === queued.intent.caseId).length,
+    1,
+  );
+  assert.equal(
+    attempts.filter((a) => a.p_case_id === isolation.unrelatedId).length,
+    2,
+  );
+  const unrelated = page
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: /^Ticket 4/ }) });
+  await unrelated
+    .getByText("Independent dependent note", { exact: true })
+    .waitFor();
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await page
+    .getByRole("alert")
+    .filter({ hasText: "ticket changed on the server" })
+    .waitFor();
+  const retries = attempts.filter((a) => a.p_case_id === queued.intent.caseId);
+  assert.equal(retries.length, 2);
+  assert.deepEqual(retries[0], retries[1]);
+  assert.equal(
+    attempts.filter((a) => a.p_case_id === isolation.unrelatedId).length,
+    2,
+  );
+  page.off("request", capture);
   console.log(
-    "PASS: lost claim response retries without false ownership; stale progress pulls concurrent note and preserves original intent",
+    "PASS: conflict preserves frozen intent and dependent notes; unrelated intake/note sync once; retry uses identical bytes",
   );
 }
