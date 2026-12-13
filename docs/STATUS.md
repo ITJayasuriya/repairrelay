@@ -886,3 +886,38 @@ PRs need current diff/compatibility/up-to-date CI review, no unrelated merges.
 Remaining v1: organiser UI, conflict resolution, lease/backoff, PWA/storage/update
 safety, ORDS mapping/export, close checklist, device/load/a11y/clean-checkout and
 pilot/release evidence. January 5 remains unchanged; full v1 is incomplete.
+
+Recovery source commit 0fa143b8f1b890fe883fcacccd87bd2f38f12fc1; PR #39
+https://github.com/ITJayasuriya/repairrelay/pull/39 awaits required Linux CI
+48981716390 at that head. No merge/bypass claimed. PR #38 post-merge CI
+48981377240 passed at fce186b. Daily target five retained, actual three source
+commits including primary run e76a221/4e33caf; no padding. Labels codex and
+codex-automation unavailable. No new deployment or hosted data mutation.
+Existing production /demo remains revision1507fff, HTTP200; synthetic mobile
+intake/simulated claim/offline note/reload persistence/no overflow passed after
+correcting verification-script control/ticket-label assumptions. No new deployment.
+Final checkpoint/status remain locally modified for the next meaningful commit.
+
+13 December: reviewed PR39 exact0fa143b and requiredLinuxCI48981716390 success;
+normal SHA-bound squash merge ffda7ba79123c0a7c05867ee9fe8df9c8948641e verified.
+Daily target four selected once. Implemented account/event/generation-scoped
+IndexedDB sync lease, renewed at request boundaries, expired after60seconds;
+old owners cannot renew or delete replacement leases. Frozen commands and
+server idempotency remain authority. Additive cachev4 preserves existing stores.
+Check,38unit,build pass. Initial54/56 browser tests passed; two failures were
+outdated v3 assertions corrected to4, all8 affected Chromium/WebKit tests pass.
+SQL authorization/six race groups and18real localDB browser groups pass,
+including second-tab exclusion while real command delivery is held. No hosted
+mutation or deployment. Next: migration retention regression, strict review,
+commit/push PR and required all-engine LinuxCI. Fullv1 remains incomplete;
+conflict resolution/reassignment/organiser/PWA/storage/export/close/release and
+external pilot evidence remain. January5 unchanged.
+
+13 December verification: lease commit dbeaeee; all4final lease Chromium/WebKit
+checks pass including v3 pending/frozen-byte retention. Strict review020 keeps
+coordination in the cache/sender, no extra scheduler/heartbeat/dependency.
+Actual production HTTP200 mobile intake/claim/offline note/reload/nooverflow
+passed, revision1507fff unchanged. Prior mergedffda7ba postmergeCI49018586113
+failed at keyboard progress test: owner renders while sync fieldset still disabled.
+Added an explicit enabled-control wait before focus/Enter; no assertion removed.
+Required LinuxCI for the corrected branch must pass before merge.

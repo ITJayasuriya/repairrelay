@@ -1,5 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
 import assert from "node:assert/strict";
+import { expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 export async function verifyWorkspaceActions(page, context, accountId) {
@@ -30,6 +31,9 @@ export async function verifyWorkspaceActions(page, context, accountId) {
   await ticket
     .getByText(`Confirmed owner: ${accountId}`, { exact: false })
     .waitFor();
+  await expect(
+    ticket.getByRole("button", { name: "Save waiting for part" }),
+  ).toBeEnabled();
   await context.setOffline(true);
   await ticket.getByRole("button", { name: "Save waiting for part" }).focus();
   await page.keyboard.press("Enter");
@@ -257,6 +261,34 @@ export async function verifyWorkspaceReconnect(page, context) {
       throw new Error("Reconnect did not send queued work");
     }),
   ]);
+  const competingTab = await context.newPage();
+  try {
+    await competingTab.goto(new URL("/demo", page.url()).href);
+    const blocked = await competingTab.evaluate(async () => {
+      const { teamCache } = await import("/src/local/team-cache.ts");
+      const { syncTeamEvent } = await import("/src/sync/team-sync.ts");
+      const session = (await teamCache.control.get("active")).session;
+      const [lease] = await teamCache.leases.toArray();
+      let calls = 0;
+      try {
+        await syncTeamEvent(session, lease.eventId, {
+          accountId: session.accountId,
+          apply: async () => {
+            calls++;
+          },
+          pull: async () => {
+            calls++;
+          },
+        });
+        return { calls, rejected: false };
+      } catch (error) {
+        return { calls, rejected: error.message.includes("Another tab") };
+      }
+    });
+    assert.deepEqual(blocked, { calls: 0, rejected: true });
+  } finally {
+    await competingTab.close();
+  }
   await page.evaluate(() => {
     for (let i = 0; i < 5; i++) window.dispatchEvent(new Event("online"));
   });
@@ -273,6 +305,6 @@ export async function verifyWorkspaceReconnect(page, context) {
   assert.equal(attempts.length, 3);
   assert.equal(new Set(attempts.map((a) => a.p_command_id)).size, 3);
   console.log(
-    "PASS: foreground reconnect sends pending chains without a click; repeated online hints do not overlap the active pass",
+    "PASS: foreground reconnect sends pending chains without a click; repeated hints and a second tab cannot overlap the real database pass",
   );
 }

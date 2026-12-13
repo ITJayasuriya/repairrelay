@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable, type Table } from "dexie";
 import { z } from "zod";
+import type { TeamSyncLease } from "./team-sync-lease";
 import type { TeamDelivery } from "./team-delivery";
 import type { PendingTeamCommand } from "./team-outbox";
 import {
@@ -19,6 +20,7 @@ type CachedEvent = {
 // Auth wiring must call activateTeamAccount on every identity transition, including logout.
 // This guard prevents stale work across tabs; it is not authentication or encryption.
 export const teamCache = new Dexie("repairrelay-team-cache-v1") as Dexie & {
+  leases: Table<TeamSyncLease, [string, string]>;
   control: EntityTable<ActiveAccount, "id">;
   events: Table<CachedEvent, [string, string]>;
   commands: Table<PendingTeamCommand, [string, string, string]>;
@@ -39,6 +41,10 @@ teamCache.version(3).stores({
   events: "[accountId+eventId], accountId",
   commands: "[accountId+eventId+commandId], [accountId+eventId]",
   deliveries: "[accountId+eventId+commandId], [accountId+eventId]",
+});
+
+teamCache.version(4).stores({
+  leases: "[accountId+eventId]",
 });
 
 export async function activateTeamAccount(

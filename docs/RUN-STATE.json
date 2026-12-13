@@ -1,37 +1,30 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-12",
+  "local_date": "2026-12-13",
   "state": "in_progress",
-  "planned_daily_goal": "Isolate conflicting ticket chains while syncing unrelated team work",
-  "commit_target": 5,
+  "planned_daily_goal": "Serialize foreground team sync across tabs with an expiring transactional lease",
+  "commit_target": 4,
   "completed_unit_ids": [
-    "conflict-chain-isolation",
-    "real-database-isolation-regression",
-    "foreground-reconnect"
+    "transactional-team-lease",
+    "two-tab-expiry-fencing",
+    "v3-frozen-delivery-retention",
+    "real-database-tab-exclusion",
+    "keyboard-ci-state-wait"
   ],
-  "actual_commit_shas": [
-    "e76a221a1858cabbddcdbd0d3b55f610fc8171e5",
-    "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4"
-  ],
-  "branch": "build/foreground-reconnect",
+  "actual_commit_shas": ["dbeaeee9ff28ff9dd454de105e02c629c73c39f9"],
+  "branch": "build/team-sync-lease",
   "open_pr": null,
-  "last_tested_sha": "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4",
+  "last_tested_sha": "dbeaeee plus reviewed realDB regression/focus wait",
   "actual_test_results": [
     "check,38 unit,build passed",
-    "54 Chromium/WebKit passed",
-    "17 real disposable localSupabase browser groups passed; conflict dependencies preserved, independent create/note delivered once, frozen retry byte equality",
-    "Test capture/setup and raw IndexedDB ordering assertions corrected; final suite passed",
-    "Exact4e33caf check and build passed; product code same as browser-tested e76a221",
-    "Production1507fff HTTP200 Chromium360 intake/claim/offline note/reload persistence/no overflow passed; no deployment",
-    "Strict self-review decision018: no new layer/schema/dependency; typed conflict only continuation; other failures abort",
-    "No codex/codex-automation labels available",
-    "Foreground reconnect: check,38unit,build,54Chromium/WebKit,18 real disposable database browser groups passed; five hints coalesced, failure/manual recovery verified; axe and360/1280 screenshots inspected",
-    "PR38 reviewed exact4e33caf requiredLinuxCI48921264207success; SHA-bound normal squash mergefce186b verified"
+    "Initial browser suite54passed/2failed only outdated migration version3 expectation; corrected affected8Chromium/WebKit tests passed",
+    "Local SQL authorization and six race groups passed",
+    "18 real localSupabase browser groups passed including second-tab exclusion during real held delivery"
   ],
-  "next_action": "Commit reviewed foreground reconnect with real browser regression evidence; open PR and inspect required Linux CI. No hosted mutations/deployment.",
+  "next_action": "Commit real database exclusion regression and deterministic keyboard CI fix; push PR and inspect required Linux CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-12T13:47:25.067141+00:00",
+  "updated_at": "2026-12-12T19:56:07.238897+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -48,38 +41,38 @@
     }
   },
   "ci": {
-    "tested_sha": "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4",
-    "run_id": 48921264207,
-    "result": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48921264207"
+    "tested_sha": "0fa143b8f1b890fe883fcacccd87bd2f38f12fc1",
+    "run_id": 48981716390,
+    "result": "in_progress; no merge",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/48981716390"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/38",
-  "merged_sha": "fce186b69845a2549f4ddbfdaf782eb4b3261002",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/39",
+  "merged_sha": "ffda7ba79123c0a7c05867ee9fe8df9c8948641e",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December12 target5/actual2 substantive commits. PR37 merged10e5044 with green required and postmergeCI; PR38 awaiting requiredCI. No deployment or hosted mutation; fullv1 incomplete, January5 unchanged.",
+  "delivery_notes": "December12 target5/actual3 substantive commits across primary/recovery. PR38 merged fce186b and postmerge CI success. PR39 foreground reconnect awaiting required Linux CI. No padding/deployment/hosted mutation; fullv1 incomplete, January5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-11",
-    "commit_target": 4,
+    "local_date": "2026-12-12",
+    "commit_target": 5,
     "actual_commit_shas": [
-      "75721d9dee248df4f997c3a067e14a903373bd88",
-      "dd45ad3428c48ff788e314a84d819ce1bd254016",
-      "30b0ab89c7ef10057f835e3beaa2d7a5562a69bb"
+      "e76a221a1858cabbddcdbd0d3b55f610fc8171e5",
+      "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4",
+      "0fa143b8f1b890fe883fcacccd87bd2f38f12fc1"
     ]
   },
   "post_merge_ci": {
-    "sha": "10e5044fd1d8c3f57714d92a28e6cd81e33e0daf",
-    "run_id": 48881323058,
-    "status": "success"
+    "sha": "ffda7ba79123c0a7c05867ee9fe8df9c8948641e",
+    "run_id": 49018586113,
+    "status": "failure: keyboard focus before fieldset enabled; deterministic wait fix in current branch"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }
