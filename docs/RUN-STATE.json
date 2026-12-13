@@ -9,29 +9,27 @@
     "two-tab-expiry-fencing",
     "v3-frozen-delivery-retention",
     "real-database-tab-exclusion",
-    "keyboard-ci-state-wait"
+    "keyboard-ci-state-wait",
+    "durable-conflict-base-and-rejection"
   ],
   "actual_commit_shas": [
     "dbeaeee9ff28ff9dd454de105e02c629c73c39f9",
-    "8cd3f6c0f19f10ad68f7e4068c99a41ca582c6e0"
+    "8cd3f6c0f19f10ad68f7e4068c99a41ca582c6e0",
+    "1443363aa85d749ca3791f951781ec83dbe5c9da"
   ],
   "branch": "build/durable-conflict-evidence",
   "open_pr": null,
-  "last_tested_sha": "8cd3f6c0f19f10ad68f7e4068c99a41ca582c6e0 (code matches tested working tree)",
+  "last_tested_sha": "1443363aa85d749ca3791f951781ec83dbe5c9da",
   "actual_test_results": [
     "check,38 unit,build passed",
-    "Initial browser suite54passed/2failed only outdated migration version3 expectation; corrected affected8Chromium/WebKit tests passed",
-    "Local SQL authorization and six race groups passed",
-    "18 real localSupabase browser groups passed including second-tab exclusion during real held delivery",
-    "Final4lease Chromium/WebKit tests passed including v3 frozen bytes",
-    "Deterministic keyboard fix:18real localDB browser groups passed",
-    "Existing production1507fff HTTP200 mobile intake/claim/offline note/reload/nooverflow passed",
-    "Ponytail/Thermo strict review020; no actionable structural regression; codex labels unavailable"
+    "60 Chromium/WebKit tests passed",
+    "18 real localSupabase browser groups passed including actual conflict evidence in recovery",
+    "Strict review021: base captured at enqueue, existing delivery record reused; no structural blocker"
   ],
-  "next_action": "Verify final queue-time base regression and realDB suite, commit durable conflict evidence and regression coverage, open PR and inspect exact-head required CI.",
+  "next_action": "Commit real database regression and review021; push branch/open PR, inspect exact-head required Linux CI.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-13T15:54:34.938367+00:00",
+  "updated_at": "2026-12-13T15:55:14.083266+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

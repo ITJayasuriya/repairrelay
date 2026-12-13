@@ -198,6 +198,28 @@ export async function verifyWorkspaceConflict(page, accountId, eventId, apply) {
     { account: accountId, event: eventId, caseId: queued.intent.caseId },
   );
   assert.deepEqual(preserved, isolation.preserved);
+  const evidence = await page.evaluate(
+    async ({ account, event, commandId }) => {
+      const { teamCache } = await import("/src/local/team-cache.ts");
+      const { exportTeamRecovery } =
+        await import("/src/local/team-recovery.ts");
+      const session = (await teamCache.control.get("active")).session;
+      const recovery = await exportTeamRecovery(session);
+      return recovery.workspaces
+        .find((w) => w.eventId === event)
+        .deliveries.find(
+          (d) => d.commandId === commandId && d.accountId === account,
+        );
+    },
+    { account: accountId, event: eventId, commandId: queued.commandId },
+  );
+  assert.equal(evidence.base.version, queued.baseVersion);
+  assert.deepEqual(evidence.conflict, result.data.case);
+  assert.deepEqual(
+    evidence.envelope,
+    attempts.find((a) => a.p_command_id === queued.commandId),
+  );
+
   assert.equal(
     attempts.filter((a) => a.p_case_id === queued.intent.caseId).length,
     1,
