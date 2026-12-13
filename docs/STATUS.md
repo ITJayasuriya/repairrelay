@@ -921,3 +921,36 @@ passed, revision1507fff unchanged. Prior mergedffda7ba postmergeCI49018586113
 failed at keyboard progress test: owner renders while sync fieldset still disabled.
 Added an explicit enabled-control wait before focus/Enter; no assertion removed.
 Required LinuxCI for the corrected branch must pass before merge.
+
+December13 final checkpoint 2026-12-12T19:57:46.032677+00:00: two coherent commits dbeaeee and8cd3f6c
+against target4; no padding. PR40 https://github.com/ITJayasuriya/repairrelay/pull/40
+exact8cd3f6c awaits requiredLinuxCI49019183520. CI check/unit/build passed;
+localSupabase startup in_progress at last inspection. No merge/automerge/bypass.
+Check,38unit,build,54initial passing localbrowser tests plus corrected8affected
+and4finallease tests passed;18realDBbrowser groups and SQL/six races passed.
+No localFirefox claim. Next existing run must inspect exacthead CI, resolve any
+failure or review/normal SHA-bound merge and postmerge verification; then explicit
+lossless team conflict resolution and coordinator reassignment. Remaining organiser,
+backoff/PWA/storageupdates/ORDS/close/device/load/a11y/cleancheckout/pilot/release
+scope is substantial; fullv1 incomplete, January5unchanged. No quota failure or
+paid resource. No deployment/hosted mutation. Final evidence records remain dirty
+for the next meaningful commit; own writer lock released on exit.
+
+13 December recovery: PR #40 exact head 8cd3f6c passed required Linux CI
+49019183520 and was normally SHA-bound squash merged as 72f485b. Final local
+records preserved through stash/fast-forward/pop. Retained target four and prior
+two source commits. Added durable server-conflict evidence alongside frozen
+deliveries, using the confirmed base captured atomically when queuing intent.
+Neither later pulls nor retries replace that base or first rejection. Existing
+account-scoped recovery download includes both. Legacy deliveries keep an
+unknown base; no reconstruction from newer cache or rewritten retry payload.
+No schema, dependency, hosted mutation or UI change. Explicit team conflict
+resolution remains unfinished; this increment supplies its durable evidence.
+
+Final working-tree validation: check, 38 unit tests, build, 60 Chromium/WebKit
+browser tests and 18 real local Supabase browser groups passed. Conflict tests
+cover queue-time base despite an intervening feed update, failed pull/reload,
+first-rejection retention, exact frozen retries, dependent-note retention,
+wrong event/identity/envelope rejection, transaction rollback, legacy unknown
+base and account fencing. Real DB verifies base and server rejection in the
+existing recovery export. Linux Firefox remains pending the new PR's CI.

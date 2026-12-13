@@ -10,6 +10,7 @@ import {
   acknowledgeTeamDelivery,
   parseTeamReceipt,
   prepareTeamDelivery,
+  recordTeamConflict,
   type TeamEnvelope,
 } from "../local/team-delivery";
 
@@ -77,6 +78,8 @@ export async function syncTeamEvent(
         if (!(cause instanceof TeamConflictError)) throw cause;
         // A version conflict blocks this chain, not unrelated tickets. Other errors
         // still stop the pass because account, transport or storage may be unsafe.
+        await guard();
+        await recordTeamConflict(session, envelope, cause.serverCase);
         blockedCases.add(envelope.p_case_id);
         conflict = cause;
         await pull();
