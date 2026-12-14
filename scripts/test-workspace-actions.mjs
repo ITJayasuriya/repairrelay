@@ -78,6 +78,86 @@ export async function verifyWorkspaceActions(page, context, accountId) {
     .locator(".handoff")
     .filter({ hasText: "waiting-for-part" })
     .waitFor();
+  // The server commits unassignment, but the browser loses its response.
+  let lostEnvelope;
+  await page.route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      lostEnvelope = route.request().postDataJSON();
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  await ticket
+    .getByRole("button", { name: "Save unassignment request" })
+    .click();
+  await ticket
+    .getByText("Assignment request saved", { exact: false })
+    .waitFor();
+  assert.match(
+    await ticket.locator(".handoff").innerText(),
+    new RegExp(accountId),
+  );
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await page.getByRole("alert").filter({ hasText: "unavailable" }).waitFor();
+  assert.match(
+    await ticket.locator(".handoff").innerText(),
+    new RegExp(accountId),
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  const pending = await page.evaluate(async () => {
+    const { teamCache } = await import("/src/local/team-cache.ts");
+    return (await teamCache.commands.toArray()).find(
+      (c) => c.intent.kind === "reassign",
+    );
+  });
+  await page.getByLabel("Event ID", { exact: true }).fill(pending.eventId);
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await ticket.getByRole("heading").waitFor();
+  let retriedEnvelope;
+  await page.route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      retriedEnvelope = route.request().postDataJSON();
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await expect(
+    ticket.getByRole("button", { name: "Claim ticket online" }),
+  ).toBeEnabled();
+  assert.deepEqual(retriedEnvelope, lostEnvelope);
+  assert.match(await ticket.locator(".handoff").innerText(), /Unassigned/);
+  await ticket.getByLabel("Assignee account ID").fill("invalid-account");
+  await ticket
+    .getByRole("button", { name: "Save assignment request", exact: true })
+    .click();
+  await ticket
+    .getByRole("alert")
+    .filter({ hasText: "Could not save the assignment" })
+    .waitFor();
+  assert.match(await ticket.locator(".handoff").innerText(), /Unassigned/);
+  await ticket.getByLabel("Assignee account ID").fill(accountId);
+  await ticket.getByLabel("Assignee account ID").press("Enter");
+  await ticket
+    .getByText("Assignment request saved", { exact: false })
+    .waitFor();
+  assert.match(await ticket.locator(".handoff").innerText(), /Unassigned/);
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await ticket
+    .getByText(`Confirmed owner: ${accountId}`, { exact: false })
+    .waitFor();
+  await expect(
+    ticket.getByRole("button", { name: "Save waiting for part" }),
+  ).toBeEnabled();
+  console.log(
+    "PASS: rendered coordinator unassignment survives lost response/reload with identical retry; reassignment confirms only after real database acceptance",
+  );
   await ticket
     .getByRole("button", { name: "Save outcome: repaired", exact: true })
     .click();

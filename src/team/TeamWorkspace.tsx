@@ -288,7 +288,9 @@ export function TeamWorkspace({
                             ? `Requested progress: ${command.intent.payload.status}`
                             : command.intent.kind === "close"
                               ? `Requested outcome: ${command.intent.payload.outcome}`
-                              : "Claim requested; ownership is not confirmed"}
+                              : command.intent.kind === "reassign"
+                                ? `Requested owner: ${command.intent.payload.assigned_to ?? "Unassigned"} · not confirmed`
+                                : "Claim requested; ownership is not confirmed"}
                     </p>
                     {command.intent.kind === "create" &&
                       workspace.snapshot.event.status === "open" &&

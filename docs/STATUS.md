@@ -986,3 +986,12 @@ Real local Supabase browser suite passed19 groups, including rendered
 unassignment lost response/reload with identical retry and reassignment only
 after server confirmation. Next: final UI inspection/review, commit/push PR and
 required Linux CI. Explicit conflict resolution remains next; fullv1 incomplete.
+
+December14 final local review: new2 assignment browser checks passed. Final
+realDB suite19 groups passed with invalid-account UI error and Enter submission.
+Mobile/desktop screenshots and keyboard focus inspected; missing text input type
+was corrected to reuse16px project styling. Strict review022 found no structural
+blocker; no dependency/schema/hosted mutation. PR42 postmergeCI49315722016 passed.
+First sourcecommit c05dae2; UI/regression/review second commit pending.
+Next requiredLinux CI then normal exact-head merge; explicit conflict resolution
+and organiser tools follow. No fabricated pilot/device evidence or v1 claim.

@@ -4,23 +4,24 @@
   "state": "in_progress",
   "planned_daily_goal": "Merge verified conflict evidence and implement coordinator reassignment through the canonical command path",
   "commit_target": 4,
-  "completed_unit_ids": [],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "coordinator-command-path",
+    "reassignment-lost-response-ui"
+  ],
+  "actual_commit_shas": ["c05dae2"],
   "branch": "build/coordinator-reassignment",
   "open_pr": null,
   "last_tested_sha": "a77e908564ff8d0811bffb61e2c23ffaf9f3217a",
   "actual_test_results": [
-    "check,38 unit,build passed",
-    "60 Chromium/WebKit tests passed",
-    "18 real localSupabase browser groups passed including actual conflict evidence in recovery",
-    "Strict review021: base captured at enqueue, existing delivery record reused; no structural blocker",
-    "Production1507fff HTTP200 mobile intake/claim/offline note/reload/nooverflow passed after correcting verification-script selectors",
-    "No codex/codex-automation labels available"
+    "check,39unit,build passed",
+    "60 existing Chromium/WebKit and2 new assignment browser tests passed",
+    "19 real localSupabasebrowser groups passed including keyboard/error/lostresponse/reload reassignment",
+    "Strict review022: reuse canonical RPC, no schema/dependency/new authority; input styling corrected"
   ],
-  "next_action": "Verify assignment/unassignment storage, real database lost-response UI journey and full regression checks before committing",
+  "next_action": "Commit reviewed assignment UI and real database regression; push PR and require Linux CI at exact head",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-14T15:00:40.689359+00:00",
+  "updated_at": "2026-12-14T15:05:38.449388+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -62,8 +63,8 @@
     "actual_commit_shas": []
   },
   "post_merge_ci": {
-    "sha": "72f485b29a670db9178422ab491ab97f352d7b68",
-    "run_id": 49130333543,
+    "sha": "55d17f270a5675e735da09509f4db105e12e8660",
+    "run_id": 49315722016,
     "status": "success"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
