@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { parseTeamBootstrap } from "../api/team-contract";
+import { parseTeamBootstrap, teamCaseSchema } from "../api/team-contract";
 import { requireActive, teamCache, type Session } from "./team-cache";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -55,6 +55,7 @@ const pendingTeamCommandSchema = z.object({
   eventId: z.uuid(),
   commandId: z.uuid(),
   intent: teamIntentSchema,
+  base: teamCaseSchema.nullable().optional(),
   baseVersion: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   dependsOn: z.uuid().nullable(),
   ordinal: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
@@ -181,6 +182,7 @@ export async function queueTeamIntent(
         commandId: intent.commandId,
         intent,
         baseVersion: repair?.version ?? 0,
+        base: repair ?? null,
         dependsOn: chain.at(-1)?.commandId ?? null,
         ordinal: (pending.at(-1)?.ordinal ?? 0) + 1,
       };

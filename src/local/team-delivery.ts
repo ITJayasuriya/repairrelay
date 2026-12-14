@@ -27,6 +27,9 @@ const deliverySchema = z.object({
   commandId: z.uuid(),
   envelope: envelopeSchema,
   result: teamAppliedSchema.optional(),
+  // Older frozen deliveries have no base; never infer it from a newer cache.
+  base: teamCaseSchema.nullable().optional(),
+  conflict: teamCaseSchema.optional(),
 });
 export type TeamDelivery = z.infer<typeof deliverySchema>;
 
@@ -83,6 +86,7 @@ export async function prepareTeamDelivery(
         eventId,
         commandId: command.commandId,
         envelope,
+        base: command.base,
       });
       return envelope;
     },
@@ -90,7 +94,7 @@ export async function prepareTeamDelivery(
 }
 
 export class TeamConflictError extends Error {
-  constructor() {
+  constructor(readonly serverCase: z.infer<typeof teamCaseSchema>) {
     super(
       "This ticket changed on the server. Your pending intent is retained. Review the confirmed ticket and download a recovery record before resolving.",
     );
@@ -112,7 +116,7 @@ export function parseTeamReceipt(
       conflict.data.case.event_id !== envelope.p_event_id
     )
       throw new Error("Wrong conflict identity.");
-    throw new TeamConflictError();
+    throw new TeamConflictError(conflict.data.case);
   }
   const result = teamAppliedSchema.parse(input);
   if (
@@ -145,6 +149,45 @@ export function parseTeamReceipt(
   )
     throw new Error("Wrong team command receipt.");
   return result;
+}
+
+// Keep the server rejection beside the original frozen bytes, before another request.
+export async function recordTeamConflict(
+  session: Session,
+  envelope: TeamEnvelope,
+  serverCase: unknown,
+) {
+  const conflict = teamCaseSchema.parse(serverCase);
+  if (
+    conflict.id !== envelope.p_case_id ||
+    conflict.event_id !== envelope.p_event_id
+  )
+    throw new Error("Wrong conflict identity.");
+  await teamCache.transaction(
+    "rw",
+    teamCache.control,
+    teamCache.deliveries,
+    async () => {
+      await requireActive(session);
+      const key: [string, string, string] = [
+        session.accountId,
+        envelope.p_event_id,
+        envelope.p_command_id,
+      ];
+      const stored = deliverySchema.parse(await teamCache.deliveries.get(key));
+      if (
+        stored.accountId !== session.accountId ||
+        stored.eventId !== envelope.p_event_id ||
+        stored.commandId !== envelope.p_command_id ||
+        stored.result ||
+        JSON.stringify(stored.envelope) !== JSON.stringify(envelope)
+      )
+        throw new Error("Unknown team conflict delivery.");
+      // Retain the first observed rejection; later pulls may show newer versions.
+      if (!stored.conflict)
+        await teamCache.deliveries.put({ ...stored, conflict });
+    },
+  );
 }
 
 export async function acknowledgeTeamDelivery(
@@ -209,6 +252,7 @@ export async function acknowledgeTeamDelivery(
           {
             dependsOn: null,
             baseVersion: result.case.version,
+            base: result.case,
           },
         );
       }
