@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { TeamSnapshot } from "../api/team-contract";
 import type { Session } from "../local/team-cache";
+import { TeamAssignment } from "./TeamAssignment";
 import { queueTeamIntent } from "../local/team-outbox";
 
 export function TeamCaseActions({
@@ -115,6 +116,14 @@ export function TeamCaseActions({
             )}
           </fieldset>
         )
+      )}
+      {role !== "repairer" && (
+        <TeamAssignment
+          session={session}
+          eventId={eventId}
+          caseId={repair.id}
+          disabled={disabled || pending}
+        />
       )}
       {pending && (
         <p className="notice">

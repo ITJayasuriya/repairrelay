@@ -954,3 +954,44 @@ first-rejection retention, exact frozen retries, dependent-note retention,
 wrong event/identity/envelope rejection, transaction rollback, legacy unknown
 base and account fencing. Real DB verifies base and server rejection in the
 existing recovery export. Linux Firefox remains pending the new PR's CI.
+
+Recovery publication: source commits 1443363 and a77e908 bring the retained
+December13 actual count to four/target four, including primary dbeaeee/8cd3f6c.
+PR #42 https://github.com/ITJayasuriya/repairrelay/pull/42 at exact a77e908;
+required CI49130751535 in progress, check/unit/build green and local Supabase
+startup underway at final read. No merge or bypass. PR40 postmerge
+CI49130333543 passed. Codex/codex-automation labels are unavailable.
+Production1507fff HTTP200 mobile intake/claim/offline note/reload/nooverflow
+passed; verification scripts first used incorrect labels/selectors, corrected
+to actual queue markup. No deployment, hosted mutation or quota failure.
+Strict review021 resolved the enqueue-time base issue and reused existing
+frozen deliveries; no structural blocker remains. Next existing invocation:
+exact PR42 head/CI review, normal SHA-bound merge/postmerge if green, then
+explicit lossless team conflict resolution. Final evidence records stay dirty
+for the next meaningful commit. Remaining v1: conflict resolution UI/history,
+coordinator reassignment, organiser/member UI, sync backoff, PWA/storage/update
+safety, declared ORDS mapping/export, event close checklist, device/load/a11y,
+clean-checkout/pilot/release gates. Full v1 is incomplete; January5 unchanged.
+
+14 December: reviewed PR42 exact a77e908 against actual source/tests and green
+required Linux CI49130751535. Normal SHA-bound squash merge55d17f2 verified;
+safe stash/fast-forward/pop preserved prior final records. Daily target four.
+Coordinator reassignment now uses the canonical intent/outbox/delivery path,
+including explicit null unassignment. Client rejects repairer/closed/pending
+field edits; server remains the membership/permission/version authority. Frozen
+receipts verify target, status and incremented version. No schema/dependency
+change or hosted mutation. 39 unit tests, check/build and 60 Chromium/WebKit
+regressions passed; new assignment storage regression is running separately.
+Real local Supabase browser suite passed19 groups, including rendered
+unassignment lost response/reload with identical retry and reassignment only
+after server confirmation. Next: final UI inspection/review, commit/push PR and
+required Linux CI. Explicit conflict resolution remains next; fullv1 incomplete.
+
+December14 final local review: new2 assignment browser checks passed. Final
+realDB suite19 groups passed with invalid-account UI error and Enter submission.
+Mobile/desktop screenshots and keyboard focus inspected; missing text input type
+was corrected to reuse16px project styling. Strict review022 found no structural
+blocker; no dependency/schema/hosted mutation. PR42 postmergeCI49315722016 passed.
+First sourcecommit c05dae2; UI/regression/review second commit pending.
+Next requiredLinux CI then normal exact-head merge; explicit conflict resolution
+and organiser tools follow. No fabricated pilot/device evidence or v1 claim.

@@ -1,35 +1,27 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-13",
+  "local_date": "2026-12-14",
   "state": "in_progress",
-  "planned_daily_goal": "Serialize foreground team sync across tabs with an expiring transactional lease",
+  "planned_daily_goal": "Merge verified conflict evidence and implement coordinator reassignment through the canonical command path",
   "commit_target": 4,
   "completed_unit_ids": [
-    "transactional-team-lease",
-    "two-tab-expiry-fencing",
-    "v3-frozen-delivery-retention",
-    "real-database-tab-exclusion",
-    "keyboard-ci-state-wait",
-    "durable-conflict-base-and-rejection"
+    "coordinator-command-path",
+    "reassignment-lost-response-ui"
   ],
-  "actual_commit_shas": [
-    "dbeaeee9ff28ff9dd454de105e02c629c73c39f9",
-    "8cd3f6c0f19f10ad68f7e4068c99a41ca582c6e0",
-    "1443363aa85d749ca3791f951781ec83dbe5c9da"
-  ],
-  "branch": "build/durable-conflict-evidence",
+  "actual_commit_shas": ["c05dae2"],
+  "branch": "build/coordinator-reassignment",
   "open_pr": null,
-  "last_tested_sha": "1443363aa85d749ca3791f951781ec83dbe5c9da",
+  "last_tested_sha": "a77e908564ff8d0811bffb61e2c23ffaf9f3217a",
   "actual_test_results": [
-    "check,38 unit,build passed",
-    "60 Chromium/WebKit tests passed",
-    "18 real localSupabase browser groups passed including actual conflict evidence in recovery",
-    "Strict review021: base captured at enqueue, existing delivery record reused; no structural blocker"
+    "check,39unit,build passed",
+    "60 existing Chromium/WebKit and2 new assignment browser tests passed",
+    "19 real localSupabasebrowser groups passed including keyboard/error/lostresponse/reload reassignment",
+    "Strict review022: reuse canonical RPC, no schema/dependency/new authority; input styling corrected"
   ],
-  "next_action": "Commit real database regression and review021; push branch/open PR, inspect exact-head required Linux CI.",
+  "next_action": "Commit reviewed assignment UI and real database regression; push PR and require Linux CI at exact head",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-13T15:55:14.083266+00:00",
+  "updated_at": "2026-12-14T15:05:38.449388+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -46,38 +38,34 @@
     }
   },
   "ci": {
-    "tested_sha": "8cd3f6c0f19f10ad68f7e4068c99a41ca582c6e0",
-    "run_id": 49019183520,
-    "result": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/49019183520"
+    "tested_sha": "a77e908564ff8d0811bffb61e2c23ffaf9f3217a",
+    "run_id": 49130751535,
+    "result": "in_progress; check/unit/build passed; localSupabase startup at final inspection",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/49130751535"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/40",
-  "merged_sha": "72f485b29a670db9178422ab491ab97f352d7b68",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
+  "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December13 target4 actual2 coherent commits; PR39 merged ffda7ba; its postmerge keyboard CI race fixed in PR40. No padding/deployment/hosted mutation. Fullv1 incomplete; January5 unchanged.",
+  "delivery_notes": "December13 target4 actual4 source commits across primary/recovery. PR40 merged72f485b; PR42 awaiting required CI. No deployment/hostedmutation/quota failure. Fullv1 incomplete; January5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-12",
-    "commit_target": 5,
-    "actual_commit_shas": [
-      "e76a221a1858cabbddcdbd0d3b55f610fc8171e5",
-      "4e33caffc2f351b4c9699fd8bb1cd0a98f3b6ba4",
-      "0fa143b8f1b890fe883fcacccd87bd2f38f12fc1"
-    ]
+    "local_date": "2026-12-14",
+    "commit_target": 2,
+    "actual_commit_shas": []
   },
   "post_merge_ci": {
-    "sha": "ffda7ba79123c0a7c05867ee9fe8df9c8948641e",
-    "run_id": 49018586113,
-    "status": "failure: keyboard focus before fieldset enabled; deterministic wait fix in current branch"
+    "sha": "55d17f270a5675e735da09509f4db105e12e8660",
+    "run_id": 49315722016,
+    "status": "success"
   },
   "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
 }
