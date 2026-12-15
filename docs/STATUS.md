@@ -995,3 +995,29 @@ blocker; no dependency/schema/hosted mutation. PR42 postmergeCI49315722016 passe
 First sourcecommit c05dae2; UI/regression/review second commit pending.
 Next requiredLinux CI then normal exact-head merge; explicit conflict resolution
 and organiser tools follow. No fabricated pilot/device evidence or v1 claim.
+
+December14 publication checkpoint 2026-12-14T15:08:27.990236+00:00: sourcecommits c05dae2 and
+dada4da (actual2/target4, no padding). PR43
+https://github.com/ITJayasuriya/repairrelay/pull/43 exactdada4da awaits required
+LinuxCI49317363726, in_progress at final inspection. No merge/automerge/bypass.
+No codex/codex-automation labels available. Actual production HTTP200 mobile
+intake/simulated claim/offline note/reload/nooverflow passed; deployment unchanged.
+No quota failure, hosted mutation, paid service or new automation. Next existing
+run inspect exacthead CI, fix failure or normal SHA-bound merge/postmerge, then
+explicit conflict resolution. Remaining organiser/member UI, backoff/PWA/storage/
+update safety, ORDS/export/close UI, device/load/a11y/cleancheckout/pilot/release
+scope remains substantial. Fullv1 incomplete; January5 unchanged. Final records
+remain dirty for the next meaningful commit. Own writer lock released on exit.
+
+15 December: PR43 exact dada4da CI49317363726 passed; actual source and review022
+rechecked. Automatic approval review rejected normal SHA-bound merge because it
+could not establish trusted exact-merge authorization. No bypass/retry. PR43 stays
+open; this branch builds on its head. Daily random target two retained.
+Added atomic explicit conflict resolution: only known field-command rejections,
+reviewed current snapshot CAS, fresh retry identity, retained original command,
+base/rejection/envelope and resolution decision in recovery history. Reuses
+canonical enqueue permission guards and sync lease; dependent notes retain their
+identities and order. No hosted/schema/dependency changes. 39 unit/build/check
+passed; two Chromium/WebKit resolution tests passed after correcting the test
+fixture's event high-water cursor. Injected final-write failure rolls everything
+back; stale/account/lease/reused-ID guards verified. Next review UI and full tests.

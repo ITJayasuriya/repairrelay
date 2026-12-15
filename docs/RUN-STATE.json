@@ -1,27 +1,22 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-14",
+  "local_date": "2026-12-15",
   "state": "in_progress",
-  "planned_daily_goal": "Merge verified conflict evidence and implement coordinator reassignment through the canonical command path",
-  "commit_target": 4,
-  "completed_unit_ids": [
-    "coordinator-command-path",
-    "reassignment-lost-response-ui"
-  ],
-  "actual_commit_shas": ["c05dae2"],
-  "branch": "build/coordinator-reassignment",
-  "open_pr": null,
-  "last_tested_sha": "a77e908564ff8d0811bffb61e2c23ffaf9f3217a",
+  "planned_daily_goal": "Lossless explicit team conflict resolution with durable history and dependency preservation",
+  "commit_target": 2,
+  "completed_unit_ids": ["atomic-conflict-resolution"],
+  "actual_commit_shas": [],
+  "branch": "build/team-conflict-resolution-v1",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/43",
+  "last_tested_sha": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
   "actual_test_results": [
-    "check,39unit,build passed",
-    "60 existing Chromium/WebKit and2 new assignment browser tests passed",
-    "19 real localSupabasebrowser groups passed including keyboard/error/lostresponse/reload reassignment",
-    "Strict review022: reuse canonical RPC, no schema/dependency/new authority; input styling corrected"
+    "39 unit tests/build passed; check passed after checkpoint formatting",
+    "2 Chromium/WebKit IndexedDB resolution tests passed: rollback, stale review, account/lease guards, fresh retry, note preservation"
   ],
-  "next_action": "Commit reviewed assignment UI and real database regression; push PR and require Linux CI at exact head",
+  "next_action": "Add explicit review UI and rendered browser coverage; then full checks and PR",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": null,
-  "updated_at": "2026-12-14T15:05:38.449388+00:00",
+  "blocker": "Automatic approval review rejected exact PR43 merge: trusted user authorization required",
+  "updated_at": "2026-12-15T03:22:54.401004+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -38,10 +33,10 @@
     }
   },
   "ci": {
-    "tested_sha": "a77e908564ff8d0811bffb61e2c23ffaf9f3217a",
-    "run_id": 49130751535,
-    "result": "in_progress; check/unit/build passed; localSupabase startup at final inspection",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/49130751535"
+    "tested_sha": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
+    "run_id": 49317363726,
+    "result": "in_progress at final inspection",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/49317363726"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
   "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
@@ -51,7 +46,7 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December13 target4 actual4 source commits across primary/recovery. PR40 merged72f485b; PR42 awaiting required CI. No deployment/hostedmutation/quota failure. Fullv1 incomplete; January5 unchanged.",
+  "delivery_notes": "December14 target4 actual2 substantive sourcecommits. PR42 merged55d17f2; PR43 awaiting required CI. No deployment/hosted mutation/quota failure. Fullv1 incomplete; January5 unchanged.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
