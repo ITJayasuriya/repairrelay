@@ -109,7 +109,7 @@ export async function prepareTeamDelivery(
 export class TeamConflictError extends Error {
   constructor(readonly serverCase: z.infer<typeof teamCaseSchema>) {
     super(
-      "This ticket changed on the server. Your pending intent is retained. Review the confirmed ticket and download a recovery record before resolving.",
+      "This ticket changed on the server. Your pending intent is retained. Open device work to compare and resolve it. Recovery download retains the original request.",
     );
   }
 }

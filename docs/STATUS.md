@@ -1021,3 +1021,20 @@ identities and order. No hosted/schema/dependency changes. 39 unit/build/check
 passed; two Chromium/WebKit resolution tests passed after correcting the test
 fixture's event high-water cursor. Injected final-write failure rolls everything
 back; stale/account/lease/reused-ID guards verified. Next review UI and full tests.
+
+December15 reviewed UI increment: explicit base/saved-request/current-field
+comparison in device work, native keep-confirmed/retry actions and dependent-note
+preservation. Decisions retain old history; retry requires server confirmation.
+Focus returns to sync when the resolved row disappears. Closed/archived/unknown
+cases retain manual recovery. Existing ticket-paper direction/system typography
+preserved. Review023 removed redundant typed conversions; no structural blocker.
+Check,39 unit tests/build and68 Chromium/WebKit regressions passed. Real local
+Supabase browser suite20 groups passed: fresh resolution command commits while
+response is lost, identical retry then dependent note once, original history kept.
+Axe and keyboard passed;360/1280 screenshots inspected with no overflow. Initial
+standalone rendering test used an incorrect CommonJS import; fixed without
+weakening assertions. Linux Firefox awaits CI; no hosted mutation/deployment.
+Next publish stacked PR on PR43 head; after owner-authorized normal integration,
+organiser/member UI is next critical path. PWA/storage/update/backoff, declared
+ORDS/export/close UX and release/device/load/a11y/pilot gates remain incomplete.
+January5 deadline unchanged. Software v1 is not complete.
