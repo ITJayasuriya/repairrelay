@@ -326,6 +326,73 @@ export async function verifyWorkspaceConflict(page, accountId, eventId, apply) {
     attempts.filter((a) => a.p_case_id === isolation.unrelatedId).length,
     2,
   );
+  await page
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  await page.getByText("Resolve ticket 1", { exact: true }).click();
+  assert.deepEqual((await new AxeBuilder({ page }).analyze()).violations, []);
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.screenshot({
+      path: `/tmp/repairrelay-dec15-review-${width}.png`,
+      fullPage: true,
+    });
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+    );
+  }
+  const retry = page.getByRole("button", {
+    name: "Retry saved request for confirmation",
+    exact: true,
+  });
+  await retry.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("button", { name: "Sync queued changes", exact: true }),
+  ).toBeFocused();
+  await page.route(
+    "**/rpc/apply_repair_command",
+    async (route) => {
+      await route.fetch();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  await page
+    .getByRole("button", { name: "Sync queued changes", exact: true })
+    .click();
+  await page.getByRole("alert").filter({ hasText: "unavailable" }).waitFor();
+  await page
+    .getByRole("button", { name: "Sync queued changes", exact: true })
+    .click();
+  await conflictTicket
+    .getByText("Dependent context retained behind conflict", { exact: true })
+    .waitFor();
+  const resolvedAttempts = attempts.filter(
+    (a) => a.p_case_id === queued.intent.caseId,
+  );
+  assert.equal(resolvedAttempts.length, 5);
+  assert.notEqual(resolvedAttempts[2].p_command_id, queued.commandId);
+  assert.deepEqual(resolvedAttempts[2], resolvedAttempts[3]);
+  assert.equal(resolvedAttempts[4].p_kind, "note");
+  const history = await page.evaluate(
+    async ({ account, event, commandId }) => {
+      const { teamCache } = await import("/src/local/team-cache.ts");
+      return teamCache.deliveries.get([account, event, commandId]);
+    },
+    { account: accountId, event: eventId, commandId: queued.commandId },
+  );
+  assert.equal(history.resolution.command.commandId, queued.commandId);
+  assert.equal(
+    history.resolution.replacementId,
+    resolvedAttempts[2].p_command_id,
+  );
+  console.log(
+    "PASS: rendered conflict resolution retains history/notes; fresh retry survives a real committed lost response; keyboard focus and axe pass",
+  );
   page.off("request", capture);
   console.log(
     "PASS: conflict preserves frozen intent and dependent notes; unrelated intake/note sync once; retry uses identical bytes",

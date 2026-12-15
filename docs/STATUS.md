@@ -995,3 +995,46 @@ blocker; no dependency/schema/hosted mutation. PR42 postmergeCI49315722016 passe
 First sourcecommit c05dae2; UI/regression/review second commit pending.
 Next requiredLinux CI then normal exact-head merge; explicit conflict resolution
 and organiser tools follow. No fabricated pilot/device evidence or v1 claim.
+
+December14 publication checkpoint 2026-12-14T15:08:27.990236+00:00: sourcecommits c05dae2 and
+dada4da (actual2/target4, no padding). PR43
+https://github.com/ITJayasuriya/repairrelay/pull/43 exactdada4da awaits required
+LinuxCI49317363726, in_progress at final inspection. No merge/automerge/bypass.
+No codex/codex-automation labels available. Actual production HTTP200 mobile
+intake/simulated claim/offline note/reload/nooverflow passed; deployment unchanged.
+No quota failure, hosted mutation, paid service or new automation. Next existing
+run inspect exacthead CI, fix failure or normal SHA-bound merge/postmerge, then
+explicit conflict resolution. Remaining organiser/member UI, backoff/PWA/storage/
+update safety, ORDS/export/close UI, device/load/a11y/cleancheckout/pilot/release
+scope remains substantial. Fullv1 incomplete; January5 unchanged. Final records
+remain dirty for the next meaningful commit. Own writer lock released on exit.
+
+15 December: PR43 exact dada4da CI49317363726 passed; actual source and review022
+rechecked. Automatic approval review rejected normal SHA-bound merge because it
+could not establish trusted exact-merge authorization. No bypass/retry. PR43 stays
+open; this branch builds on its head. Daily random target two retained.
+Added atomic explicit conflict resolution: only known field-command rejections,
+reviewed current snapshot CAS, fresh retry identity, retained original command,
+base/rejection/envelope and resolution decision in recovery history. Reuses
+canonical enqueue permission guards and sync lease; dependent notes retain their
+identities and order. No hosted/schema/dependency changes. 39 unit/build/check
+passed; two Chromium/WebKit resolution tests passed after correcting the test
+fixture's event high-water cursor. Injected final-write failure rolls everything
+back; stale/account/lease/reused-ID guards verified. Next review UI and full tests.
+
+December15 reviewed UI increment: explicit base/saved-request/current-field
+comparison in device work, native keep-confirmed/retry actions and dependent-note
+preservation. Decisions retain old history; retry requires server confirmation.
+Focus returns to sync when the resolved row disappears. Closed/archived/unknown
+cases retain manual recovery. Existing ticket-paper direction/system typography
+preserved. Review023 removed redundant typed conversions; no structural blocker.
+Check,39 unit tests/build and68 Chromium/WebKit regressions passed. Real local
+Supabase browser suite20 groups passed: fresh resolution command commits while
+response is lost, identical retry then dependent note once, original history kept.
+Axe and keyboard passed;360/1280 screenshots inspected with no overflow. Initial
+standalone rendering test used an incorrect CommonJS import; fixed without
+weakening assertions. Linux Firefox awaits CI; no hosted mutation/deployment.
+Next publish stacked PR on PR43 head; after owner-authorized normal integration,
+organiser/member UI is next critical path. PWA/storage/update/backoff, declared
+ORDS/export/close UX and release/device/load/a11y/pilot gates remain incomplete.
+January5 deadline unchanged. Software v1 is not complete.
