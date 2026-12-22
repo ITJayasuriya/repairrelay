@@ -1038,3 +1038,23 @@ Next publish stacked PR on PR43 head; after owner-authorized normal integration,
 organiser/member UI is next critical path. PWA/storage/update/backoff, declared
 ORDS/export/close UX and release/device/load/a11y/pilot gates remain incomplete.
 January5 deadline unchanged. Software v1 is not complete.
+
+December15 publication 2026-12-15T15:00:39.008587+00:00: source dd4b226 and ba5c3f3, actual2/target2. PR44 https://github.com/ITJayasuriya/repairrelay/pull/44 stacks on open43; exact ba5c3f3 CI49569672149 in progress (check/unit/build green, Supabase starting). No merge/deployment. Production1507fff HTTP200 mobile intake/claim/offline note/online reload/nooverflow passed. Initial live script attempted unsupported offline shell reload, then assumed a Kettle label; corrected verification uses the actual ticket. PWA shell caching remains unfinished. Codex labels unavailable. Auto-review rejected PR43 normal exact-head merge for lack of trusted authorization; owner approval needed, no bypass. Next inspect44 CI, integrate43 only after authorization, retarget44/current CI/review, then organiser/member UI. Final records intentionally dirty for next meaningful commit. Fullv1 incomplete; January5 unchanged. Own lock released.
+
+22 December: resumed from December15 checkpoint with no active writer. Daily
+random target three. No recorded completed delivery work for December16–21;
+January5 deadline unchanged and substantial v1 scope remains. PR43 dada4da and
+PR44 ba5c3f3 have green required CI; prior automatic approval rejection of PR43
+merge remains unresolved, no bypass. PR45 dependency bundle is red; not merged.
+
+Implemented foreground equal-jitter exponential retry (1–2 seconds growing to
+30–60 seconds) for typed transient transport errors only. Authentication,
+permission, conflict and storage failures pause until explicit user retry;
+visibility/online hints do not restart them. One timer/pass per workspace,
+cleanup on event/account teardown, hidden/offline pause and visible reconnect
+resume. Automatic retries use durable queued commands, never repeat the claim
+creation action. Manual sync remains available without Background Sync.
+Check,43 unit tests,build and68 Chromium/WebKit regressions pass. Real local DB
+regression initially could not start because Colima was stopped; starting the
+existing disposable runtime. No hosted mutation or deployment. Next: real DB
+lost-response automatic retry, strict review and stacked PR/current required CI.
