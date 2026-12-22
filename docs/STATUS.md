@@ -1072,3 +1072,25 @@ corrected to actual fault label. No new deployment. Next publish stacked PR,
 require current CI and resolve prior PR43 merge-authorization blocker. Daily
 actual two meaningful commits versus target three; no padding. V1 incomplete;
 completion by January5 is at risk given remaining scope and six unrecorded days.
+
+December22 publication 2026-12-22T13:32:15.163620+00:00: source1f13897 and7b6bbcb, actual2/target3.
+PR46 https://github.com/ITJayasuriya/repairrelay/pull/46 stacks on44; exact
+7b6bbcb requiredCI51070214574 queued at final inspection. No merge/automerge or
+deployment. Codex/codex-automation labels unavailable. Prior automatic-review
+PR43 merge-authorization blocker persists; no retry/bypass this run. Next exact
+46CI, authorized43 integration then44/46 retarget/current review+CI, organiser
+UI. Final checkpoint/status intentionally dirty; preserve. Own lock released.
+
+December22 recovery: retained target3 and existing two source commits. Exact
+PR46 head7b6bbcb CI51070214574 passed; PR43/44 remain green, prior merge approval
+blocker retained without retry/bypass. Added validated online event discovery
+(50-row UUID keyset pages through server RLS) and caller-identified idempotent
+creation to the existing verified transport. Inputs and response identity/owner/
+fields checked; no new credential path, schema, dependency or hosted mutation.
+This is organiser API groundwork; organiser UI/durable pending creation and member
+controls remain next. Review025 found no structural blocker, keeps the real DB
+fixture outside the large existing runner. Check,47 unit tests,build and68 local
+Chromium/WebKit tests pass. All23 real local Supabase browser groups pass,
+including committed/lost event-create response/retry, one event, membership
+revocation, outsider isolation and pagination boundary. Current Linux Firefox
+requires CI at the new head. V1 incomplete; January5 unchanged and at risk.

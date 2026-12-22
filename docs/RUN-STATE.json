@@ -4,22 +4,28 @@
   "state": "in_progress",
   "planned_daily_goal": "Reconcile pending PRs and implement bounded foreground sync retry",
   "commit_target": 3,
-  "completed_unit_ids": ["foreground-backoff"],
-  "actual_commit_shas": ["1f13897db93da64fa941b8bd77325c5f176d6aa5"],
-  "branch": "build/foreground-sync-retry",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/44",
-  "last_tested_sha": "1f13897db93da64fa941b8bd77325c5f176d6aa5",
-  "actual_test_results": [
-    "check,43 unit tests,build passed",
-    "68 Chromium/WebKit regressions passed",
-    "22 real local Supabase browser groups passed, including automatic identical claim retry and Auth403 hint pause",
-    "Local SQL/RLS/workflow and membership/create/claim/note/cursor/tombstone races passed",
-    "Production1507fff HTTP200/mobile intake/claim/offline note/online reload passed; no deployment"
+  "completed_unit_ids": [
+    "foreground-backoff",
+    "real-db-automatic-retry-auth-pause-review",
+    "organiser-event-api"
   ],
-  "next_action": "Commit real database regressions and strict review, push stacked branch and open PR against PR44 head; inspect current required CI",
+  "actual_commit_shas": [
+    "1f13897db93da64fa941b8bd77325c5f176d6aa5",
+    "7b6bbcb3d04d1d40eb74972b1cf4ecb13cd9b4b0"
+  ],
+  "branch": "build/foreground-sync-retry",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
+  "last_tested_sha": "7b6bbcb3d04d1d40eb74972b1cf4ecb13cd9b4b0",
+  "actual_test_results": [
+    "check,47 unit tests,build passed",
+    "68 Chromium/WebKit regressions passed",
+    "23 real local Supabase browser groups passed, including organiser lost-create-response retry, member revocation and outsider isolation",
+    "PR46 previous exact head7b6bbcb CI51070214574 success; new head CI required"
+  ],
+  "next_action": "Commit tested organiser discovery/create API and review025; push existing PR46 and require CI at new head. Prior PR43 merge authorization still blocked.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Prior automatic review rejected PR43 merge; no new merge attempted",
-  "updated_at": "2026-12-22T13:30:58.634696+00:00",
+  "blocker": "Prior automatic review rejected PR43 normal merge for missing trusted exact-merge authorization; no merge retried this run",
+  "updated_at": "2026-12-22T13:49:44.536937+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -36,10 +42,10 @@
     }
   },
   "ci": {
-    "tested_sha": "ba5c3f31d319c6193ec2abb691cf07f8ee526000",
-    "run_id": 49569672149,
-    "result": "in_progress; check/unit/build success, Supabase startup underway",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/49569672149"
+    "tested_sha": "7b6bbcb3d04d1d40eb74972b1cf4ecb13cd9b4b0",
+    "run_id": 51070214574,
+    "result": "success at recorded exact head",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51070214574"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
   "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
@@ -49,7 +55,7 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December15 target2 actual2; conflict resolution implemented/tested, PR44 stacked on open43. No merge/deployment/hosted mutation/quota failure. Full v1 incomplete, January5 unchanged.",
+  "delivery_notes": "December22 target3 actual2 meaningful commits; no padding. No recorded completed delivery work December16\u201321. No deployment/hosted mutation/quota/new schedule. V1 incomplete; January5 unchanged and at risk. Codex labels unavailable.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",

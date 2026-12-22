@@ -1,5 +1,11 @@
 import { z } from "zod";
 import type { TeamTransport } from "../sync/team-sync";
+import { teamEventSchema } from "./team-contract";
+import {
+  createEventSchema,
+  parseEventList,
+  type TeamEventTransport,
+} from "./team-events";
 
 export class TeamRequestError extends Error {
   constructor(
@@ -57,10 +63,42 @@ export async function createTeamTransport(
   };
   const user = z.object({ id: z.uuid() }).parse(await request("/auth/v1/user"));
   if (user.id !== accountId) throw new TeamRequestError("authentication");
-  const transport: TeamTransport & {
-    bootstrap: (eventId: string) => Promise<unknown>;
-  } = {
+  const transport: TeamTransport &
+    TeamEventTransport & {
+      bootstrap: (eventId: string) => Promise<unknown>;
+    } = {
     accountId: user.id,
+    listEvents: async (after) => {
+      const cursor =
+        after === undefined ? undefined : z.uuid().parse(after).toLowerCase();
+      return parseEventList(
+        await request(
+          `/rest/v1/events?select=*&order=id.asc&limit=50${cursor ? `&id=gt.${cursor}` : ""}`,
+        ),
+        cursor,
+      );
+    },
+    createEvent: async (input) => {
+      // The caller retains this UUID and input before sending; never allocate on retry.
+      const value = createEventSchema.parse(input);
+      const event = teamEventSchema.parse(
+        await request("/rest/v1/rpc/create_event", {
+          p_event_id: value.id,
+          p_title: value.title,
+          p_event_date: value.eventDate,
+          p_timezone: value.timezone,
+        }),
+      );
+      if (
+        event.id.toLowerCase() !== value.id.toLowerCase() ||
+        event.owner_id !== user.id ||
+        event.title !== value.title ||
+        event.event_date !== value.eventDate ||
+        event.timezone !== value.timezone
+      )
+        throw new Error("Inconsistent created event.");
+      return event;
+    },
     apply: (envelope) => request("/rest/v1/rpc/apply_repair_command", envelope),
     pull: (eventId, after) =>
       request("/rest/v1/rpc/pull_repair_changes", {

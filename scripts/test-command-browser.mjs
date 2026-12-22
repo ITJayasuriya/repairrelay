@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { verifyEventDiscovery } from "./test-event-discovery.mjs";
 import {
   verifyWorkspaceActions,
   verifyWorkspaceConflict,
@@ -56,6 +57,7 @@ const token = (actor, exp = Math.floor(Date.now() / 1000) + 600) => {
 const actors = [randomUUID(), randomUUID(), randomUUID()];
 const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
+const discoveryEvent = randomUUID();
 const senderEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
@@ -125,6 +127,7 @@ try {
         args,
       },
     );
+  await verifyEventDiscovery(pages, local, actors, token, discoveryEvent, rpc);
   const applied = (result) => {
     assert.equal(result.http, 200);
     assert.equal(result.data.status, "applied");
@@ -888,6 +891,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}');delete from public.events where id in ('${event}','${senderEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }
