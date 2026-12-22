@@ -1094,3 +1094,28 @@ Chromium/WebKit tests pass. All23 real local Supabase browser groups pass,
 including committed/lost event-create response/retry, one event, membership
 revocation, outsider isolation and pagination boundary. Current Linux Firefox
 requires CI at the new head. V1 incomplete; January5 unchanged and at risk.
+
+December22 recovery publication 2026-12-22T13:51:34.401388+00:00: third source70a17f8 pushed to existing
+PR46; title/body updated for foreground retry + organiser APIs. Required exact-head
+CI51074178731 queued at inspection; no merge/deployment claimed. Production1507fff
+HTTP200/mobile intake/claim/offline note/online reload/nooverflow passed; initial
+verification used incorrect labels, corrected using existing source controls.
+Retained target3/actual3 (1f13897,7b6bbcb,70a17f8). No quota failure. Prior automatic
+approval review rejected PR43 normal merge for missing trusted exact-merge
+authorization; owner action still needed, no retry/bypass. Final checkpoint/status
+remain modified for continuity; own lock released on exit. Next exact-head CI and
+authorized integration, then organiser UI/durable creation/member controls.
+
+23 December — durable organiser creation in progress; daily target five retained.
+Account-scoped IndexedDB v5 stores the original event UUID/payload before send,
+permits one unresolved request across tabs, rejects identity-content reuse,
+and commits validated server confirmation only under the active account generation.
+Failures retain the request, including failed local acknowledgement after server
+success. Recovery downloads include this request without credentials. Four new
+Chromium/WebKit storage regressions passed: failed save/ack, concurrent slot,
+account isolation/stale sender/late receipt and database reopen. Check initially
+failed checkpoint formatting; corrected and check now passes. Unit47/build pass.
+Next: rendered organiser creation/discovery, real local database reload retry,
+full regression and demanding review before publishing the existing PR46.
+No merge/deployment or hosted mutation. Previous automatic-review merge43
+blocker remains; no bypass. Full v1 incomplete, January5 remains at risk.

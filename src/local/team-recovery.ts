@@ -1,4 +1,5 @@
 import { requireActive, teamCache, type Session } from "./team-cache";
+import { readEventCreation } from "./team-event-creation";
 import { readTeamWorkspace } from "./team-outbox";
 
 // One account-scoped snapshot. No Auth storage or credentials belong in recovery.
@@ -10,6 +11,7 @@ export async function exportTeamRecovery(session: Session) {
     teamCache.events,
     teamCache.commands,
     teamCache.deliveries,
+    teamCache.creations,
     async () => {
       await requireActive(session);
       const events = await teamCache.events
@@ -31,6 +33,7 @@ export async function exportTeamRecovery(session: Session) {
         accountId: session.accountId,
         exportedAt: new Date().toISOString(),
         workspaces,
+        eventCreation: await readEventCreation(session),
       };
     },
   );
