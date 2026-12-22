@@ -5,7 +5,18 @@ export const createEventSchema = z.object({
   id: z.uuid(),
   title: z.string().trim().min(1).max(120),
   eventDate: z.iso.date(),
-  timezone: z.string().min(1).max(80),
+  timezone: z
+    .string()
+    .min(1)
+    .max(80)
+    .refine((value) => {
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: value });
+        return true;
+      } catch {
+        return false;
+      }
+    }, "Use a valid IANA timezone."),
 });
 export type CreateTeamEvent = z.infer<typeof createEventSchema>;
 export type TeamEvent = z.infer<typeof teamEventSchema>;

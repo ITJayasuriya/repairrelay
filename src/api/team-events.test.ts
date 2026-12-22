@@ -79,6 +79,7 @@ test("creation preserves caller identity and normalized payload across lost resp
     { title: " " },
     { eventDate: "2026-02-30" },
     { timezone: "" },
+    { timezone: "not/a-timezone" },
   ])
     await expect(
       transport.createEvent({ ...input, ...patch }),

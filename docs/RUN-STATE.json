@@ -4,20 +4,24 @@
   "state": "in_progress",
   "planned_daily_goal": "Durable account-scoped organiser creation recovery",
   "commit_target": 5,
-  "completed_unit_ids": ["durable-event-creation-storage"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "durable-event-creation-storage",
+    "organiser-creation-discovery-ui"
+  ],
+  "actual_commit_shas": ["8d3d13c"],
   "branch": "build/foreground-sync-retry",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "last_tested_sha": "70a17f89711a839bfc550d4e56e9eb1913d1f317 + working tree",
   "actual_test_results": [
-    "check passed after checkpoint formatting correction",
-    "47 unit tests and build passed",
-    "4 new Chromium/WebKit durable creation storage regressions passed"
+    "check,47 unit tests,build passed",
+    "74 Chromium/WebKit tests passed; initial4 old database version assertions corrected",
+    "23 real local Supabase browser groups passed including durable creation retry after lost response and reload",
+    "PR46 previous70a17f8 CI51074178731 success; new revision CI required"
   ],
-  "next_action": "Verify rendered organiser flow and real local Supabase lost-response reload retry; full regression/review then push existing PR46",
+  "next_action": "Commit reviewed organiser UI and DB integration evidence; push existing PR46 and inspect new exact-head CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic review rejected PR43 normal merge for missing trusted exact-merge authorization; no merge retried this run",
-  "updated_at": "2026-12-22T19:49:20.082394+00:00",
+  "updated_at": "2026-12-22T19:52:23.714290+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

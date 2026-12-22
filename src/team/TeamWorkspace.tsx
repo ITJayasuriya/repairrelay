@@ -17,6 +17,8 @@ import {
   type SyncResult,
 } from "../sync/foreground-retry";
 
+import { TeamEvents } from "./TeamEvents";
+
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
 
 export function TeamWorkspace({
@@ -175,6 +177,14 @@ export function TeamWorkspace({
         work queued for review or retry. Ticket numbers and ownership require
         server confirmation.
       </p>
+      <TeamEvents
+        owner={owner}
+        session={session}
+        onSelect={(id) => {
+          setEventId(id);
+          document.getElementById("event-id")?.focus();
+        }}
+      />
       <form
         onSubmit={(e) => {
           e.preventDefault();

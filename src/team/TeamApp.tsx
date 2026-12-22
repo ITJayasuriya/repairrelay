@@ -97,7 +97,10 @@ export function TeamApp({
                         data.workspaces.reduce(
                           (sum, w) => sum + w.pending.length,
                           0,
-                        ),
+                        ) +
+                          (data.eventCreation && !data.eventCreation.result
+                            ? 1
+                            : 0),
                       );
                     })
                   }

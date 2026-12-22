@@ -273,7 +273,7 @@ test("v3 upgrade preserves pending and frozen delivery records", async ({
       remainingLeases: await teamCache.leases.count(),
     };
   });
-  expect(result.version).toBe(4);
+  expect(result.version).toBe(5);
   expect(result.retainedCommand).toEqual(result.command);
   expect(result.retainedDelivery).toEqual(result.delivery);
   expect(result.before?.owner).toBeTruthy();

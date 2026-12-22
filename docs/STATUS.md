@@ -1119,3 +1119,16 @@ Next: rendered organiser creation/discovery, real local database reload retry,
 full regression and demanding review before publishing the existing PR46.
 No merge/deployment or hosted mutation. Previous automatic-review merge43
 blocker remains; no bypass. Full v1 incomplete, January5 remains at risk.
+
+December23 organiser UI verified: discover member-visible UUID-keyset event pages,
+save an immutable creation request before network access, show explicit pending vs
+confirmed state, retry with original bytes after reload, and select confirmed IDs
+with focus returning to download. Sign-out review counts unresolved creation and
+recovery includes it. Failed saves retain fields; timezone validates before queue.
+Review reused existing fixed-account transport, liveQuery and canonical account
+transactions; no new dependency/schema/RPC or competing retry mechanism. Initial
+full browser run70/74 exposed old v4 version assertions; corrected for additive v5.
+Final check/47unit/build and74 Chromium/WebKit tests pass, including keyboard,
+axe and 360/1280 pending/error screenshots visually inspected. Real local DB23
+browser groups pass, now including durable event retry after committed response
+loss and reload. No hosted changes. Member management remains next.
