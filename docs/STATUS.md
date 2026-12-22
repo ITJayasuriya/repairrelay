@@ -1132,3 +1132,11 @@ Final check/47unit/build and74 Chromium/WebKit tests pass, including keyboard,
 axe and 360/1280 pending/error screenshots visually inspected. Real local DB23
 browser groups pass, now including durable event retry after committed response
 loss and reload. No hosted changes. Member management remains next.
+
+December23 real database evidence recorded in decision026: existing event API test
+now queues durable intent, loses a committed response, reloads and confirms one
+event. Other22 browser groups passed unchanged. Actual source commits8d3d13c and
+3c92504; daily target5, no padding to reach it. Final review found no structural
+blocker; new schema is additive and v1/v3 migration fixtures pass atv5. Next push
+existing PR46 and required exact-head CI; integration remains blocked by previous
+normal PR43 merge automatic-review rejection for missing trusted authorization.

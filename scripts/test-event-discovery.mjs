@@ -20,12 +20,18 @@ export async function verifyEventDiscovery(
         await import("/src/api/team-transport.ts");
       const transport = await createTeamTransport(config, account, access);
       try {
-        const event = await transport.createEvent({
+        const { activateTeamAccount } =
+          await import("/src/local/team-cache.ts");
+        const { queueEventCreation, deliverEventCreation } =
+          await import("/src/local/team-event-creation.ts");
+        const session = await activateTeamAccount(account);
+        await queueEventCreation(session, {
           id: eventId,
           title: " Synthetic discovery ",
           eventDate: "2026-12-22",
           timezone: "Asia/Colombo",
         });
+        const event = await deliverEventCreation(session, transport);
         return { id: event.id, title: event.title, owner: event.owner_id };
       } catch (error) {
         return { reason: error.reason };
@@ -53,6 +59,7 @@ export async function verifyEventDiscovery(
     { times: 1 },
   );
   assert.deepEqual(await create(pages[0]), { reason: "unavailable" });
+  await pages[0].reload();
   assert.deepEqual(await create(pages[0]), {
     id: eventId,
     title: "Synthetic discovery",
@@ -86,6 +93,6 @@ export async function verifyEventDiscovery(
   );
   assert.equal((await list(1)).includes(eventId), false);
   console.log(
-    "PASS: organiser event creation retries a real committed lost response; discovery enforces membership/revocation, outsider isolation and keyset boundary",
+    "PASS: durable organiser event creation retries a real committed lost response after reload; discovery enforces membership/revocation, outsider isolation and keyset boundary",
   );
 }
