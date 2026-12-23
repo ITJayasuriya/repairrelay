@@ -872,10 +872,13 @@ try {
     const { activateTeamAccount } = await import("/src/local/team-cache.ts");
     await activateTeamAccount(null);
   });
-  await pages[0]
-    .getByRole("alert")
-    .filter({ hasText: "Account or device storage changed" })
-    .waitFor();
+  // Both organiser setup and workspace invalidate; verify each authority boundary.
+  for (const message of [
+    "Account or device storage changed. Confirm your sign-in again. Saved work is retained.",
+    "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+  ]) {
+    await pages[0].getByRole("alert").filter({ hasText: message }).waitFor();
+  }
   assert.equal(
     await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
     0,

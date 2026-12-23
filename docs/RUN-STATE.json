@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-23",
-  "state": "awaiting_ci",
+  "state": "in_progress",
   "planned_daily_goal": "Durable account-scoped organiser creation recovery",
   "commit_target": 5,
   "completed_unit_ids": [
@@ -11,21 +11,23 @@
   ],
   "actual_commit_shas": [
     "8d3d13cf5a76acbfa730e3299e0f48f146ca4fe6",
-    "3c92504d8e52b9f10fd718e760178a06befd68d7"
+    "3c92504d8e52b9f10fd718e760178a06befd68d7",
+    "dffe3b3395a3854aa4c90e5c9b43b63aa260ef2f"
   ],
   "branch": "build/foreground-sync-retry",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
-  "last_tested_sha": "70a17f89711a839bfc550d4e56e9eb1913d1f317 + working tree",
+  "last_tested_sha": "dffe3b3395a3854aa4c90e5c9b43b63aa260ef2f + account-switch assertion working tree",
   "actual_test_results": [
-    "check,47 unit tests,build passed",
-    "74 Chromium/WebKit tests passed; initial4 old database version assertions corrected",
-    "23 real local Supabase browser groups passed including durable creation retry after lost response and reload",
-    "PR46 previous70a17f8 CI51074178731 success; new revision CI required"
+    "Recovery: check,47 unit tests,build passed",
+    "Recovery:74 Chromium/WebKit tests passed",
+    "Recovery:23 real local Supabase browser groups passed after correcting assertion ambiguity; both account invalidation warnings verified",
+    "Recovery:all local SQL authorization/workflow/closure tests and membership/command races passed",
+    "Initial attempted nested-region selector remained ambiguous; replaced with both complete warning messages; full real DB browser rerun passed"
   ],
-  "next_action": "Push existing PR46; inspect exact-head required CI; resolve prior PR43 merge approval blocker before stacked integration. Next implementation exact-account member controls.",
+  "next_action": "Commit and push verified account-switch regression correction to existing PR46; inspect new exact-head Linux CI. Prior PR43 merge authorization blocker remains.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Prior automatic review rejected PR43 normal merge for missing trusted exact-merge authorization; no merge retried this run",
-  "updated_at": "2026-12-22T19:53:00.110862+00:00",
+  "blocker": "Prior PR43 normal merge rejected by automatic review for missing trusted exact-merge authorization; not retried.",
+  "updated_at": "2026-12-23T13:51:01.520014+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -42,10 +44,10 @@
     }
   },
   "ci": {
-    "tested_sha": "70a17f89711a839bfc550d4e56e9eb1913d1f317",
-    "run_id": 51074178731,
-    "result": "queued at inspection",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51074178731"
+    "tested_sha": "dffe3b3395a3854aa4c90e5c9b43b63aa260ef2f",
+    "run_id": 51154502747,
+    "result": "in_progress at inspection",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51154502747"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
   "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
@@ -55,18 +57,19 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December22 retained target3, actual3 meaningful commits; recovery delivered organiser API prerequisite, not organiser UI. No recorded completed delivery work December16\u201321. January5 unchanged and at risk; v1 incomplete. No deployment/hosted mutation/new scheduler/quota failure. Codex labels unavailable.",
+  "delivery_notes": "December23 target5 selected once;actual3 meaningful commits, no padding. Organiser creation/discovery UI and durable account-fenced recovery implemented. No deployment/hosted mutation/new scheduler/quota failure. V1 incomplete, January5 at risk; missing recorded delivery Dec16\u201321 unchanged. Local Firefox unrun; current Linux CI pending. Codex labels unavailable.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-15",
-    "commit_target": 2,
+    "local_date": "2026-12-22",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "dd4b2268603e29e0d94e07cd76b631ff7e71807a",
-      "ba5c3f31d319c6193ec2abb691cf07f8ee526000"
+      "1f13897db93da64fa941b8bd77325c5f176d6aa5",
+      "7b6bbcb3d04d1d40eb74972b1cf4ecb13cd9b4b0",
+      "70a17f89711a839bfc550d4e56e9eb1913d1f317"
     ]
   },
   "post_merge_ci": {

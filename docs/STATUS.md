@@ -1140,3 +1140,21 @@ event. Other22 browser groups passed unchanged. Actual source commits8d3d13c and
 blocker; new schema is additive and v1/v3 migration fixtures pass atv5. Next push
 existing PR46 and required exact-head CI; integration remains blocked by previous
 normal PR43 merge automatic-review rejection for missing trusted authorization.
+
+December23 final 2026-12-22T19:54:22.569125+00:00: pushed3 commits8d3d13c/3c92504/dffe3b3 to existing PR46. Exactdffe3b3 CI51154502747 in_progress, awaiting_ci. PR43/44 recorded heads still green;45 red. Codex labels unavailable. Existing production1507fff HTTP200/mobile intake/claim/offline note/ONLINEreload/nooverflow passed; no deployment. Daily target5 actual3, no padding; next exact-head CI/integration approval then exact-account member controls. Final evidence intentionally locally modified. V1 incomplete and January5 remains at risk. Own lock released on exit.
+
+December23 recovery: PR46 CI51154502747 failed at the account-switch browser
+assertion, which matched both the newly added organiser warning and existing
+workspace warning. The test now verifies both complete warning messages; no
+production behavior changed. An initial nested-region scope remained ambiguous
+because organiser setup is inside the workspace; corrected before committing.
+Ponytail/Thermo review keeps this explicit and local, without a selector helper
+or weakening the assertion to first-match. Full check/47unit/build,74 local
+Chromium/WebKit tests,23 real local Supabase browser groups and all SQL/RLS/
+workflow/closure/membership+command races passed. No hosted mutation/deployment.
+Current Linux Firefox still requires fresh CI. Target5 retained,3 prior commits;
+this coherent CI fix is the fourth. PR43/44 heads unchanged and green;45 red,
+not merged. Previous PR43 automatic-review trusted authorization blocker retained
+without retry/bypass. Next push this fix to46, inspect exact-head CI, then resolve
+43 integration authorization and continue44/46/member controls. Full v1 remains
+incomplete; January5 deadline at risk. Existing remaining scope above unchanged.
