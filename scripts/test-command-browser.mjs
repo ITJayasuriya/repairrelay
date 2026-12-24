@@ -784,6 +784,20 @@ try {
     .getByRole("button", { name: "Download event", exact: true })
     .click();
   await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  await pages[0].getByText("Review event members", { exact: true }).click();
+  const memberRoster = pages[0].getByRole("region", {
+    name: "Event members",
+    exact: true,
+  });
+  await memberRoster
+    .getByRole("button", { name: "Refresh event members" })
+    .click();
+  await memberRoster.getByText("Event owner", { exact: false }).waitFor();
+  assert.match(await memberRoster.innerText(), /Membership version/);
+  console.log(
+    "PASS: rendered member roster reads authorized owner/version from real local Supabase",
+  );
+
   await pages[0]
     .getByText("Review device work awaiting confirmation", { exact: true })
     .click();

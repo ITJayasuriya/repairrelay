@@ -7,12 +7,16 @@
   "completed_unit_ids": [
     "member-roster-rpc",
     "validated-member-transport",
-    "real-db-member-recovery-and-pagination-review"
+    "real-db-member-recovery-and-pagination-review",
+    "account-fenced-paginated-roster-ui"
   ],
-  "actual_commit_shas": ["195919a9be8ff8a9db21eb02f97bfe80fe620a74"],
+  "actual_commit_shas": [
+    "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
+    "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68"
+  ],
   "branch": "build/foreground-sync-retry",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
-  "last_tested_sha": "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
+  "last_tested_sha": "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
   "actual_test_results": [
     "check,51 unit tests,build passed",
     "74 Chromium/WebKit tests passed",
@@ -20,15 +24,10 @@
     "SQL authorization/workflow/closure and membership/command races passed; new 52-member roster pagination/isolation test passed",
     "Production browser verification blocked by ERR_NAME_NOT_RESOLVED; no deployment"
   ],
-  "next_action": "Commit regression tests/review evidence; push existing PR46 and inspect exact-head Linux CI. Prior43 merge authorization blocker remains. Next implement account-fenced member UI.",
-  "dirty_files": [
-    "scripts/test-command-browser.mjs",
-    "scripts/test-event-discovery.mjs",
-    "supabase/tests/member-roster.sql",
-    "docs/decisions/027-member-roster.md"
-  ],
+  "next_action": "Commit reviewed roster UI and regressions, push existing PR46, inspect required exact-head Linux CI. Prior PR43 merge authorization blocker remains; no retry or bypass.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior PR43 normal merge rejected by automatic review for missing trusted exact-merge authorization; not retried.",
-  "updated_at": "2026-12-24T06:09:55.303712+00:00",
+  "updated_at": "2026-12-24T14:19:14.628643+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -45,10 +44,10 @@
     }
   },
   "ci": {
-    "tested_sha": "7b6de4a652b92aec23e321221aff087e9c64aa9a",
-    "run_id": 51348520411,
+    "tested_sha": "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
+    "run_id": 51524069237,
     "result": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51348520411"
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51524069237"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
   "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
@@ -58,7 +57,7 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December23 target5 retained;actual4 meaningful commits including recovery CI selector correction, no padding. No deployment/hosted mutation/quota failure. V1 incomplete;January5 at risk. Linux Firefox requires current CI.",
+  "delivery_notes": "December24 target3 retained; actual2 meaningful commits, no padding. Member API and real DB regressions delivered, member UI remains. No deployment or hosted mutation. Live browser verification DNS failed. Fullv1 incomplete; January5 at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",

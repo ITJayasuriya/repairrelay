@@ -17,6 +17,8 @@ import {
   type SyncResult,
 } from "../sync/foreground-retry";
 
+import { TeamMembers } from "./TeamMembers";
+
 import { TeamEvents } from "./TeamEvents";
 
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
@@ -252,6 +254,15 @@ export function TeamWorkspace({
                 disabled={busy}
               />
             )}
+          <details className="team-events">
+            <summary>Review event members</summary>
+            <TeamMembers
+              key={opened}
+              owner={owner}
+              session={session}
+              eventId={opened}
+            />
+          </details>
           <h3>Confirmed tickets</h3>
           {workspace.snapshot.cases.length === 0 ? (
             <p>No confirmed tickets yet.</p>
