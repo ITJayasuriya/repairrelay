@@ -1158,3 +1158,27 @@ not merged. Previous PR43 automatic-review trusted authorization blocker retaine
 without retry/bypass. Next push this fix to46, inspect exact-head CI, then resolve
 43 integration authorization and continue44/46/member controls. Full v1 remains
 incomplete; January5 deadline at risk. Existing remaining scope above unchanged.
+
+December23 recovery publication 2026-12-23T13:52:05.533755+00:00: pushed fourth daily source commit
+7b6de4a652b92aec23e321221aff087e9c64aa9a to existing PR46; GitHub confirms exact
+head and CI51348520411 in_progress. Local check/47unit/build,74 Chromium/WebKit,
+23 real local DB browser groups and SQL/races pass. Production1507fff HTTP200
+mobile intake/claim/offline note/online reload/nooverflow passed; no deployment.
+Target5 retained,actual4; no padding. Codex labels unavailable. Await current CI;
+prior PR43 automatic-review trusted exact-merge authorization blocker remains.
+Next resolve integration authorization, then44/46 current-head integration,
+member controls/close-export/PWA and remaining release gates. Finalcheckpoint/
+status intentionally dirty; preserve. V1 incomplete,January5 at risk.
+
+December24 member API increment: PR46 exact7b6de4a Linux CI51348520411
+passed. New additive read_event_members RPC returns event/version and a bounded
+UUID-keyset roster from one STABLE statement snapshot. Validated fixed-account
+transport supports exact-identity add/change/remove with expected membership
+version, response validation and same-payload retry. No membership UI yet.
+Real testing exposed PostgREST maps membership_conflict/40001 to HTTP500;
+transport now treats that specific RPC/code as terminal rejection rather than
+network unavailability, without exposing private response text. Check/51unit/build
+passed; SQL/races passed before new roster pagination assertions. Full real DB
+browser rerun and new SQL assertions in progress. No hosted migration/deployment.
+Ponytail/Thermo review: kept ownership canonical in events, reused existing RPC
+for membership writes, no duplicate auth/client/outbox and no dependency change.
