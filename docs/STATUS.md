@@ -1182,3 +1182,18 @@ passed; SQL/races passed before new roster pagination assertions. Full real DB
 browser rerun and new SQL assertions in progress. No hosted migration/deployment.
 Ponytail/Thermo review: kept ownership canonical in events, reused existing RPC
 for membership writes, no duplicate auth/client/outbox and no dependency change.
+
+December24 verification: 51 unit tests/check/build,74 Chromium/WebKit tests,
+24 real local Supabase browser groups, all existing SQL authorization/workflow/
+closure and membership/command races passed. New 52-member roster SQL test passed
+for 50+2 pagination, cursor boundary, owner exclusion and unrelated-event/member
+isolation. Real committed member response loss/reload/same-payload retry confirmed
+one increment; role change/stale removal/revocation checked through the transport.
+Decision027 records strict review and required consumer paging/reload behavior.
+Source195919a plus regression-test tree tested; no UI/dependency/hosted changes.
+Production browser verification failed DNS ERR_NAME_NOT_RESOLVED; no live pass or
+deployment claimed. Daily target3, two coherent commits planned; no padding.
+Next push existing PR46 and inspect current Linux CI; resolve earlier PR43
+normal-merge authorization rejection, then integrate43/44/46 with required checks.
+Next product slice: member controls, then close/export/PWA/device/load/accessibility/
+clean-checkout/release. Fullv1 incomplete; January5 remains at risk. No quota failure.

@@ -127,7 +127,7 @@ try {
         args,
       },
     );
-  await verifyEventDiscovery(pages, local, actors, token, discoveryEvent, rpc);
+  await verifyEventDiscovery(pages, local, actors, token, discoveryEvent);
   const applied = (result) => {
     assert.equal(result.http, 200);
     assert.equal(result.data.status, "applied");

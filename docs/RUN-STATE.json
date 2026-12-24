@@ -4,20 +4,31 @@
   "state": "in_progress",
   "planned_daily_goal": "Consistent server-authorized member roster and exact-account membership API",
   "commit_target": 3,
-  "completed_unit_ids": ["member-roster-rpc", "validated-member-transport"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "member-roster-rpc",
+    "validated-member-transport",
+    "real-db-member-recovery-and-pagination-review"
+  ],
+  "actual_commit_shas": ["195919a9be8ff8a9db21eb02f97bfe80fe620a74"],
   "branch": "build/foreground-sync-retry",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
-  "last_tested_sha": "7b6de4a652b92aec23e321221aff087e9c64aa9a",
+  "last_tested_sha": "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
   "actual_test_results": [
     "check,51 unit tests,build passed",
-    "Existing SQL authorization/workflow/closure and membership/command races passed",
-    "Real browser member transport retry/stale/revocation passed; remainder in progress"
+    "74 Chromium/WebKit tests passed",
+    "24 real local Supabase browser groups passed, including member committed-response loss/reload/retry and stale/revocation checks",
+    "SQL authorization/workflow/closure and membership/command races passed; new 52-member roster pagination/isolation test passed",
+    "Production browser verification blocked by ERR_NAME_NOT_RESOLVED; no deployment"
   ],
-  "next_action": "Finish full local DB browser suite and new SQL pagination/isolation checks; commit API then regression evidence and publish existing PR46.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit regression tests/review evidence; push existing PR46 and inspect exact-head Linux CI. Prior43 merge authorization blocker remains. Next implement account-fenced member UI.",
+  "dirty_files": [
+    "scripts/test-command-browser.mjs",
+    "scripts/test-event-discovery.mjs",
+    "supabase/tests/member-roster.sql",
+    "docs/decisions/027-member-roster.md"
+  ],
   "blocker": "Prior PR43 normal merge rejected by automatic review for missing trusted exact-merge authorization; not retried.",
-  "updated_at": "2026-12-24T06:08:30.932121+00:00",
+  "updated_at": "2026-12-24T06:09:55.303712+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
