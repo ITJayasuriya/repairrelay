@@ -1201,3 +1201,28 @@ clean-checkout/release. Fullv1 incomplete; January5 remains at risk. No quota fa
 December24 publication 2026-12-24T06:10:58.379478+00:00: pushed195919a9be8ff8a9db21eb02f97bfe80fe620a74 and3d8bd189a6d1a61b63bdcaff39d05b5099df8b68 to existing PR46. Exact head confirmed; Linux CI51524069237 pending. Target3 actual2 meaningful commits; no padding. Codex/codex-automation labels unavailable. No deployment; production DNS verification failed. Final checkpoint/status intentionally dirty for next run. Next exact-head CI then authorized43/44/46 integration and member UI. Previous automatic review rejected normal PR43 merge for missing trusted exact-merge authorization; no retry or bypass. Fullv1 remains incomplete; January5 at risk.
 
 December 24 recovery: retained target three (two earlier source commits195919a/3d8bd18). Added online event-member roster with owner, exact IDs, roles, version and50-row keyset pages. Changed versions or denied/failed refresh clear stale results; active-account guards and workspace invalidation suppress late cross-account responses. Native disclosure keeps a large roster out of the ticket workflow. Review028 removed duplicate account watching; no structural blocker. Check,51unit/build and76Chromium/WebKit tests passed before final disclosure; affected roster and real localDB browser suite repeated after disclosure. Required Linux CI at prior3d8bd18 is green (51524069237); new head needs its own CI. Production HTTP200/revision1507fff observed; no deployment or hosted mutation. Prior43 normal merge auto-review rejection for missing trusted exact-merge authorization remains; not retried. Member editing,close/export,PWA,device/load/a11y,clean-checkout/release and pilot gates remain; fullv1 incomplete and January5 at risk. Next: push reviewed roster,exact-head CI,resolve merge authorization then integrate43->44->46 with current checks; implement durable member editing controls.
+
+Recovery final 2026-12-24T14:20:36.437241+00:00: third daily commit f9ceb2c48c8e977b52a796ef32178627813c5113 pushed to PR46. Final check/build,51unit,76 browser regressions before disclosure plus2 affected repeats,25real localDB browser groups pass. Current required CI51603303485 in progress. PR description update rejected by automatic approval review because publication of implementation/validation details lacks specific trusted authorization; no retry/workaround. Proposed text saved locally at .git/pr46-description.txt for owner review. Prior43merge blocker remains. No deployment. Checkpoint/status locally modified after commit; preserve for next meaningful work. Own lock released at exit.
+
+December25 in progress: target3 selected once. Added additive IndexedDBv6
+membership request storage, one unresolved edit per account/event, immutable local
+request identity/input, original-version retry and account-generation fencing.
+Recovery exports and sign-out counts include membership requests, even without a
+downloaded event. Four new Chromium/WebKit persistence tests pass (save/ack failure,
+competing edits, changed payload, wrong/stale accounts, late/invalid/rejected receipts,
+zero-version no-op, reopen and recovery). Check initially caught Dexie's variadic
+transaction overload limit; switched recovery to its supported table-array overload.
+51unit/build pass;25 real localDB browser groups pass, including committed membership
+response loss/reload/identical bytes retry. Full local browser suite running.
+Member-edit UI and explicit stale-request review remain next; this is persistence
+infrastructure, not completed member management. Prior43/44/46 heads green;45 red.
+Prior automatic-review merge/publication blockers remain, no retry or bypass.
+
+December25 persistence validation: all80Chromium/WebKit tests and full SQL/RLS/
+workflow/closure/membership+command races pass. No schema/hosted mutation or new
+dependency. Ponytail/Thermo review keeps membership preconditions canonical in
+set_event_member, storage scoped to organiser commands, and network outside the
+IndexedDB transaction. Reused transport schemas/version validation; no generic
+outbox framework, automatic rebasing or claim-authority change. Core module108
+lines; no file crosses1000. No structural blocker. Current final tree includes
+additional rendered logout recovery assertions, running before publication.

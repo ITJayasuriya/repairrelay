@@ -1,4 +1,5 @@
 import { requireActive, teamCache, type Session } from "./team-cache";
+import { readMembership } from "./team-membership";
 import { readEventCreation } from "./team-event-creation";
 import { readTeamWorkspace } from "./team-outbox";
 
@@ -7,11 +8,14 @@ import { readTeamWorkspace } from "./team-outbox";
 export async function exportTeamRecovery(session: Session) {
   return teamCache.transaction(
     "r",
-    teamCache.control,
-    teamCache.events,
-    teamCache.commands,
-    teamCache.deliveries,
-    teamCache.creations,
+    [
+      teamCache.control,
+      teamCache.events,
+      teamCache.commands,
+      teamCache.deliveries,
+      teamCache.creations,
+      teamCache.memberships,
+    ],
     async () => {
       await requireActive(session);
       const events = await teamCache.events
@@ -27,12 +31,19 @@ export async function exportTeamRecovery(session: Session) {
           .toArray();
         workspaces.push({ eventId: event.eventId, ...workspace, deliveries });
       }
+      const memberships = [];
+      for (const row of await teamCache.memberships
+        .where("accountId")
+        .equals(session.accountId)
+        .toArray())
+        memberships.push(await readMembership(session, row.eventId));
       return {
         format: "repairrelay-team-recovery",
         version: 1,
         accountId: session.accountId,
         exportedAt: new Date().toISOString(),
         workspaces,
+        memberships,
         eventCreation: await readEventCreation(session),
       };
     },

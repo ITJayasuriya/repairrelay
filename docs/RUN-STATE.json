@@ -1,33 +1,28 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-24",
+  "local_date": "2026-12-25",
   "state": "in_progress",
-  "planned_daily_goal": "Consistent server-authorized member roster and exact-account membership API",
+  "planned_daily_goal": "Durable exact-account membership commands and recovery",
   "commit_target": 3,
   "completed_unit_ids": [
-    "member-roster-rpc",
-    "validated-member-transport",
-    "real-db-member-recovery-and-pagination-review",
-    "account-fenced-paginated-roster-ui"
+    "durable-membership-storage",
+    "membership-recovery-regressions"
   ],
-  "actual_commit_shas": [
-    "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
-    "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68"
-  ],
+  "actual_commit_shas": [],
   "branch": "build/foreground-sync-retry",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
-  "last_tested_sha": "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
+  "last_tested_sha": "f9ceb2c48c8e977b52a796ef32178627813c5113",
   "actual_test_results": [
-    "check,51 unit tests,build passed",
-    "74 Chromium/WebKit tests passed",
-    "24 real local Supabase browser groups passed, including member committed-response loss/reload/retry and stale/revocation checks",
-    "SQL authorization/workflow/closure and membership/command races passed; new 52-member roster pagination/isolation test passed",
-    "Production browser verification blocked by ERR_NAME_NOT_RESOLVED; no deployment"
+    "51 unit tests and production build pass",
+    "4 new Chromium/WebKit persistence tests pass",
+    "25 real local Supabase browser groups pass including durable committed/lost membership response and identical retry",
+    "80 Chromium/WebKit regressions pass",
+    "Full disposable local SQL authorization/workflow/closure/membership and command races pass"
   ],
-  "next_action": "Commit reviewed roster UI and regressions, push existing PR46, inspect required exact-head Linux CI. Prior PR43 merge authorization blocker remains; no retry or bypass.",
+  "next_action": "Commit tested durable membership storage and recovery; finalize rendered sign-out regression, review record and real-database regression commit",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Prior PR43 normal merge rejected by automatic review for missing trusted exact-merge authorization; not retried.",
-  "updated_at": "2026-12-24T14:19:14.628643+00:00",
+  "blocker": "Automatic review rejected PR46 description update for lack of trusted publication authorization; not retried. Prior PR43 normal merge authorization rejection remains.",
+  "updated_at": "2026-12-25T01:37:59.112916+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -44,10 +39,10 @@
     }
   },
   "ci": {
-    "tested_sha": "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
-    "run_id": 51524069237,
+    "tested_sha": "f9ceb2c48c8e977b52a796ef32178627813c5113",
+    "run_id": 51603303485,
     "result": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51524069237"
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51603303485"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
   "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
@@ -57,20 +52,19 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December24 target3 retained; actual2 meaningful commits, no padding. Member API and real DB regressions delivered, member UI remains. No deployment or hosted mutation. Live browser verification DNS failed. Fullv1 incomplete; January5 at risk.",
+  "delivery_notes": "December24 target3 retained; actual3 meaningful commits. Roster UI delivered in recovery; durable member editing still next. No deployment/hosted mutation. Fullv1 incomplete January5 at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-23",
-    "commit_target": 5,
+    "local_date": "2026-12-24",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "8d3d13cf5a76acbfa730e3299e0f48f146ca4fe6",
-      "3c92504d8e52b9f10fd718e760178a06befd68d7",
-      "dffe3b3395a3854aa4c90e5c9b43b63aa260ef2f",
-      "7b6de4a652b92aec23e321221aff087e9c64aa9a"
+      "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
+      "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
+      "f9ceb2c48c8e977b52a796ef32178627813c5113"
     ]
   },
   "post_merge_ci": {

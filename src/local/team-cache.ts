@@ -9,6 +9,7 @@ import {
   type TeamSnapshot,
 } from "../api/team-contract";
 
+import type { TeamMembership } from "./team-membership";
 import type { TeamEventCreation } from "./team-event-creation";
 
 export type Session = { accountId: string; generation: string };
@@ -22,6 +23,7 @@ type CachedEvent = {
 // Auth wiring must call activateTeamAccount on every identity transition, including logout.
 // This guard prevents stale work across tabs; it is not authentication or encryption.
 export const teamCache = new Dexie("repairrelay-team-cache-v1") as Dexie & {
+  memberships: Table<TeamMembership, [string, string]>;
   creations: Table<TeamEventCreation, string>;
   leases: Table<TeamSyncLease, [string, string]>;
   control: EntityTable<ActiveAccount, "id">;
@@ -51,6 +53,7 @@ teamCache.version(4).stores({
 });
 
 teamCache.version(5).stores({ creations: "accountId" });
+teamCache.version(6).stores({ memberships: "[accountId+eventId], accountId" });
 
 export async function activateTeamAccount(
   accountId: string | null,
