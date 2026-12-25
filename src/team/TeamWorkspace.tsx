@@ -7,6 +7,7 @@ import { cacheTeamBootstrap, type Session } from "../local/team-cache";
 import { queueTeamIntent, readTeamWorkspace } from "../local/team-outbox";
 
 import { TeamConflictError } from "../local/team-delivery";
+import { TeamConflictReview } from "./TeamConflictReview";
 import { TeamCaseActions } from "./TeamCaseActions";
 import { TeamDraftForm } from "./TeamDraftForm";
 import { syncTeamEvent } from "../sync/team-sync";
@@ -27,6 +28,7 @@ export function TeamWorkspace({
   const [busy, setBusy] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
   const [error, setError] = useState("");
+  const syncButton = useRef<HTMLButtonElement>(null);
   const generation = useRef(0);
   const operation = useRef(false);
   useEffect(() => {
@@ -203,7 +205,7 @@ export function TeamWorkspace({
           <button disabled={busy} onClick={() => void download(opened)}>
             Refresh membership and queue
           </button>
-          <button disabled={busy} onClick={() => void sync()}>
+          <button ref={syncButton} disabled={busy} onClick={() => void sync()}>
             Sync queued changes
           </button>
           <p role="status">{syncMessage}</p>
@@ -292,6 +294,20 @@ export function TeamWorkspace({
                                 ? `Requested owner: ${command.intent.payload.assigned_to ?? "Unassigned"} · not confirmed`
                                 : "Claim requested; ownership is not confirmed"}
                     </p>
+                    <TeamConflictReview
+                      session={session}
+                      eventId={opened}
+                      command={command}
+                      pending={workspace.pending}
+                      snapshot={workspace.snapshot}
+                      disabled={busy}
+                      onResolved={() => {
+                        setSyncMessage(
+                          "Resolution saved on this device. Dependent notes are retained; sync to confirm queued work.",
+                        );
+                        syncButton.current?.focus();
+                      }}
+                    />
                     {command.intent.kind === "create" &&
                       workspace.snapshot.event.status === "open" &&
                       workspace.snapshot.role !== "repairer" && (

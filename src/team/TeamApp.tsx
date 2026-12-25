@@ -213,9 +213,9 @@ export function TeamApp({
           />
         )}
         <footer>
-          Team conflict resolution, organiser tools and offline installation are
-          still being built. <a href="/demo">Use the independent local demo</a>{" "}
-          for a complete practice workflow.
+          Organiser tools and offline installation are still being built.{" "}
+          <a href="/demo">Use the independent local demo</a> for a complete
+          practice workflow.
         </footer>
       </main>
     </>

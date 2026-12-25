@@ -1,7 +1,11 @@
 import { z } from "zod";
 import { teamAppliedSchema, teamCaseSchema } from "../api/team-contract";
 import { requireActive, teamCache, type Session } from "./team-cache";
-import { readTeamWorkspace, teamIntentSchema } from "./team-outbox";
+import {
+  pendingTeamCommandSchema,
+  readTeamWorkspace,
+  teamIntentSchema,
+} from "./team-outbox";
 
 const envelopeSchema = z.object({
   p_schema_version: z.literal(1),
@@ -22,7 +26,7 @@ const envelopeSchema = z.object({
   ]),
 });
 export type TeamEnvelope = z.infer<typeof envelopeSchema>;
-const deliverySchema = z.object({
+export const deliverySchema = z.object({
   accountId: z.uuid(),
   eventId: z.uuid(),
   commandId: z.uuid(),
@@ -31,6 +35,13 @@ const deliverySchema = z.object({
   // Older frozen deliveries have no base; never infer it from a newer cache.
   base: teamCaseSchema.nullable().optional(),
   conflict: teamCaseSchema.optional(),
+  resolution: z
+    .object({
+      command: pendingTeamCommandSchema,
+      reviewed: teamCaseSchema,
+      replacementId: z.uuid().nullable(),
+    })
+    .optional(),
 });
 export type TeamDelivery = z.infer<typeof deliverySchema>;
 
@@ -74,6 +85,7 @@ export async function prepareTeamDelivery(
           delivery.eventId !== eventId ||
           delivery.commandId !== command.commandId ||
           delivery.result ||
+          delivery.resolution ||
           JSON.stringify(delivery.envelope) !== JSON.stringify(envelope)
         )
           throw new Error(
@@ -97,7 +109,7 @@ export async function prepareTeamDelivery(
 export class TeamConflictError extends Error {
   constructor(readonly serverCase: z.infer<typeof teamCaseSchema>) {
     super(
-      "This ticket changed on the server. Your pending intent is retained. Review the confirmed ticket and download a recovery record before resolving.",
+      "This ticket changed on the server. Your pending intent is retained. Open device work to compare and resolve it. Recovery download retains the original request.",
     );
   }
 }
@@ -188,6 +200,7 @@ export async function recordTeamConflict(
         stored.eventId !== envelope.p_event_id ||
         stored.commandId !== envelope.p_command_id ||
         stored.result ||
+        stored.resolution ||
         JSON.stringify(stored.envelope) !== JSON.stringify(envelope)
       )
         throw new Error("Unknown team conflict delivery.");
@@ -226,6 +239,7 @@ export async function acknowledgeTeamDelivery(
         JSON.stringify(delivery.envelope) !== JSON.stringify(envelope)
       )
         throw new Error("Unknown team delivery.");
+      if (delivery.resolution) throw new Error("Team command was resolved.");
       if (delivery.result) {
         if (JSON.stringify(delivery.result) !== JSON.stringify(result))
           throw new Error("Changed team receipt.");

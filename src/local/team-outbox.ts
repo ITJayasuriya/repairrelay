@@ -58,7 +58,7 @@ export const teamIntentSchema = z.discriminatedUnion("kind", [
     .strict(),
 ]);
 export type TeamIntent = z.infer<typeof teamIntentSchema>;
-const pendingTeamCommandSchema = z.object({
+export const pendingTeamCommandSchema = z.object({
   accountId: z.uuid(),
   eventId: z.uuid(),
   commandId: z.uuid(),
@@ -129,9 +129,9 @@ export async function queueTeamIntent(
         eventId,
         intent.commandId,
       ]);
-      if (delivered?.result)
+      if (delivered?.result || delivered?.resolution)
         throw new Error(
-          "Command is already acknowledged. Do not reuse its identity.",
+          "Command is already acknowledged or resolved. Do not reuse its identity.",
         );
       const previous = pending.find((c) => c.commandId === intent.commandId);
       if (previous) {
