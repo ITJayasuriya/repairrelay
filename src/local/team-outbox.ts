@@ -42,6 +42,14 @@ export const teamIntentSchema = z.discriminatedUnion("kind", [
     .object({
       commandId: z.uuid(),
       caseId: z.uuid(),
+      kind: z.literal("reassign"),
+      payload: z.object({ assigned_to: z.uuid().nullable() }).strict(),
+    })
+    .strict(),
+  z
+    .object({
+      commandId: z.uuid(),
+      caseId: z.uuid(),
       kind: z.literal("close"),
       payload: z
         .object({ outcome: z.enum(["repaired", "repairable", "end-of-life"]) })
@@ -157,10 +165,12 @@ export async function queueTeamIntent(
           if (repair.assigned_to !== null)
             throw new Error("Case already assigned.");
         } else {
-          if (!repair.assigned_to) throw new Error("Assignment required.");
+          if (intent.kind !== "reassign" && !repair.assigned_to)
+            throw new Error("Assignment required.");
           if (
             snapshot.role === "repairer" &&
             (intent.kind === "close" ||
+              intent.kind === "reassign" ||
               repair.assigned_to !== session.accountId)
           )
             throw new Error("Case permission denied.");

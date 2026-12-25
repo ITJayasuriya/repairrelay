@@ -84,3 +84,33 @@ it("only recognizes conflicts for the requested event and ticket", () => {
     }),
   ).toThrow("Wrong conflict identity");
 });
+
+it("matches reassignment and unassignment receipts to the exact target and version", () => {
+  for (const target of [id, null]) {
+    const request: TeamEnvelope = {
+      ...envelope,
+      p_kind: "reassign",
+      p_payload: { assigned_to: target },
+    };
+    const result = {
+      ...receipt,
+      case: {
+        ...repair,
+        assigned_to: target,
+        status: target === null ? "queued" : "in-progress",
+      },
+    };
+    expect(parseTeamReceipt(session, request, result)).toEqual(result);
+    for (const patch of [
+      { assigned_to: target === null ? id : null },
+      { version: 3 },
+      { status: "waiting-for-part" },
+    ])
+      expect(() =>
+        parseTeamReceipt(session, request, {
+          ...result,
+          case: { ...result.case, ...patch },
+        }),
+      ).toThrow();
+  }
+});

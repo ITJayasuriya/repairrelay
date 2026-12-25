@@ -9,10 +9,11 @@ const envelopeSchema = z.object({
   p_command_id: z.uuid(),
   p_case_id: z.uuid(),
   p_base_version: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
-  p_kind: z.enum(["create", "note", "claim", "status", "close"]),
+  p_kind: z.enum(["create", "note", "claim", "status", "reassign", "close"]),
   p_payload: z.union([
     z.object({ category: z.string(), fault: z.string() }).strict(),
     z.object({ body: z.string() }).strict(),
+    z.object({ assigned_to: z.uuid().nullable() }).strict(),
     z.object({}).strict(),
     z.object({ status: z.enum(["in-progress", "waiting-for-part"]) }).strict(),
     z
@@ -127,11 +128,18 @@ export function parseTeamReceipt(
         !("category" in envelope.p_payload) ||
         result.case.category !== envelope.p_payload.category ||
         result.case.fault !== envelope.p_payload.fault)) ||
-    (["claim", "status", "close"].includes(envelope.p_kind) &&
+    (["claim", "status", "reassign", "close"].includes(envelope.p_kind) &&
       result.case.version !== envelope.p_base_version + 1) ||
     (envelope.p_kind === "claim" &&
       (result.case.assigned_to !== session.accountId ||
         result.case.status !== "in-progress")) ||
+    (envelope.p_kind === "reassign" &&
+      (!("assigned_to" in envelope.p_payload) ||
+        result.case.assigned_to !== envelope.p_payload.assigned_to ||
+        result.case.status !==
+          (envelope.p_payload.assigned_to === null
+            ? "queued"
+            : "in-progress"))) ||
     (envelope.p_kind === "status" &&
       (!("status" in envelope.p_payload) ||
         result.case.status !== envelope.p_payload.status)) ||
