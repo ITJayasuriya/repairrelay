@@ -16,6 +16,12 @@ export async function verifyWorkspaceActions(page, context, accountId) {
   );
   await context.setOffline(false);
   await page.getByText("Sync pass finished.", { exact: false }).waitFor();
+  const claimAttempts = [];
+  const captureClaim = (request) => {
+    if (request.url().endsWith("/rpc/apply_repair_command"))
+      claimAttempts.push(request.postDataJSON());
+  };
+  page.on("request", captureClaim);
   await page.route(
     "**/rpc/apply_repair_command",
     async (route) => {
@@ -27,13 +33,50 @@ export async function verifyWorkspaceActions(page, context, accountId) {
   await ticket.getByRole("button", { name: "Claim ticket online" }).click();
   await page.getByRole("alert").filter({ hasText: "unavailable" }).waitFor();
   assert.match(await ticket.locator(".handoff").innerText(), /Unassigned/);
-  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  // No click or online event: the foreground timer retries the committed claim.
   await ticket
     .getByText(`Confirmed owner: ${accountId}`, { exact: false })
     .waitFor();
+  page.off("request", captureClaim);
+  assert.equal(claimAttempts.length, 2);
+  assert.deepEqual(claimAttempts[0], claimAttempts[1]);
+  console.log(
+    "PASS: automatic foreground retry confirms a lost claim response with identical command bytes",
+  );
   await expect(
     ticket.getByRole("button", { name: "Save waiting for part" }),
   ).toBeEnabled();
+  let authAttempts = 0;
+  const captureAuth = (request) => {
+    if (request.url().endsWith("/auth/v1/user")) authAttempts++;
+  };
+  page.on("request", captureAuth);
+  await page.route(
+    "**/auth/v1/user",
+    (route) =>
+      route.fulfill({
+        status: 403,
+        contentType: "application/json",
+        body: "{}",
+      }),
+    { times: 1 },
+  );
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await page.getByRole("alert").filter({ hasText: "authentication" }).waitFor();
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("online"));
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await delay(2300);
+  assert.equal(authAttempts, 1);
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await page.getByText("Sync pass finished.", { exact: false }).waitFor();
+  assert.equal(authAttempts, 2);
+  page.off("request", captureAuth);
+  console.log(
+    "PASS: authentication denial pauses automatic hints until explicit manual retry",
+  );
+
   await context.setOffline(true);
   await ticket.getByRole("button", { name: "Save waiting for part" }).focus();
   await page.keyboard.press("Enter");

@@ -1,27 +1,33 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-15",
+  "local_date": "2026-12-24",
   "state": "in_progress",
-  "planned_daily_goal": "Lossless explicit team conflict resolution with durable history and dependency preservation",
-  "commit_target": 2,
+  "planned_daily_goal": "Consistent server-authorized member roster and exact-account membership API",
+  "commit_target": 3,
   "completed_unit_ids": [
-    "atomic-conflict-resolution",
-    "rendered-review-real-db-loss-recovery"
+    "member-roster-rpc",
+    "validated-member-transport",
+    "real-db-member-recovery-and-pagination-review",
+    "account-fenced-paginated-roster-ui"
   ],
-  "actual_commit_shas": ["dd4b226"],
-  "branch": "build/team-conflict-resolution-v1",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/43",
-  "last_tested_sha": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
+  "actual_commit_shas": [
+    "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
+    "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68"
+  ],
+  "branch": "build/foreground-sync-retry",
+  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
+  "last_tested_sha": "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
   "actual_test_results": [
-    "check,39 unit,build passed",
-    "68 Chromium/WebKit regressions passed",
-    "20 real local Supabase browser groups passed including committed resolution lost response, fresh ID, identical retry, one dependent note",
-    "Strict review023: canonical queue/lease, no structural blocker; 360/1280 screenshots inspected; axe/keyboard passed"
+    "check,51 unit tests,build passed",
+    "74 Chromium/WebKit tests passed",
+    "24 real local Supabase browser groups passed, including member committed-response loss/reload/retry and stale/revocation checks",
+    "SQL authorization/workflow/closure and membership/command races passed; new 52-member roster pagination/isolation test passed",
+    "Production browser verification blocked by ERR_NAME_NOT_RESOLVED; no deployment"
   ],
-  "next_action": "Commit review UI/evidence, push branch, open stacked PR against coordinator branch and inspect required Linux CI; PR43 merge blocked by auto-review",
+  "next_action": "Commit reviewed roster UI and regressions, push existing PR46, inspect required exact-head Linux CI. Prior PR43 merge authorization blocker remains; no retry or bypass.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Automatic approval review rejected exact PR43 merge: trusted user authorization required",
-  "updated_at": "2026-12-15T14:57:46.143419+00:00",
+  "blocker": "Prior PR43 normal merge rejected by automatic review for missing trusted exact-merge authorization; not retried.",
+  "updated_at": "2026-12-24T14:19:14.628643+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -38,10 +44,10 @@
     }
   },
   "ci": {
-    "tested_sha": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
-    "run_id": 49317363726,
-    "result": "in_progress at final inspection",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/49317363726"
+    "tested_sha": "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
+    "run_id": 51524069237,
+    "result": "success",
+    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51524069237"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
   "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
@@ -51,21 +57,32 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December14 target4 actual2 substantive sourcecommits. PR42 merged55d17f2; PR43 awaiting required CI. No deployment/hosted mutation/quota failure. Fullv1 incomplete; January5 unchanged.",
+  "delivery_notes": "December24 target3 retained; actual2 meaningful commits, no padding. Member API and real DB regressions delivered, member UI remains. No deployment or hosted mutation. Live browser verification DNS failed. Fullv1 incomplete; January5 at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-14",
-    "commit_target": 2,
-    "actual_commit_shas": []
+    "local_date": "2026-12-23",
+    "commit_target": 5,
+    "actual_commit_shas": [
+      "8d3d13cf5a76acbfa730e3299e0f48f146ca4fe6",
+      "3c92504d8e52b9f10fd718e760178a06befd68d7",
+      "dffe3b3395a3854aa4c90e5c9b43b63aa260ef2f",
+      "7b6de4a652b92aec23e321221aff087e9c64aa9a"
+    ]
   },
   "post_merge_ci": {
     "sha": "55d17f270a5675e735da09509f4db105e12e8660",
     "run_id": 49315722016,
     "status": "success"
   },
-  "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded."
+  "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded.",
+  "dependency_pr": {
+    "url": "https://github.com/ITJayasuriya/repairrelay/pull/43",
+    "head": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
+    "ci": "49317363726 success",
+    "merge": "automatic approval review rejected: no trusted exact-merge authorization; no retry/bypass"
+  }
 }

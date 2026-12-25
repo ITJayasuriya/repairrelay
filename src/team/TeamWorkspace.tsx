@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { liveQuery } from "dexie";
 import { z } from "zod";
 import type { createTeamAuth } from "../api/team-auth";
@@ -11,6 +11,15 @@ import { TeamConflictReview } from "./TeamConflictReview";
 import { TeamCaseActions } from "./TeamCaseActions";
 import { TeamDraftForm } from "./TeamDraftForm";
 import { syncTeamEvent } from "../sync/team-sync";
+
+import {
+  createForegroundRetry,
+  type SyncResult,
+} from "../sync/foreground-retry";
+
+import { TeamMembers } from "./TeamMembers";
+
+import { TeamEvents } from "./TeamEvents";
 
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
 
@@ -52,8 +61,8 @@ export function TeamWorkspace({
     return () => subscription.unsubscribe();
   }, [session, opened]);
   const sync = useCallback(
-    async (claimCaseId?: string) => {
-      if (operation.current) return;
+    async (claimCaseId?: string): Promise<SyncResult> => {
+      if (operation.current) return "complete";
       operation.current = true;
       const captured = ++generation.current;
       setBusy(true);
@@ -79,34 +88,50 @@ export function TeamWorkspace({
           });
         }
         await syncTeamEvent(session, opened, connected.transport);
-        if (captured !== generation.current) return;
+        if (captured !== generation.current) return "complete";
         setWorkspace(await readTeamWorkspace(session, opened));
         setSyncMessage(
           "Sync pass finished. Check queued changes before leaving the bench.",
         );
       } catch (cause) {
-        if (captured !== generation.current) return;
+        if (captured !== generation.current) return "complete";
         setError(
           cause instanceof TeamRequestError ||
             cause instanceof TeamConflictError
             ? cause.message
             : "Sync stopped. Device work is retained. Retry or download a recovery record before signing out.",
         );
+        return cause instanceof TeamRequestError &&
+          cause.reason === "unavailable"
+          ? "retry"
+          : "paused";
       } finally {
         operation.current = false;
         if (captured === generation.current) setBusy(false);
       }
+      return "complete";
     },
     [owner, session, opened],
   );
+  const retry = useMemo(
+    () =>
+      createForegroundRetry(
+        () => sync(),
+        () => document.visibilityState === "visible" && navigator.onLine,
+      ),
+    [sync],
+  );
   useEffect(() => {
     if (!opened) return;
-    const reconnect = () => {
-      if (document.visibilityState === "visible") void sync();
-    };
+    const reconnect = () => retry.hint();
     window.addEventListener("online", reconnect);
-    return () => window.removeEventListener("online", reconnect);
-  }, [opened, sync]);
+    document.addEventListener("visibilitychange", reconnect);
+    return () => {
+      retry.stop();
+      window.removeEventListener("online", reconnect);
+      document.removeEventListener("visibilitychange", reconnect);
+    };
+  }, [opened, retry]);
   async function download(id: string) {
     if (operation.current) return;
     operation.current = true;
@@ -154,6 +179,14 @@ export function TeamWorkspace({
         work queued for review or retry. Ticket numbers and ownership require
         server confirmation.
       </p>
+      <TeamEvents
+        owner={owner}
+        session={session}
+        onSelect={(id) => {
+          setEventId(id);
+          document.getElementById("event-id")?.focus();
+        }}
+      />
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -205,7 +238,11 @@ export function TeamWorkspace({
           <button disabled={busy} onClick={() => void download(opened)}>
             Refresh membership and queue
           </button>
-          <button ref={syncButton} disabled={busy} onClick={() => void sync()}>
+          <button
+            ref={syncButton}
+            disabled={busy}
+            onClick={() => void retry.request()}
+          >
             Sync queued changes
           </button>
           <p role="status">{syncMessage}</p>
@@ -217,6 +254,15 @@ export function TeamWorkspace({
                 disabled={busy}
               />
             )}
+          <details className="team-events">
+            <summary>Review event members</summary>
+            <TeamMembers
+              key={opened}
+              owner={owner}
+              session={session}
+              eventId={opened}
+            />
+          </details>
           <h3>Confirmed tickets</h3>
           {workspace.snapshot.cases.length === 0 ? (
             <p>No confirmed tickets yet.</p>
@@ -246,7 +292,9 @@ export function TeamWorkspace({
                         (c) => c.intent.caseId === repair.id,
                       )}
                       disabled={busy}
-                      claim={() => sync(repair.id)}
+                      claim={async () => {
+                        await retry.request(() => sync(repair.id));
+                      }}
                     />
                   )}
                   {workspace.snapshot.event.status === "open" &&

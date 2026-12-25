@@ -404,7 +404,7 @@ test("v1 cache upgrades retain snapshots; repairer rules and queue bound preserv
       version: teamCache.verno,
     };
   });
-  expect(result.version).toBe(4);
+  expect(result.version).toBe(5);
   expect(result.upgraded.snapshot.cases).toHaveLength(1);
   expect(result.upgraded.snapshot.event.next_ticket_no).toBe(2);
   expect(result.upgraded.pending).toEqual([]);

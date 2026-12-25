@@ -1038,3 +1038,166 @@ Next publish stacked PR on PR43 head; after owner-authorized normal integration,
 organiser/member UI is next critical path. PWA/storage/update/backoff, declared
 ORDS/export/close UX and release/device/load/a11y/pilot gates remain incomplete.
 January5 deadline unchanged. Software v1 is not complete.
+
+December15 publication 2026-12-15T15:00:39.008587+00:00: source dd4b226 and ba5c3f3, actual2/target2. PR44 https://github.com/ITJayasuriya/repairrelay/pull/44 stacks on open43; exact ba5c3f3 CI49569672149 in progress (check/unit/build green, Supabase starting). No merge/deployment. Production1507fff HTTP200 mobile intake/claim/offline note/online reload/nooverflow passed. Initial live script attempted unsupported offline shell reload, then assumed a Kettle label; corrected verification uses the actual ticket. PWA shell caching remains unfinished. Codex labels unavailable. Auto-review rejected PR43 normal exact-head merge for lack of trusted authorization; owner approval needed, no bypass. Next inspect44 CI, integrate43 only after authorization, retarget44/current CI/review, then organiser/member UI. Final records intentionally dirty for next meaningful commit. Fullv1 incomplete; January5 unchanged. Own lock released.
+
+22 December: resumed from December15 checkpoint with no active writer. Daily
+random target three. No recorded completed delivery work for December16–21;
+January5 deadline unchanged and substantial v1 scope remains. PR43 dada4da and
+PR44 ba5c3f3 have green required CI; prior automatic approval rejection of PR43
+merge remains unresolved, no bypass. PR45 dependency bundle is red; not merged.
+
+Implemented foreground equal-jitter exponential retry (1–2 seconds growing to
+30–60 seconds) for typed transient transport errors only. Authentication,
+permission, conflict and storage failures pause until explicit user retry;
+visibility/online hints do not restart them. One timer/pass per workspace,
+cleanup on event/account teardown, hidden/offline pause and visible reconnect
+resume. Automatic retries use durable queued commands, never repeat the claim
+creation action. Manual sync remains available without Background Sync.
+Check,43 unit tests,build and68 Chromium/WebKit regressions pass. Real local DB
+regression initially could not start because Colima was stopped; starting the
+existing disposable runtime. No hosted mutation or deployment. Next: real DB
+lost-response automatic retry, strict review and stacked PR/current required CI.
+
+December22 verification: core1f13897. Real local Supabase browser suite22 groups
+passes, including automatic identical-byte retry of a committed/lost claim and
+Auth403 pause across hints until manual retry. SQL/RLS/workflow and all existing
+membership/create/claim/note/cursor/tombstone races pass. Existing disposable
+Colima/containers are healthy; no hosted data touched. Strict review024 replaced
+boolean retry result with explicit complete/retry/paused states and found no
+structural blocker. Weekly project boundary/size review recorded in decision024;
+no speculative refactoring. Live1507fff HTTP200/mobile intake/simulated claim/
+offline note/ONLINEreload persistence passed; initial selector assumed Kettle,
+corrected to actual fault label. No new deployment. Next publish stacked PR,
+require current CI and resolve prior PR43 merge-authorization blocker. Daily
+actual two meaningful commits versus target three; no padding. V1 incomplete;
+completion by January5 is at risk given remaining scope and six unrecorded days.
+
+December22 publication 2026-12-22T13:32:15.163620+00:00: source1f13897 and7b6bbcb, actual2/target3.
+PR46 https://github.com/ITJayasuriya/repairrelay/pull/46 stacks on44; exact
+7b6bbcb requiredCI51070214574 queued at final inspection. No merge/automerge or
+deployment. Codex/codex-automation labels unavailable. Prior automatic-review
+PR43 merge-authorization blocker persists; no retry/bypass this run. Next exact
+46CI, authorized43 integration then44/46 retarget/current review+CI, organiser
+UI. Final checkpoint/status intentionally dirty; preserve. Own lock released.
+
+December22 recovery: retained target3 and existing two source commits. Exact
+PR46 head7b6bbcb CI51070214574 passed; PR43/44 remain green, prior merge approval
+blocker retained without retry/bypass. Added validated online event discovery
+(50-row UUID keyset pages through server RLS) and caller-identified idempotent
+creation to the existing verified transport. Inputs and response identity/owner/
+fields checked; no new credential path, schema, dependency or hosted mutation.
+This is organiser API groundwork; organiser UI/durable pending creation and member
+controls remain next. Review025 found no structural blocker, keeps the real DB
+fixture outside the large existing runner. Check,47 unit tests,build and68 local
+Chromium/WebKit tests pass. All23 real local Supabase browser groups pass,
+including committed/lost event-create response/retry, one event, membership
+revocation, outsider isolation and pagination boundary. Current Linux Firefox
+requires CI at the new head. V1 incomplete; January5 unchanged and at risk.
+
+December22 recovery publication 2026-12-22T13:51:34.401388+00:00: third source70a17f8 pushed to existing
+PR46; title/body updated for foreground retry + organiser APIs. Required exact-head
+CI51074178731 queued at inspection; no merge/deployment claimed. Production1507fff
+HTTP200/mobile intake/claim/offline note/online reload/nooverflow passed; initial
+verification used incorrect labels, corrected using existing source controls.
+Retained target3/actual3 (1f13897,7b6bbcb,70a17f8). No quota failure. Prior automatic
+approval review rejected PR43 normal merge for missing trusted exact-merge
+authorization; owner action still needed, no retry/bypass. Final checkpoint/status
+remain modified for continuity; own lock released on exit. Next exact-head CI and
+authorized integration, then organiser UI/durable creation/member controls.
+
+23 December — durable organiser creation in progress; daily target five retained.
+Account-scoped IndexedDB v5 stores the original event UUID/payload before send,
+permits one unresolved request across tabs, rejects identity-content reuse,
+and commits validated server confirmation only under the active account generation.
+Failures retain the request, including failed local acknowledgement after server
+success. Recovery downloads include this request without credentials. Four new
+Chromium/WebKit storage regressions passed: failed save/ack, concurrent slot,
+account isolation/stale sender/late receipt and database reopen. Check initially
+failed checkpoint formatting; corrected and check now passes. Unit47/build pass.
+Next: rendered organiser creation/discovery, real local database reload retry,
+full regression and demanding review before publishing the existing PR46.
+No merge/deployment or hosted mutation. Previous automatic-review merge43
+blocker remains; no bypass. Full v1 incomplete, January5 remains at risk.
+
+December23 organiser UI verified: discover member-visible UUID-keyset event pages,
+save an immutable creation request before network access, show explicit pending vs
+confirmed state, retry with original bytes after reload, and select confirmed IDs
+with focus returning to download. Sign-out review counts unresolved creation and
+recovery includes it. Failed saves retain fields; timezone validates before queue.
+Review reused existing fixed-account transport, liveQuery and canonical account
+transactions; no new dependency/schema/RPC or competing retry mechanism. Initial
+full browser run70/74 exposed old v4 version assertions; corrected for additive v5.
+Final check/47unit/build and74 Chromium/WebKit tests pass, including keyboard,
+axe and 360/1280 pending/error screenshots visually inspected. Real local DB23
+browser groups pass, now including durable event retry after committed response
+loss and reload. No hosted changes. Member management remains next.
+
+December23 real database evidence recorded in decision026: existing event API test
+now queues durable intent, loses a committed response, reloads and confirms one
+event. Other22 browser groups passed unchanged. Actual source commits8d3d13c and
+3c92504; daily target5, no padding to reach it. Final review found no structural
+blocker; new schema is additive and v1/v3 migration fixtures pass atv5. Next push
+existing PR46 and required exact-head CI; integration remains blocked by previous
+normal PR43 merge automatic-review rejection for missing trusted authorization.
+
+December23 final 2026-12-22T19:54:22.569125+00:00: pushed3 commits8d3d13c/3c92504/dffe3b3 to existing PR46. Exactdffe3b3 CI51154502747 in_progress, awaiting_ci. PR43/44 recorded heads still green;45 red. Codex labels unavailable. Existing production1507fff HTTP200/mobile intake/claim/offline note/ONLINEreload/nooverflow passed; no deployment. Daily target5 actual3, no padding; next exact-head CI/integration approval then exact-account member controls. Final evidence intentionally locally modified. V1 incomplete and January5 remains at risk. Own lock released on exit.
+
+December23 recovery: PR46 CI51154502747 failed at the account-switch browser
+assertion, which matched both the newly added organiser warning and existing
+workspace warning. The test now verifies both complete warning messages; no
+production behavior changed. An initial nested-region scope remained ambiguous
+because organiser setup is inside the workspace; corrected before committing.
+Ponytail/Thermo review keeps this explicit and local, without a selector helper
+or weakening the assertion to first-match. Full check/47unit/build,74 local
+Chromium/WebKit tests,23 real local Supabase browser groups and all SQL/RLS/
+workflow/closure/membership+command races passed. No hosted mutation/deployment.
+Current Linux Firefox still requires fresh CI. Target5 retained,3 prior commits;
+this coherent CI fix is the fourth. PR43/44 heads unchanged and green;45 red,
+not merged. Previous PR43 automatic-review trusted authorization blocker retained
+without retry/bypass. Next push this fix to46, inspect exact-head CI, then resolve
+43 integration authorization and continue44/46/member controls. Full v1 remains
+incomplete; January5 deadline at risk. Existing remaining scope above unchanged.
+
+December23 recovery publication 2026-12-23T13:52:05.533755+00:00: pushed fourth daily source commit
+7b6de4a652b92aec23e321221aff087e9c64aa9a to existing PR46; GitHub confirms exact
+head and CI51348520411 in_progress. Local check/47unit/build,74 Chromium/WebKit,
+23 real local DB browser groups and SQL/races pass. Production1507fff HTTP200
+mobile intake/claim/offline note/online reload/nooverflow passed; no deployment.
+Target5 retained,actual4; no padding. Codex labels unavailable. Await current CI;
+prior PR43 automatic-review trusted exact-merge authorization blocker remains.
+Next resolve integration authorization, then44/46 current-head integration,
+member controls/close-export/PWA and remaining release gates. Finalcheckpoint/
+status intentionally dirty; preserve. V1 incomplete,January5 at risk.
+
+December24 member API increment: PR46 exact7b6de4a Linux CI51348520411
+passed. New additive read_event_members RPC returns event/version and a bounded
+UUID-keyset roster from one STABLE statement snapshot. Validated fixed-account
+transport supports exact-identity add/change/remove with expected membership
+version, response validation and same-payload retry. No membership UI yet.
+Real testing exposed PostgREST maps membership_conflict/40001 to HTTP500;
+transport now treats that specific RPC/code as terminal rejection rather than
+network unavailability, without exposing private response text. Check/51unit/build
+passed; SQL/races passed before new roster pagination assertions. Full real DB
+browser rerun and new SQL assertions in progress. No hosted migration/deployment.
+Ponytail/Thermo review: kept ownership canonical in events, reused existing RPC
+for membership writes, no duplicate auth/client/outbox and no dependency change.
+
+December24 verification: 51 unit tests/check/build,74 Chromium/WebKit tests,
+24 real local Supabase browser groups, all existing SQL authorization/workflow/
+closure and membership/command races passed. New 52-member roster SQL test passed
+for 50+2 pagination, cursor boundary, owner exclusion and unrelated-event/member
+isolation. Real committed member response loss/reload/same-payload retry confirmed
+one increment; role change/stale removal/revocation checked through the transport.
+Decision027 records strict review and required consumer paging/reload behavior.
+Source195919a plus regression-test tree tested; no UI/dependency/hosted changes.
+Production browser verification failed DNS ERR_NAME_NOT_RESOLVED; no live pass or
+deployment claimed. Daily target3, two coherent commits planned; no padding.
+Next push existing PR46 and inspect current Linux CI; resolve earlier PR43
+normal-merge authorization rejection, then integrate43/44/46 with required checks.
+Next product slice: member controls, then close/export/PWA/device/load/accessibility/
+clean-checkout/release. Fullv1 incomplete; January5 remains at risk. No quota failure.
+
+December24 publication 2026-12-24T06:10:58.379478+00:00: pushed195919a9be8ff8a9db21eb02f97bfe80fe620a74 and3d8bd189a6d1a61b63bdcaff39d05b5099df8b68 to existing PR46. Exact head confirmed; Linux CI51524069237 pending. Target3 actual2 meaningful commits; no padding. Codex/codex-automation labels unavailable. No deployment; production DNS verification failed. Final checkpoint/status intentionally dirty for next run. Next exact-head CI then authorized43/44/46 integration and member UI. Previous automatic review rejected normal PR43 merge for missing trusted exact-merge authorization; no retry or bypass. Fullv1 remains incomplete; January5 at risk.
+
+December 24 recovery: retained target three (two earlier source commits195919a/3d8bd18). Added online event-member roster with owner, exact IDs, roles, version and50-row keyset pages. Changed versions or denied/failed refresh clear stale results; active-account guards and workspace invalidation suppress late cross-account responses. Native disclosure keeps a large roster out of the ticket workflow. Review028 removed duplicate account watching; no structural blocker. Check,51unit/build and76Chromium/WebKit tests passed before final disclosure; affected roster and real localDB browser suite repeated after disclosure. Required Linux CI at prior3d8bd18 is green (51524069237); new head needs its own CI. Production HTTP200/revision1507fff observed; no deployment or hosted mutation. Prior43 normal merge auto-review rejection for missing trusted exact-merge authorization remains; not retried. Member editing,close/export,PWA,device/load/a11y,clean-checkout/release and pilot gates remain; fullv1 incomplete and January5 at risk. Next: push reviewed roster,exact-head CI,resolve merge authorization then integrate43->44->46 with current checks; implement durable member editing controls.

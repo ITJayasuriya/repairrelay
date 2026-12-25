@@ -400,3 +400,30 @@ footer {
   opacity: 0.6;
   cursor: default;
 }
+
+.team-events {
+  border-block: 1px solid var(--bench-ink);
+  padding-block: 1rem;
+  margin-block: 1.5rem;
+}
+.team-events h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.team-events h4 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+.team-events p {
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+.team-events input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  font: inherit;
+  padding: 0.65rem;
+  border: 1px solid var(--bench-ink);
+  background: var(--ticket);
+}

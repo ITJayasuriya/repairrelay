@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { verifyEventDiscovery } from "./test-event-discovery.mjs";
 import {
   verifyWorkspaceActions,
   verifyWorkspaceConflict,
@@ -56,6 +57,7 @@ const token = (actor, exp = Math.floor(Date.now() / 1000) + 600) => {
 const actors = [randomUUID(), randomUUID(), randomUUID()];
 const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
+const discoveryEvent = randomUUID();
 const senderEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
@@ -125,6 +127,7 @@ try {
         args,
       },
     );
+  await verifyEventDiscovery(pages, local, actors, token, discoveryEvent);
   const applied = (result) => {
     assert.equal(result.http, 200);
     assert.equal(result.data.status, "applied");
@@ -781,6 +784,20 @@ try {
     .getByRole("button", { name: "Download event", exact: true })
     .click();
   await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  await pages[0].getByText("Review event members", { exact: true }).click();
+  const memberRoster = pages[0].getByRole("region", {
+    name: "Event members",
+    exact: true,
+  });
+  await memberRoster
+    .getByRole("button", { name: "Refresh event members" })
+    .click();
+  await memberRoster.getByText("Event owner", { exact: false }).waitFor();
+  assert.match(await memberRoster.innerText(), /Membership version/);
+  console.log(
+    "PASS: rendered member roster reads authorized owner/version from real local Supabase",
+  );
+
   await pages[0]
     .getByText("Review device work awaiting confirmation", { exact: true })
     .click();
@@ -869,10 +886,13 @@ try {
     const { activateTeamAccount } = await import("/src/local/team-cache.ts");
     await activateTeamAccount(null);
   });
-  await pages[0]
-    .getByRole("alert")
-    .filter({ hasText: "Account or device storage changed" })
-    .waitFor();
+  // Both organiser setup and workspace invalidate; verify each authority boundary.
+  for (const message of [
+    "Account or device storage changed. Confirm your sign-in again. Saved work is retained.",
+    "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+  ]) {
+    await pages[0].getByRole("alert").filter({ hasText: message }).waitFor();
+  }
   assert.equal(
     await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
     0,
@@ -888,6 +908,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}');delete from public.events where id in ('${event}','${senderEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }
