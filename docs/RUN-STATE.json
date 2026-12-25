@@ -8,7 +8,7 @@
     "durable-membership-storage",
     "membership-recovery-regressions"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["a130fa8bcc4bc6975e57625af0afabeb9a256495"],
   "branch": "build/foreground-sync-retry",
   "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "last_tested_sha": "f9ceb2c48c8e977b52a796ef32178627813c5113",
@@ -17,12 +17,14 @@
     "4 new Chromium/WebKit persistence tests pass",
     "25 real local Supabase browser groups pass including durable committed/lost membership response and identical retry",
     "80 Chromium/WebKit regressions pass",
-    "Full disposable local SQL authorization/workflow/closure/membership and command races pass"
+    "Full disposable local SQL authorization/workflow/closure/membership and command races pass",
+    "6 affected rendered logout/download/account-isolation tests pass after final assertions",
+    "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow passed"
   ],
-  "next_action": "Commit tested durable membership storage and recovery; finalize rendered sign-out regression, review record and real-database regression commit",
+  "next_action": "Commit real-database/logout regressions and strict review, push existing PR46, inspect exact-head required CI; resume member edit/stale-request review UI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic review rejected PR46 description update for lack of trusted publication authorization; not retried. Prior PR43 normal merge authorization rejection remains.",
-  "updated_at": "2026-12-25T01:37:59.112916+00:00",
+  "updated_at": "2026-12-25T01:38:41.126749+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

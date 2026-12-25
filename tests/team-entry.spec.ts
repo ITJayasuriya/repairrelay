@@ -112,6 +112,16 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
         payload: { category: "Other", fault },
       });
       await prepareTeamDelivery(session, eventId);
+      const membershipUrl = "/src/local/team-membership.ts";
+      const { queueMembership }: typeof import("../src/local/team-membership") =
+        await import(membershipUrl);
+      // Membership recovery also works without a cached event snapshot.
+      await queueMembership(session, crypto.randomUUID(), {
+        eventId: crypto.randomUUID(),
+        userId: crypto.randomUUID(),
+        expectedVersion: 0,
+        role: "repairer",
+      });
       return eventId;
     };
     await seed(crypto.randomUUID(), "Other account private draft");
@@ -320,7 +330,7 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
     page.getByRole("heading", { name: "Keep your handoff work" }),
   ).toBeFocused();
   await expect(
-    page.getByText("3 queued changes on this account at review time."),
+    page.getByText("4 queued changes on this account at review time."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Stay signed in" }).click();
   await expect(
@@ -333,6 +343,8 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   const { readFile } = await import("node:fs/promises");
   const raw = await readFile((await download.path())!, "utf8");
   const recovery = JSON.parse(raw);
+  expect(recovery.memberships).toHaveLength(1);
+  expect(recovery.memberships[0]).toMatchObject({ accountId, result: null });
   expect(recovery.workspaces).toHaveLength(1);
   expect(recovery.workspaces[0].eventId).toBe(fixture.eventId);
   expect(recovery.workspaces[0].pending).toHaveLength(3);

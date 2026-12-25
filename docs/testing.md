@@ -93,3 +93,13 @@ a lost note response and paginated pull. No hosted URL/credential is accepted;
 credentials are never printed or persisted. The fixture bypasses OAuth deliberately:
 this tests the RPC contract, not login, account switching or the unbuilt team UI.
 Required Linux CI runs this Chromium contract plus the demo in all three engines.
+
+Membership persistence (IndexedDBv6): `tests/team-membership.spec.ts` exercises
+save/ack rollback, competing requests, immutable input, account-generation and
+late-response fencing, zero-version confirmation and recovery across reopen.
+`tests/team-entry.spec.ts` includes membership work without a cached event in
+sign-out counts/downloads and excludes another account's membership work.
+`scripts/test-event-discovery.mjs` commits an actual local membership RPC, loses
+its response, reloads, retries the durable request, and compares both request
+bodies before checking the canonical roster/version. These tests use only the
+disposable local Supabase stack; no hosted reset or seeding is permitted.

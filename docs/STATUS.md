@@ -1226,3 +1226,15 @@ IndexedDB transaction. Reused transport schemas/version validation; no generic
 outbox framework, automatic rebasing or claim-authority change. Core module108
 lines; no file crosses1000. No structural blocker. Current final tree includes
 additional rendered logout recovery assertions, running before publication.
+
+December25 reviewed persistence source a130fa8. Final check passes; strengthened
+rendered sign-out/download recovery test passes6/6Chromium/WebKit, including
+membership without cached event and other-account exclusion. Decision029 records
+strict review and remaining member-control contract; no structural finding left
+unresolved. ProductionHTTP200revision1507fff mobile intake/claim/offline note/online
+reload/nooverflow passes. No deployment/hosted changes. Next publish existingPR46,
+inspect exact-head required CI; member edit/stale-request review UI remains next.
+Fullv1 incomplete; January5 at risk. Remaining close/export,PWA,device/load/a11y,
+clean-checkout/release/pilot gates are unchanged. Target3 retained;2 meaningful
+commits planned in this invocation, no padding. Integration/publication approval
+blockers recorded in earlier runs remain without retry/bypass.
