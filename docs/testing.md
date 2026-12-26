@@ -116,3 +116,28 @@ runner, commits membership through the actual rendered controls, loses its
 response, reloads and compares retry bytes. A competing change rejects the saved
 removal; explicit review archives its original version/input before a new removal.
 Canonical roster/version and recovery data are asserted after each step.
+
+## Event closure regression (27 December)
+
+See [event closure](event-closure.md) for the volunteer checklist and failure
+recovery. IndexedDBv8 adds immutable close requests/history without deleting
+v1–v7 records. Closure tests cover pending event setup as well as cases/members.
+`tests/team-event-close-storage.spec.ts` and `tests/team-event-close.spec.ts`
+exercise atomic save/receipt rollback, original-byte retry after reload, stale
+versions, pending/unfinished/role/account boundaries, explicit retirement,
+checklist consent reset, focus, Chromium axe and360/1280px screenshots.
+
+`scripts/test-workspace-closure.mjs` runs through the existing disposable local
+browser runner. Actual server commit with lost response/reload closes once;
+one event-close change and the complete cached snapshot are asserted. A second
+coordinator saves a note offline, reconnects after closure, receives a terminal
+rejection and retains the unchanged command/text for manual recovery. The main
+runner cleans this additional random event in its existing finally block.
+
+Final December27 source: check/59unit/build,110Chromium/WebKit cases and30real
+localSupabasebrowser groups plus SQL/RLS/races pass. Full-suite testing caught
+a missing closures table in the parent conflict-resolution transaction; corrected
+before final full pass. The actual late-note journey caught PostgREST55000 as
+HTTP500; narrow mutation error mapping and a unit regression now preserve a
+terminal rejected state. Unknown500 remains unavailable. No hosted database,
+localFirefox/current-headLinuxCI, real-device or assistive-technology pass claimed.

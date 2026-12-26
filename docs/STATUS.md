@@ -1392,3 +1392,19 @@ intake/claim/offline note/online reload/nooverflow pass; no deployment or hosted
 mutation. Initial test selector/count/schema assertions were corrected honestly;
 no localFirefox/current-headLinuxCI claimed. Commit UI now; contributor close
 workflow, reproducible DB runner and operating notes form the final daily unit.
+
+December27 UI commit a3aab2d records the verified native checklist and terminal
+error fix, following data commit88f5200. Final coherent unit adds the actual
+local database closure runner, fixture cleanup and contributor/operating guide.
+No further source change after the110/30/59pass. Exact-head check/build follow
+that final documentation/runner commit. Publication still needs explicit owner
+authorization for public build/member-controls toITJayasuriya/repairrelay; the
+prior automatic approval rejection is not retried or bypassed. No necessary
+ready implementation PR is open; optional dependencyPR45head3f19951CIfailed.
+
+Remaining mandatory v1: PWA shell/storage/persistence/update safety; real Android
+and iOS/assistive-technology/accessibility trials and load evidence; clean-checkout,
+release/rollback verification, current-headLinuxCI and checked deployment; external
+organiser/volunteer/pilot validation still missing. The event-close software slice
+is complete locally; fullv1 is not. Unpublished work has blocked integration since
+December25; January5 remains at risk. No quota lost time or extra automation.

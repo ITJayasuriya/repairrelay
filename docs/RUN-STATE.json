@@ -7,12 +7,17 @@
   "completed_unit_ids": [
     "durable-event-close-data",
     "native-event-close-checklist",
-    "terminal-domain-rejection-recovery"
+    "terminal-domain-rejection-recovery",
+    "rendered-real-db-close-and-late-work",
+    "closure-contributor-operations-guide"
   ],
-  "actual_commit_shas": ["88f52007bdfcbc963f801939482ea7f4d6eabe57"],
+  "actual_commit_shas": [
+    "88f52007bdfcbc963f801939482ea7f4d6eabe57",
+    "a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817"
+  ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "76f6063cb85d1f16e9c8199e6aea0f6f915911d9",
+  "last_tested_sha": "a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817",
   "actual_test_results": [
     "check,59unit,build pass on88f5200+reviewed final source",
     "110 Chromium/WebKit tests pass (full suite31.4s)",
@@ -22,7 +27,7 @@
     "Existing production HTTP200revision1507fff mobileintake/claim/offlinenote/online reload persistence pass; no deployment",
     "Current-headLinuxCI unavailable pending publication; localFirefox/realphones/screenreaders unrun"
   ],
-  "next_action": "Commit verified close checklist and terminal domain error fixes; add contributor closure guide and realDB regression runner, then finalize daily checkpoint",
+  "next_action": "Commit reproducible localDB closure runner and contributor/operations evidence; run final exact-head check/build, then checkpoint blocked publication and release own writer lock",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -30,7 +35,7 @@
     "src/local/team-event-close.ts"
   ],
   "blocker": "Automatic approval review rejected git push -u origin build/member-controls: public source/documentation publication lacks explicit trusted user authorization for that exact external publication. No retry or workaround.",
-  "updated_at": "2026-12-26T20:07:04.514422+00:00",
+  "updated_at": "2026-12-26T20:08:12.534764+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

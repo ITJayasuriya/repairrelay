@@ -1,4 +1,5 @@
 import { verifyRepairSummary } from "./test-repair-summary.mjs";
+import { verifyWorkspaceClosure } from "./test-workspace-closure.mjs";
 import assert from "node:assert/strict";
 import { verifyEventDiscovery } from "./test-event-discovery.mjs";
 import { verifyWorkspaceMembership } from "./test-workspace-membership.mjs";
@@ -60,6 +61,7 @@ const actors = [randomUUID(), randomUUID(), randomUUID()];
 const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
 const discoveryEvent = randomUUID();
+const closureEvent = randomUUID();
 const senderEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
@@ -884,6 +886,23 @@ try {
   await verifyRepairSummary(pages[0], contexts[0], senderEvent, (args) =>
     rpc(0, "bootstrap_repair_event", args),
   );
+  await verifyWorkspaceClosure(
+    pages,
+    contexts,
+    actors,
+    closureEvent,
+    rpc,
+    {
+      config: { url: local.API_URL, publishableKey: local.ANON_KEY },
+      accessToken: token(actors[1]),
+    },
+    sql,
+  );
+  await pages[0].getByLabel("Event ID", { exact: true }).fill(senderEvent);
+  await pages[0]
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
   const otherTab = await contexts[0].newPage();
   await otherTab.goto(
     `http://127.0.0.1:${server.httpServer.address().port}/demo`,
@@ -920,6 +939,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }
