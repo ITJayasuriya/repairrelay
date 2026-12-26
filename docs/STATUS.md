@@ -1359,3 +1359,36 @@ Thermo/Ponytail review032 removes loosely shaped result storage and reuses one
 atomic completion path for receipt/review; no unresolved structural finding in
 this data slice. Native checklist UI and rendered realDB verification are next.
 Publication remains blocked by prior automatic-review rejection; no retry.
+
+December27 checklist/UI verification: native close disclosure for owners and
+coordinators; online refresh precedes a three-part volunteer/outcome/read-only
+checklist. Rechecking even identical versions resets consent. Local save is
+separate from original-byte sending/retry; no optimistic closed state. Unfinished
+outcomes and pending case/member/event-setup work block closing. Confirmed
+closure hides case writes; explicit changed/closed review retains original
+intent and provenance. Repairers get a truthful permission boundary. Keyboard
+focus moves to pending/confirmed closure; account invalidation hides the panel.
+
+Review032 resolved duplicate sibling React keys between export/closure, the
+closures table missing from the canonical conflict-resolution transaction, and
+PostgREST55000 domain rejection being misclassified as transient HTTP500. The
+last issue was found by an actual second coordinator reconnecting after closure;
+narrow mutation-RPC code mapping now pauses rejected work, generic500 stays
+unavailable. No server policies/schema/dependencies changed. Existing notes and
+frozen retry identities remain intact. Closure data modules stay below300lines;
+UI below310, workspace below410. InterfaceDesign/BetterTypography preserve cream
+ticket paper, graphite labels, orange pending strips, native44px actions and16px
+system type.360/1280Chromium/WebKit screenshots inspected, no overflow; Chromium
+axe and keyboard focus pass. No real-device or screen-reader pass claimed.
+
+Final UI source validation on88f5200 plus reviewed working tree: check,59unit,
+build pass; all110Chromium/WebKit tests pass after the transaction-scope fix.
+All30real localSupabasebrowser groups pass, including unfinished/stale closure,
+committed-close response lost/reload/original-byte retry, exactly one event-close
+feed entry, atomic cached snapshot/recovery and a second coordinator’s offline
+note rejected after close while remaining unchanged in manual recovery. Full
+SQL/RLS/workflow/closure/races pass. ProductionHTTP200revision1507fff mobile
+intake/claim/offline note/online reload/nooverflow pass; no deployment or hosted
+mutation. Initial test selector/count/schema assertions were corrected honestly;
+no localFirefox/current-headLinuxCI claimed. Commit UI now; contributor close
+workflow, reproducible DB runner and operating notes form the final daily unit.

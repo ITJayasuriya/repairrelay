@@ -55,18 +55,26 @@ export async function createTeamTransport(
         redirect: "error",
       });
       if (!response.ok) {
-        // PostgREST reports PostgreSQL serialization conflicts as HTTP 500.
-        if (
-          path === "/rest/v1/rpc/set_event_member" &&
-          response.status === 500
-        ) {
-          const failure = z.object({ code: z.literal("40001") }).safeParse(
+        // PostgREST also exposes terminal domain/serialization rejections as 500.
+        if (response.status === 500) {
+          const failure = z.object({ code: z.string() }).safeParse(
             await response
               .clone()
               .json()
               .catch(() => null),
           );
-          if (failure.success) throw new TeamRequestError("rejected");
+          if (
+            failure.success &&
+            ((path === "/rest/v1/rpc/set_event_member" &&
+              failure.data.code === "40001") ||
+              ([
+                "/rest/v1/rpc/apply_repair_command",
+                "/rest/v1/rpc/close_repair_event",
+                "/rest/v1/rpc/set_event_member",
+              ].includes(path) &&
+                failure.data.code === "55000"))
+          )
+            throw new TeamRequestError("rejected");
         }
         throw new TeamRequestError(
           response.status === 401 ||

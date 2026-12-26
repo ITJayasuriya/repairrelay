@@ -260,6 +260,18 @@ test("close preconditions reject unfinished/pending/stale/repairer work and pres
     });
     const repairer = await rejectQueue();
     await cacheTeamBootstrap(session, eventId, snapshot);
+    await teamCache.creations.put({
+      accountId: session.accountId,
+      input: {
+        id: eventId,
+        title: snapshot.event.title,
+        eventDate: snapshot.event.event_date,
+        timezone: snapshot.event.timezone,
+      },
+      result: null,
+    });
+    const creation = await rejectQueue();
+    await teamCache.creations.clear(); // Disposable test fixture only.
     const member = await queueMembership(session, crypto.randomUUID(), {
       eventId,
       userId: crypto.randomUUID(),
@@ -354,6 +366,7 @@ test("close preconditions reject unfinished/pending/stale/repairer work and pres
     });
 
     return {
+      creation,
       unchangedReview,
       unfinished,
       repairer,
@@ -369,6 +382,7 @@ test("close preconditions reject unfinished/pending/stale/repairer work and pres
     };
   });
   expect(result).toMatchObject({
+    creation: true,
     unchangedReview: true,
     unfinished: true,
     repairer: true,

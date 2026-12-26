@@ -68,6 +68,7 @@ export async function readEventCloseReview(session: Session, eventId: string) {
       teamCache.events,
       teamCache.commands,
       teamCache.memberships,
+      teamCache.creations,
       teamCache.closures,
     ],
     async () => {
@@ -78,6 +79,7 @@ export async function readEventCloseReview(session: Session, eventId: string) {
         session.accountId,
         eventId,
       ]);
+      const creation = await teamCache.creations.get(session.accountId);
       return {
         snapshot,
         pendingCount: await teamCache.commands
@@ -87,6 +89,8 @@ export async function readEventCloseReview(session: Session, eventId: string) {
         membershipPending: Boolean(
           member && !Number.isSafeInteger(member.result),
         ),
+        creationPending:
+          creation?.input.id === eventId && creation.result === null,
         requests: await readEventClosures(session, eventId),
       };
     },
@@ -103,6 +107,7 @@ export async function queueEventClosure(session: Session, input: unknown) {
       teamCache.events,
       teamCache.commands,
       teamCache.memberships,
+      teamCache.creations,
       teamCache.closures,
     ],
     async () => {
@@ -118,7 +123,7 @@ export async function queueEventClosure(session: Session, input: unknown) {
       }
       if (rows.some((row) => row.result === null))
         throw new Error("Resolve the saved close request first.");
-      const { snapshot, pendingCount, membershipPending } =
+      const { snapshot, pendingCount, membershipPending, creationPending } =
         await readEventCloseReview(session, value.eventId);
       if (
         snapshot.role === "repairer" ||
@@ -127,6 +132,7 @@ export async function queueEventClosure(session: Session, input: unknown) {
         snapshot.event.membership_version !== value.expectedMembershipVersion ||
         snapshot.cases.some((repair) => repair.outcome === null) ||
         membershipPending ||
+        creationPending ||
         pendingCount > 0
       )
         throw new Error(

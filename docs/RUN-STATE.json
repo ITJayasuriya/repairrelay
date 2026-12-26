@@ -4,16 +4,25 @@
   "state": "in_progress",
   "planned_daily_goal": "Durable server-confirmed event closure with explicit device checklist and real database recovery verification",
   "commit_target": 3,
-  "completed_unit_ids": ["durable-event-close-data"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "durable-event-close-data",
+    "native-event-close-checklist",
+    "terminal-domain-rejection-recovery"
+  ],
+  "actual_commit_shas": ["88f52007bdfcbc963f801939482ea7f4d6eabe57"],
   "branch": "build/member-controls",
   "open_pr": null,
   "last_tested_sha": "76f6063cb85d1f16e9c8199e6aea0f6f915911d9",
   "actual_test_results": [
-    "check,58unit,build pass on closure data working tree",
-    "22 related browser:20 pass,2 new-test expected-history count corrected;4corrected closure Chromium/WebKit cases pass"
+    "check,59unit,build pass on88f5200+reviewed final source",
+    "110 Chromium/WebKit tests pass (full suite31.4s)",
+    "30 real local Supabase browser groups pass including rendered close response loss/reload/exact retry and second-device late-note retained rejection",
+    "Full local SQL/RLS/workflow/closure/membership-command races pass",
+    "Chromium axe,keyboard focus,360/1280screenshots inspected; no overflow",
+    "Existing production HTTP200revision1507fff mobileintake/claim/offlinenote/online reload persistence pass; no deployment",
+    "Current-headLinuxCI unavailable pending publication; localFirefox/realphones/screenreaders unrun"
   ],
-  "next_action": "Commit durable closure API/storage/recovery; verify native checklist UI and rendered real local Supabase lost-response/conflict/closure journey",
+  "next_action": "Commit verified close checklist and terminal domain error fixes; add contributor closure guide and realDB regression runner, then finalize daily checkpoint",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -21,7 +30,7 @@
     "src/local/team-event-close.ts"
   ],
   "blocker": "Automatic approval review rejected git push -u origin build/member-controls: public source/documentation publication lacks explicit trusted user authorization for that exact external publication. No retry or workaround.",
-  "updated_at": "2026-12-26T19:58:35.108966+00:00",
+  "updated_at": "2026-12-26T20:07:04.514422+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

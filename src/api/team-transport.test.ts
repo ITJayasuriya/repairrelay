@@ -123,3 +123,51 @@ test("Auth rejects a deleted user without treating it as event permission failur
     createTeamTransport(config, account, "secret"),
   ).rejects.toMatchObject({ reason: "authentication" });
 });
+
+test("PostgREST closed-event rejection pauses mutation retries while unrelated server faults remain unavailable", async () => {
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockImplementation(async () =>
+      Response.json({ code: "55000" }, { status: 500 }),
+    );
+  vi.stubGlobal("fetch", fetcher);
+  const transport = await createTeamTransport(config, account, "test-token");
+  const input = {
+    p_schema_version: 1 as const,
+    p_event_id: other,
+    p_command_id: account,
+    p_case_id: account,
+    p_base_version: 1,
+    p_kind: "note" as const,
+    p_payload: { body: "Synthetic late work" },
+  };
+  await expect(transport.apply(input)).rejects.toMatchObject({
+    reason: "rejected",
+  });
+  await expect(
+    transport.closeEvent({
+      eventId: other,
+      commandId: account,
+      expectedChangeSeq: 1,
+      expectedMembershipVersion: 0,
+    }),
+  ).rejects.toMatchObject({ reason: "rejected" });
+  await expect(
+    transport.setMember({
+      eventId: other,
+      userId: account,
+      expectedVersion: 0,
+      role: null,
+    }),
+  ).rejects.toMatchObject({ reason: "rejected" });
+  await expect(transport.pull(other, 0)).rejects.toMatchObject({
+    reason: "unavailable",
+  });
+  fetcher.mockResolvedValueOnce(
+    Response.json({ code: "XX000" }, { status: 500 }),
+  );
+  await expect(transport.apply(input)).rejects.toMatchObject({
+    reason: "unavailable",
+  });
+});

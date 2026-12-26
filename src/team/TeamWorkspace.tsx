@@ -23,6 +23,7 @@ import {
 import { TeamMembers } from "./TeamMembers";
 
 import { TeamEvents } from "./TeamEvents";
+import { TeamEventClose } from "./TeamEventClose";
 
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
 
@@ -267,10 +268,17 @@ export function TeamWorkspace({
             />
           </details>
           <RepairSummary
-            key={opened}
+            key={`summary-${opened}`}
             load={() => readTeamSummary(session, opened)}
             checkAccess={() => requireActive(session)}
             eventDate={workspace.snapshot.event.event_date}
+            disabled={busy}
+          />
+          <TeamEventClose
+            key={`close-${opened}`}
+            owner={owner}
+            session={session}
+            eventId={opened}
             disabled={busy}
           />
           <h3>Confirmed tickets</h3>
