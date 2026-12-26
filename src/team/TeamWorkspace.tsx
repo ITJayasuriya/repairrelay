@@ -1,3 +1,6 @@
+import { RepairSummary } from "../features/export/RepairSummary";
+import { readTeamSummary } from "../local/repair-summary";
+import { requireActive } from "../local/team-cache";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { liveQuery } from "dexie";
 import { z } from "zod";
@@ -263,6 +266,13 @@ export function TeamWorkspace({
               eventId={opened}
             />
           </details>
+          <RepairSummary
+            key={opened}
+            load={() => readTeamSummary(session, opened)}
+            checkAccess={() => requireActive(session)}
+            eventDate={workspace.snapshot.event.event_date}
+            disabled={busy}
+          />
           <h3>Confirmed tickets</h3>
           {workspace.snapshot.cases.length === 0 ? (
             <p>No confirmed tickets yet.</p>

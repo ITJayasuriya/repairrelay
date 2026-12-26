@@ -2,32 +2,48 @@
   "schema_version": 1,
   "local_date": "2026-12-26",
   "state": "in_progress",
-  "planned_daily_goal": "Durable exact-account member controls and explicit stale-request review",
+  "planned_daily_goal": "Durable exact-account member controls, explicit stale-request review and versioned device repair summaries",
   "commit_target": 2,
   "completed_unit_ids": [
     "exact-account-member-controls",
     "atomic-reviewed-membership-recovery",
-    "rendered-real-db-membership-retry-review"
+    "rendered-real-db-membership-retry-review",
+    "ords03-device-summary",
+    "rendered-real-db-summary-verification"
   ],
-  "actual_commit_shas": ["14fe61fbac24e3b681d07833d8229a8282543bd9"],
+  "actual_commit_shas": [
+    "14fe61fbac24e3b681d07833d8229a8282543bd9",
+    "bd851d498d24e4e89d99e0dbc2d92d19481b1ee5"
+  ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "14fe61fbac24e3b681d07833d8229a8282543bd9",
+  "last_tested_sha": "bd851d498d24e4e89d99e0dbc2d92d19481b1ee5",
   "actual_test_results": [
-    "check,51 unit tests,build pass on final member-control implementation tree",
-    "90 full Chromium/WebKit regressions pass;16 affected final tests pass after v6 upgrade,closed-event retirement and delete-rollback additions",
-    "26 real local Supabase browser groups pass,including rendered committed membership response loss/reload/identical retry and stale review/archive/removal",
-    "Full SQL/RLS/workflow/closure and independent-connection races pass",
-    "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow pass; no deployment"
+    "Recovery check,56 unit tests and build pass on reviewed export working tree based on bd851d4",
+    "Full98 Chromium/WebKit:97 passed,1 outdated ambiguous macOS WebKit focus selector; corrected selector and12 affected demo/export reruns pass",
+    "27 real local Supabase browser groups pass,including rendered offline ORDS CSV/manifest against actual confirmed snapshot/cursor with unchanged storage",
+    "Export Chromium axe and360/1280 screenshots inspected; no overflow; schema/exclusion/CSV formula,storage failure and account isolation covered",
+    "Primary full SQL/RLS/workflow/closure/races passed earlier today; not repeated for read-only export recovery",
+    "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow pass; no deployment",
+    "No current-head Linux CI because prior publication rejection remains; local Firefox not run"
   ],
-  "next_action": "Commit rendered real-local-DB journey and contributor guide,then publish branch and inspect exact-head Linux CI.",
+  "next_action": "Commit reviewed export and mapping/review docs locally,then record actual SHA and final exact-head check/build. Publication blocked: owner must explicitly authorize publishing build/member-controls to public ITJayasuriya/repairrelay before push/PR/exact-headLinuxCI/normalmerge/deployment. No retry or workaround. Next product slice event-close UI/checklist then PWA/storage/update safety.",
   "dirty_files": [
-    "scripts/test-command-browser.mjs",
-    "scripts/test-workspace-membership.mjs",
-    "docs/RUN-STATE.json"
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "src/domain/repair-summary.ts",
+    "src/domain/repair-summary.test.ts",
+    "src/features/export/RepairSummary.tsx",
+    "src/local/repair-summary.ts",
+    "src/demo/DemoApp.tsx",
+    "src/team/TeamWorkspace.tsx",
+    "src/style.css",
+    "tests/repair-summary.spec.ts",
+    "scripts/test-repair-summary.mjs",
+    "scripts/test-command-browser.mjs"
   ],
-  "blocker": null,
-  "updated_at": "2026-12-26T07:07:06.646884+00:00",
+  "blocker": "Automatic approval review rejected git push -u origin build/member-controls: public source/documentation publication lacks explicit trusted user authorization for that exact external publication. No retry or workaround.",
+  "updated_at": "2026-12-26T17:11:36.997670+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -44,9 +60,9 @@
     }
   },
   "ci": {
-    "tested_sha": "f9ceb2c48c8e977b52a796ef32178627813c5113",
-    "run_id": 51603303485,
-    "result": "success; current local head unpublished and has no CI"
+    "tested_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
+    "run_id": 51732847661,
+    "result": "success on integrated main; current local bd851d4 unpublished,no CI"
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
@@ -56,7 +72,7 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December26 target2; preserved prior-day commits2c47a86/cd039ff excluded from new daily count. Member controls/review implemented; v1 incomplete and January5 at risk.",
+  "delivery_notes": "December26 retained target2;2primary commits14fe61f/bd851d4 plus one recovery export commit planned. Prior persistence replay2c47a86/cd039ff not recounted. No push/PR/merge/deploy/hostedmutation/quota/newautomation. V1incomplete January5at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
@@ -79,8 +95,16 @@
   "dependency_pr": {
     "url": "https://github.com/ITJayasuriya/repairrelay/pull/43",
     "head": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
-    "ci": "49317363726 success",
-    "merge": "automatic approval review rejected: no trusted exact-merge authorization; no retry/bypass"
+    "merge_sha": "2eef37b1f12c231b61c80829bbe2150103019134",
+    "status": "merged externally December25; verified December26"
   },
-  "integration_reconciliation": "PR43/44/46 merged externally December25; main569853b CI51732847661success. Prior unpublished2commits replayed on main without source changes; original branch/stash/docs backup retained. No publication retry."
+  "integration_reconciliation": "PR43/44/46 merged externally December25; main569853b CI51732847661success. Prior unpublished2commits replayed on main without source changes; original branch/stash/docs backup retained. No publication retry.",
+  "preserved_prior_commits": {
+    "original": [
+      "a130fa8bcc4bc6975e57625af0afabeb9a256495",
+      "1d6a482f5051a56cf5183df7fe74ac674cab679b"
+    ],
+    "on_integrated_main": ["2c47a86", "cd039ff"],
+    "daily_counted": false
+  }
 }

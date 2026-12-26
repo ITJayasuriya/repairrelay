@@ -1,5 +1,12 @@
 # Status
 
+Latest — 26 December recovery: implemented local ORDS0.3 CSV/manifest summaries
+in demo and team mode on build/member-controls. Prior publication rejection is
+still blocking push/PR/CI/deployment; no retry or workaround. Daily target2 is
+retained, with2 earlier commits; this recovery adds one coherent export unit.
+V1 remains incomplete, deadline5 January unchanged. Current recovery details and
+actual final checks are at the end of this chronological record.
+
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
 
@@ -1285,3 +1292,50 @@ December26 feature commit14fe61fbac24e3b681d07833d8229a8282543bd9 records contro
 atomic recovery and regression tests. New rendered real-database journey and
 contributor/member recovery guide form the second coherent unit. Source rollback
 must retain v7 IndexedDB declaration; no automatic recovery import is claimed.
+
+December26 final 2026-12-26T07:09:14.184965+00:00: target2 met with new meaningful commits14fe61fbac24e3b681d07833d8229a8282543bd9 andbd851d498d24e4e89d99e0dbc2d92d19481b1ee5. Prior-day persistence is preserved as2c47a86/cd039ff and not counted again. Publication blocked: automatic approval review rejected git push -u origin build/member-controls because trusted transcript lacks explicit authorization for that exact public source/documentation publication. Verified repository ownership did not satisfy it; no retry or alternate route. Owner must explicitly approve that branch publication; then open one main PR and require current-head Linux CI before normal merge/deploy. No new PR/current CI/deployment or hosted mutation. Live remains1507fff and verified. Local check/51unit/build,90full browser plus16final affected tests,26realDBgroups and SQL/races pass. Scoped review030 has no unresolved structural finding. Fullv1 incomplete;close/ORDS,PWA/storage/update safety,device/load/a11y,clean-checkout/release/pilot remain. January5 deadline at risk. Final status/checkpoint remain intentionally dirty; own writer lock released at exit.
+
+December26 recovery: checkpoint/memory and absent writer lock inspected first;
+acquired own atomic lock. Retained daily target2 and preserved earlier2commits
+plus prior-day persistence. OpenPR triage finds only optional dependency work;
+PR45 current3f19951 is unmergeable with failedCI50620752457. No ready necessary
+implementation PR, no dependency merge and no publication retry.
+
+Implemented a versioned ORDS0.3 CSV/manifest summary with explicit outcome mapping,
+Unknown for no outcome, exact electrical-category eligibility, full exclusions,
+privacy preview, formula neutralisation, CSV escaping and separate synthetic/team
+provenance. Team reads confirmed snapshot/cursor and pending/member state atomically;
+no provisional projection, outbox mutation or network requirement. Download checks
+active account generation. Metadata edits invalidate review; errors preserve fields.
+Read docs/export-mapping.md for mapping, limitations and contributor reproduction.
+
+Ponytail/Thermo review031 simplified the discriminated source and resolved CSV/
+privacy/snapshot/focus findings without a new dependency/schema/hosted mutation.
+InterfaceDesign/BetterTypography reuse repair-bench disclosure/tokens/controls;
+360/1280screenshots and Chromiumaxe inspected.56unit and check/build pass on
+reviewed workingtree. All27real localSupabasebrowsergroups pass, including rendered
+offline CSV/manifest against committed database snapshot/cursor without storage
+mutation. Full98ChromiumWebKit regression had97pass and1old ambiguous WebKit
+focus selector; corrected to name the new first disclosure. All12affected demo/export
+ChromiumWebKit reruns pass. Finalcheck/56unit/build pass; productionHTTP200revision
+1507fff mobileintake/claim/offlinenote/ONLINEreload/nooverflow pass; no deployment.
+No localFirefox or current-head LinuxCI claimed. SQL/RLS/races passed in primary
+run, not rerun in this read-only export recovery.
+
+Remaining v1: durable event-close UI/checklist; PWA/offline shell/storage/update
+safety; device,screen-reader/accessibility and load evidence; clean-checkout,
+release/rollback verification and missing external organiser/volunteer pilot.
+ORDS local mapped-summary slice delivered; no public dataset or licence selected.
+January5 remains at risk. No quota loss/new scheduler/hosted mutation/deployment.
+Next finish local validation/commit, then explicit owner authorization for branch
+publication and required current-head LinuxCI before normal merge/deployment.
+
+Recovery export is tested as bd851d4 plus the reviewed working tree. Final source,
+tests and contributor/review documentation are committed together; checkpoint is
+updated after commit with its actual SHA. Publication remains blocked by the
+prior automatic approval review's rejection of branch source/documentation
+publication. Owner must explicitly authorize publishing build/member-controls
+to public ITJayasuriya/repairrelay; then push preserved work, open one main PR,
+require exact-head LinuxCI, review/normal merge and checked deployment. Do not
+retry via another tool. Next independent implementation is event-close UI and
+checklist, followed by PWA/storage/safe updates and the remaining release gates.

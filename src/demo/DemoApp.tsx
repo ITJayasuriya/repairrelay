@@ -1,3 +1,5 @@
+import { RepairSummary } from "../features/export/RepairSummary";
+import { readDemoSummary } from "../local/repair-summary";
 import { DemoSync } from "../features/sync/DemoSync";
 import { BackupRestore } from "../features/recovery/BackupRestore";
 import { useEffect, useState } from "react";
@@ -113,9 +115,11 @@ export function DemoApp() {
         </div>
         <aside className="notice">
           This demo stays in this browser. Ownership is simulated; D- references
-          are provisional. Browser storage can be cleared or evicted. Team mode,
-          offline app loading and standard exports are still in development.
+          are provisional. Browser storage can be cleared or evicted. Offline
+          app loading is still in development. Standard summaries are device
+          downloads; they never publish demo data.
         </aside>
+        <RepairSummary load={readDemoSummary} disabled={!ready || busy} />
         <DemoSync disabled={!ready || busy} setBusy={setBusy} />
         <BackupRestore
           disabled={!ready || busy}

@@ -1,3 +1,4 @@
+import { verifyRepairSummary } from "./test-repair-summary.mjs";
 import assert from "node:assert/strict";
 import { verifyEventDiscovery } from "./test-event-discovery.mjs";
 import { verifyWorkspaceMembership } from "./test-workspace-membership.mjs";
@@ -461,7 +462,7 @@ try {
         commandId: crypto.randomUUID(),
         caseId,
         kind: "create",
-        payload: { category: "Other", fault: "Synthetic sender" },
+        payload: { category: "Electronics", fault: "Synthetic sender" },
       };
       await queueTeamIntent(session, event, create);
       for (const body of ["First offline context", "Second offline context"])
@@ -880,6 +881,9 @@ try {
   await verifyWorkspaceConflict(pages[0], actors[0], senderEvent, (args) =>
     rpc(0, "apply_repair_command", args),
   );
+  await verifyRepairSummary(pages[0], contexts[0], senderEvent, (args) =>
+    rpc(0, "bootstrap_repair_event", args),
+  );
   const otherTab = await contexts[0].newPage();
   await otherTab.goto(
     `http://127.0.0.1:${server.httpServer.address().port}/demo`,
@@ -897,6 +901,12 @@ try {
   }
   assert.equal(
     await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
+    0,
+  );
+  assert.equal(
+    await pages[0]
+      .getByRole("region", { name: "Repair summary export" })
+      .count(),
     0,
   );
   await otherTab.close();
