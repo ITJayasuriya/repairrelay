@@ -1,30 +1,41 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-25",
+  "local_date": "2026-12-26",
   "state": "in_progress",
-  "planned_daily_goal": "Durable exact-account membership commands and recovery",
-  "commit_target": 3,
+  "planned_daily_goal": "Durable exact-account member controls and explicit stale-request review",
+  "commit_target": 2,
   "completed_unit_ids": [
-    "durable-membership-storage",
-    "membership-recovery-regressions"
+    "exact-account-member-controls",
+    "atomic-reviewed-membership-recovery",
+    "rendered-real-db-membership-retry-review"
   ],
-  "actual_commit_shas": ["a130fa8bcc4bc6975e57625af0afabeb9a256495"],
-  "branch": "build/foreground-sync-retry",
-  "open_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
-  "last_tested_sha": "f9ceb2c48c8e977b52a796ef32178627813c5113",
+  "actual_commit_shas": [],
+  "branch": "build/member-controls",
+  "open_pr": null,
+  "last_tested_sha": "1d6a482f5051a56cf5183df7fe74ac674cab679b",
   "actual_test_results": [
-    "51 unit tests and production build pass",
-    "4 new Chromium/WebKit persistence tests pass",
-    "25 real local Supabase browser groups pass including durable committed/lost membership response and identical retry",
-    "80 Chromium/WebKit regressions pass",
-    "Full disposable local SQL authorization/workflow/closure/membership and command races pass",
-    "6 affected rendered logout/download/account-isolation tests pass after final assertions",
-    "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow passed"
+    "check,51 unit tests,build pass on final member-control implementation tree",
+    "90 full Chromium/WebKit regressions pass;16 affected final tests pass after v6 upgrade,closed-event retirement and delete-rollback additions",
+    "26 real local Supabase browser groups pass,including rendered committed membership response loss/reload/identical retry and stale review/archive/removal",
+    "Full SQL/RLS/workflow/closure and independent-connection races pass",
+    "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow pass; no deployment"
   ],
-  "next_action": "Commit real-database/logout regressions and strict review, push existing PR46, inspect exact-head required CI; resume member edit/stale-request review UI",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Automatic review rejected PR46 description update for lack of trusted publication authorization; not retried. Prior PR43 normal merge authorization rejection remains.",
-  "updated_at": "2026-12-25T01:38:41.126749+00:00",
+  "next_action": "Commit reviewed member UI/storage/regressions; commit real DB journey and contributor evidence; publish new branch after verified repository ownership and inspect exact-head CI.",
+  "dirty_files": [
+    "src/local/team-cache.ts",
+    "src/local/team-membership.ts",
+    "src/local/team-recovery.ts",
+    "src/team/TeamMembers.tsx",
+    "src/team/TeamMembershipEditor.tsx",
+    "tests/team-membership.spec.ts",
+    "tests/team-member-controls.spec.ts",
+    "tests/team-outbox.spec.ts",
+    "tests/team-sync-lease.spec.ts",
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md"
+  ],
+  "blocker": null,
+  "updated_at": "2026-12-26T07:06:38.047602+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -43,30 +54,28 @@
   "ci": {
     "tested_sha": "f9ceb2c48c8e977b52a796ef32178627813c5113",
     "run_id": 51603303485,
-    "result": "success",
-    "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/51603303485"
+    "result": "success; current local head unpublished and has no CI"
   },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/42",
-  "merged_sha": "55d17f270a5675e735da09509f4db105e12e8660",
+  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
+  "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
   "deployment": {
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December24 target3 retained; actual3 meaningful commits. Roster UI delivered in recovery; durable member editing still next. No deployment/hosted mutation. Fullv1 incomplete January5 at risk.",
+  "delivery_notes": "December26 target2; preserved prior-day commits2c47a86/cd039ff excluded from new daily count. Member controls/review implemented; v1 incomplete and January5 at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-24",
+    "local_date": "2026-12-25",
     "commit_target": 3,
     "actual_commit_shas": [
-      "195919a9be8ff8a9db21eb02f97bfe80fe620a74",
-      "3d8bd189a6d1a61b63bdcaff39d05b5099df8b68",
-      "f9ceb2c48c8e977b52a796ef32178627813c5113"
+      "a130fa8bcc4bc6975e57625af0afabeb9a256495",
+      "1d6a482f5051a56cf5183df7fe74ac674cab679b"
     ]
   },
   "post_merge_ci": {
@@ -80,5 +89,6 @@
     "head": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
     "ci": "49317363726 success",
     "merge": "automatic approval review rejected: no trusted exact-merge authorization; no retry/bypass"
-  }
+  },
+  "integration_reconciliation": "PR43/44/46 merged externally December25; main569853b CI51732847661success. Prior unpublished2commits replayed on main without source changes; original branch/stash/docs backup retained. No publication retry."
 }

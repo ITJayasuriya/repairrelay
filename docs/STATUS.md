@@ -1238,3 +1238,45 @@ Fullv1 incomplete; January5 at risk. Remaining close/export,PWA,device/load/a11y
 clean-checkout/release/pilot gates are unchanged. Target3 retained;2 meaningful
 commits planned in this invocation, no padding. Integration/publication approval
 blockers recorded in earlier runs remain without retry/bypass.
+
+December25 final 2026-12-25T01:39:26.142398+00:00: two local meaningful commits a130fa8bcc4bc6975e57625af0afabeb9a256495 and1d6a482f5051a56cf5183df7fe74ac674cab679b (target3). Push to existingPR46 blocked: automatic approval review could not establish trusted remote ownership/exact implementation publication authorization. No retry/workaround; owner approval needed for this exact push. Existing remote headf9ceb2c CI51603303485green; local head1d6a482 has no CI yet. Final implementation check/51unit/build pass,80localbrowser plus6final logout repeats,25realDBgroups andSQL/races pass. Production1507fff verified; no deployment. Member controls/stale-request review remain next. Fullv1 incomplete,January5 at risk. Finalcheckpoint/status intentionally dirty; preserve. Ownlock released.
+
+December26 reconciliation: checkpoint and absent writer lock inspected first;
+acquired own keeper. Random target2 selected once. GitHub confirms PR43 merged
+2eef37b, PR44 merged68d8236 and PR46 merged569853b externally December25; main
+CI51732847661 passed. These supersede the earlier integration blocker. Main's tree
+matches earlier remotef9ceb2c and excludes December25's unpublished persistence.
+Preserved original branch, dirty docs and stash; replayed only those2commits on
+main as2c47a86/cd039ff on build/member-controls. Prior-day work is not counted as
+new daily units. No force push. GitHub verifies authenticated ITJayasuriya owns
+the repository and has push/admin permission. PR45 remains red; other open
+dependency PRs need compatibility review and are not a delivery gate.
+
+December26 implementation: owner can save exact-account add/change/remove intent,
+retry after reload with its original version, and see confirmation after durable
+receipt. Stale/closed requests require deliberate roster review plus fresh online
+check before atomic archival in account-scoped recovery history. No silent
+discard/rebase. Obsolete preconditions prevent old in-flight requests from making
+new mutations. IndexedDBv7 retains v6 pending work. Archive/delete failure rolls
+back retirement; account/late receipts and competing identities remain fenced.
+Retirement returns keyboard focus; review checkbox resets with request identity.
+
+Validation on cd039ff plus member-control tree: check/51unit/build passed;90 full
+Chromium/WebKit regressions passed, then16 final affected tests after upgrade/
+closed-event/delete-rollback additions.26 real local Supabase browser groups
+passed, including rendered committed member-response loss/reload/identical retry,
+stale rejection/recovery and explicit removal. All SQL/RLS/workflow/closure and
+independent-connection races pass. Initial roster selectors matched new guidance;
+fixed to identify the actual owner record and reran. Ponytail/Thermo review030
+resolved focus/checkbox/identity reuse; no structural blocker. Interface Design/
+Better Typography applied to existing bench patterns;360/1280 screenshots and
+Chromium axe inspected. ProductionHTTP200revision1507fff mobile intake/claim/
+offline note/ONLINEreload/nooverflow passed; no deployment or hosted mutation.
+Current Linux Firefox remains a CI gate. No dependency change.
+
+Next: publish reviewed branch and inspect exact-head Linux CI, then normal
+protected integration/deployment verification. Remaining mandatory v1 scope:
+event close checklist and standard-versioned ORDS export; PWA/storage/safe updates;
+device/accessibility/load evidence; clean-checkout/release/rollback verification.
+External organiser/volunteer/pilot evidence remains missing. V1 incomplete;
+January5 at risk. No quota failure or new schedule.

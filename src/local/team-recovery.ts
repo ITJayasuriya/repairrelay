@@ -1,5 +1,5 @@
 import { requireActive, teamCache, type Session } from "./team-cache";
-import { readMembership } from "./team-membership";
+import { readMembership, parseMembershipReview } from "./team-membership";
 import { readEventCreation } from "./team-event-creation";
 import { readTeamWorkspace } from "./team-outbox";
 
@@ -15,6 +15,7 @@ export async function exportTeamRecovery(session: Session) {
       teamCache.deliveries,
       teamCache.creations,
       teamCache.memberships,
+      teamCache.membershipReviews,
     ],
     async () => {
       await requireActive(session);
@@ -44,6 +45,12 @@ export async function exportTeamRecovery(session: Session) {
         exportedAt: new Date().toISOString(),
         workspaces,
         memberships,
+        membershipReviews: (
+          await teamCache.membershipReviews
+            .where("accountId")
+            .equals(session.accountId)
+            .toArray()
+        ).map(parseMembershipReview),
         eventCreation: await readEventCreation(session),
       };
     },

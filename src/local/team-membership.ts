@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   parseMembershipVersion,
+  parseTeamRoster,
   setMemberSchema,
   type TeamMemberTransport,
 } from "../api/team-members";
@@ -21,6 +22,15 @@ const membershipSchema = z
   })
   .refine((row) => row.eventId === row.input.eventId);
 export type TeamMembership = z.infer<typeof membershipSchema>;
+const reviewSchema = membershipSchema.safeExtend({
+  reviewedVersion: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  reviewedAt: z.iso.datetime(),
+});
+export type MembershipReview = z.infer<typeof reviewSchema>;
+
+export function parseMembershipReview(input: unknown) {
+  return reviewSchema.parse(input);
+}
 
 export async function readMembership(session: Session, eventId: string) {
   z.uuid().parse(eventId);
@@ -105,4 +115,48 @@ export async function deliverMembership(
     },
   );
   return result;
+}
+
+// Retiring is safe only when the original precondition can no longer mutate.
+export async function retireMembership(
+  session: Session,
+  eventId: string,
+  commandId: string,
+  transport: TeamMemberTransport & { accountId: string },
+) {
+  if (transport.accountId !== session.accountId)
+    throw new Error("Team account changed. Confirm your sign-in again.");
+  const row = await readMembership(session, eventId);
+  if (!row || row.commandId !== commandId || row.result !== null)
+    throw new Error("Saved request changed. Review it again.");
+  const { event } = parseTeamRoster(
+    await transport.readMembers(eventId),
+    eventId,
+  );
+  if (
+    event.owner_id !== session.accountId ||
+    (event.status !== "closed" &&
+      event.membership_version <= row.input.expectedVersion)
+  )
+    throw new Error("Refresh the roster or retry the original request first.");
+  await teamCache.transaction(
+    "rw",
+    [teamCache.control, teamCache.memberships, teamCache.membershipReviews],
+    async () => {
+      const current = await readMembership(session, eventId);
+      if (
+        !current ||
+        current.commandId !== commandId ||
+        current.result !== null ||
+        JSON.stringify(current.input) !== JSON.stringify(row.input)
+      )
+        throw new Error("Saved request changed. Review it again.");
+      await teamCache.membershipReviews.add({
+        ...row,
+        reviewedVersion: event.membership_version,
+        reviewedAt: new Date().toISOString(),
+      });
+      await teamCache.memberships.delete([session.accountId, eventId]);
+    },
+  );
 }

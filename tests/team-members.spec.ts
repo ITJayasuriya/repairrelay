@@ -144,9 +144,7 @@ test("roster paginates consistently, hides revoked and stale data and fences acc
   denied = true;
   await roster.getByRole("button", { name: "Refresh event members" }).click();
   await expect(roster.getByRole("alert")).toContainText("permission");
-  await expect(roster.getByText("Event owner", { exact: false })).toHaveCount(
-    0,
-  );
+  await expect(roster.getByText(/^Event owner · /)).toHaveCount(0);
   denied = false;
   await roster.getByRole("button", { name: "Refresh event members" }).click();
   await expect(
