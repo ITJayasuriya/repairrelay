@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { verifyEventDiscovery } from "./test-event-discovery.mjs";
+import { verifyWorkspaceMembership } from "./test-workspace-membership.mjs";
 import {
   verifyWorkspaceActions,
   verifyWorkspaceConflict,
@@ -792,11 +793,12 @@ try {
   await memberRoster
     .getByRole("button", { name: "Refresh event members" })
     .click();
-  await memberRoster.getByText("Event owner", { exact: false }).waitFor();
+  await memberRoster.getByText(/^Event owner · /).waitFor();
   assert.match(await memberRoster.innerText(), /Membership version/);
   console.log(
     "PASS: rendered member roster reads authorized owner/version from real local Supabase",
   );
+  await verifyWorkspaceMembership(pages[0], senderEvent, actors[2], rpc);
 
   await pages[0]
     .getByText("Review device work awaiting confirmation", { exact: true })

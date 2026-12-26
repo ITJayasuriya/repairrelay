@@ -90,11 +90,13 @@ same disposable stack. It creates random synthetic users, signs short-lived loca
 JWTs in memory and uses real browser fetch through local REST. It verifies a lost
 create response, simultaneous claims from independent contexts, offline/reconnect,
 a lost note response and paginated pull. No hosted URL/credential is accepted;
-credentials are never printed or persisted. The fixture bypasses OAuth deliberately:
-this tests the RPC contract, not login, account switching or the unbuilt team UI.
-Required Linux CI runs this Chromium contract plus the demo in all three engines.
+credentials are never printed or persisted. Disposable local Auth users and locally
+minted JWTs exercise real RPCs, SDK sign-in/refresh/logout/account switching and
+rendered team workflows. This does not verify the hosted Google OAuth consent or
+provider flow. Required Linux CI runs this Chromium contract plus product browser
+journeys in all three engines.
 
-Membership persistence (IndexedDBv6): `tests/team-membership.spec.ts` exercises
+Membership persistence (IndexedDBv7): `tests/team-membership.spec.ts` exercises
 save/ack rollback, competing requests, immutable input, account-generation and
 late-response fencing, zero-version confirmation and recovery across reopen.
 `tests/team-entry.spec.ts` includes membership work without a cached event in
@@ -103,3 +105,14 @@ sign-out counts/downloads and excludes another account's membership work.
 its response, reloads, retries the durable request, and compares both request
 bodies before checking the canonical roster/version. These tests use only the
 disposable local Supabase stack; no hosted reset or seeding is permitted.
+
+`tests/team-member-controls.spec.ts` exercises rendered add/change/remove,
+lost-response reload/retry, storage failure/field retention, stale-request review,
+permission denial, account-switch fencing, owner-control visibility, keyboard
+focus, Chromium axe and360/1280px screenshots. The storage suite also covers
+atomic archive/delete rollback, v6-to-v7 preservation and closed-event review.
+`scripts/test-workspace-membership.mjs`, called by the real database browser
+runner, commits membership through the actual rendered controls, loses its
+response, reloads and compares retry bytes. A competing change rejects the saved
+removal; explicit review archives its original version/input before a new removal.
+Canonical roster/version and recovery data are asserted after each step.

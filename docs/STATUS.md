@@ -1280,3 +1280,8 @@ event close checklist and standard-versioned ORDS export; PWA/storage/safe updat
 device/accessibility/load evidence; clean-checkout/release/rollback verification.
 External organiser/volunteer/pilot evidence remains missing. V1 incomplete;
 January5 at risk. No quota failure or new schedule.
+
+December26 feature commit14fe61fbac24e3b681d07833d8229a8282543bd9 records controls,
+atomic recovery and regression tests. New rendered real-database journey and
+contributor/member recovery guide form the second coherent unit. Source rollback
+must retain v7 IndexedDB declaration; no automatic recovery import is claimed.

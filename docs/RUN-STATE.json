@@ -9,10 +9,10 @@
     "atomic-reviewed-membership-recovery",
     "rendered-real-db-membership-retry-review"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["14fe61fbac24e3b681d07833d8229a8282543bd9"],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "1d6a482f5051a56cf5183df7fe74ac674cab679b",
+  "last_tested_sha": "14fe61fbac24e3b681d07833d8229a8282543bd9",
   "actual_test_results": [
     "check,51 unit tests,build pass on final member-control implementation tree",
     "90 full Chromium/WebKit regressions pass;16 affected final tests pass after v6 upgrade,closed-event retirement and delete-rollback additions",
@@ -20,22 +20,14 @@
     "Full SQL/RLS/workflow/closure and independent-connection races pass",
     "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow pass; no deployment"
   ],
-  "next_action": "Commit reviewed member UI/storage/regressions; commit real DB journey and contributor evidence; publish new branch after verified repository ownership and inspect exact-head CI.",
+  "next_action": "Commit rendered real-local-DB journey and contributor guide,then publish branch and inspect exact-head Linux CI.",
   "dirty_files": [
-    "src/local/team-cache.ts",
-    "src/local/team-membership.ts",
-    "src/local/team-recovery.ts",
-    "src/team/TeamMembers.tsx",
-    "src/team/TeamMembershipEditor.tsx",
-    "tests/team-membership.spec.ts",
-    "tests/team-member-controls.spec.ts",
-    "tests/team-outbox.spec.ts",
-    "tests/team-sync-lease.spec.ts",
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md"
+    "scripts/test-command-browser.mjs",
+    "scripts/test-workspace-membership.mjs",
+    "docs/RUN-STATE.json"
   ],
   "blocker": null,
-  "updated_at": "2026-12-26T07:06:38.047602+00:00",
+  "updated_at": "2026-12-26T07:07:06.646884+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
