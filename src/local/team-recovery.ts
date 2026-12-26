@@ -2,6 +2,7 @@ import { requireActive, teamCache, type Session } from "./team-cache";
 import { readMembership, parseMembershipReview } from "./team-membership";
 import { readEventCreation } from "./team-event-creation";
 import { readTeamWorkspace } from "./team-outbox";
+import { parseEventClosure } from "./team-event-close";
 
 // One account-scoped snapshot. No Auth storage or credentials belong in recovery.
 // This is a manual recovery record, not an import format or an ORDS export.
@@ -16,6 +17,7 @@ export async function exportTeamRecovery(session: Session) {
       teamCache.creations,
       teamCache.memberships,
       teamCache.membershipReviews,
+      teamCache.closures,
     ],
     async () => {
       await requireActive(session);
@@ -45,6 +47,12 @@ export async function exportTeamRecovery(session: Session) {
         exportedAt: new Date().toISOString(),
         workspaces,
         memberships,
+        eventClosures: (
+          await teamCache.closures
+            .where("accountId")
+            .equals(session.accountId)
+            .toArray()
+        ).map(parseEventClosure),
         membershipReviews: (
           await teamCache.membershipReviews
             .where("accountId")

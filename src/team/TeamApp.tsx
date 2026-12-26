@@ -100,6 +100,9 @@ export function TeamApp({
                         ) +
                           data.memberships.filter((row) => row?.result === null)
                             .length +
+                          data.eventClosures.filter(
+                            (row) => row.result === null,
+                          ).length +
                           (data.eventCreation && !data.eventCreation.result
                             ? 1
                             : 0),

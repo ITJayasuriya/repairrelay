@@ -1,49 +1,27 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-26",
+  "local_date": "2026-12-27",
   "state": "in_progress",
-  "planned_daily_goal": "Durable exact-account member controls, explicit stale-request review and versioned device repair summaries",
-  "commit_target": 2,
-  "completed_unit_ids": [
-    "exact-account-member-controls",
-    "atomic-reviewed-membership-recovery",
-    "rendered-real-db-membership-retry-review",
-    "ords03-device-summary",
-    "rendered-real-db-summary-verification"
-  ],
-  "actual_commit_shas": [
-    "14fe61fbac24e3b681d07833d8229a8282543bd9",
-    "bd851d498d24e4e89d99e0dbc2d92d19481b1ee5"
-  ],
+  "planned_daily_goal": "Durable server-confirmed event closure with explicit device checklist and real database recovery verification",
+  "commit_target": 3,
+  "completed_unit_ids": ["durable-event-close-data"],
+  "actual_commit_shas": [],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "bd851d498d24e4e89d99e0dbc2d92d19481b1ee5",
+  "last_tested_sha": "76f6063cb85d1f16e9c8199e6aea0f6f915911d9",
   "actual_test_results": [
-    "Recovery check,56 unit tests and build pass on reviewed export working tree based on bd851d4",
-    "Full98 Chromium/WebKit:97 passed,1 outdated ambiguous macOS WebKit focus selector; corrected selector and12 affected demo/export reruns pass",
-    "27 real local Supabase browser groups pass,including rendered offline ORDS CSV/manifest against actual confirmed snapshot/cursor with unchanged storage",
-    "Export Chromium axe and360/1280 screenshots inspected; no overflow; schema/exclusion/CSV formula,storage failure and account isolation covered",
-    "Primary full SQL/RLS/workflow/closure/races passed earlier today; not repeated for read-only export recovery",
-    "Production HTTP200 revision1507fff mobile intake/claim/offline note/online reload/nooverflow pass; no deployment",
-    "No current-head Linux CI because prior publication rejection remains; local Firefox not run"
+    "check,58unit,build pass on closure data working tree",
+    "22 related browser:20 pass,2 new-test expected-history count corrected;4corrected closure Chromium/WebKit cases pass"
   ],
-  "next_action": "Commit reviewed export and mapping/review docs locally,then record actual SHA and final exact-head check/build. Publication blocked: owner must explicitly authorize publishing build/member-controls to public ITJayasuriya/repairrelay before push/PR/exact-headLinuxCI/normalmerge/deployment. No retry or workaround. Next product slice event-close UI/checklist then PWA/storage/update safety.",
+  "next_action": "Commit durable closure API/storage/recovery; verify native checklist UI and rendered real local Supabase lost-response/conflict/closure journey",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
-    "src/domain/repair-summary.ts",
-    "src/domain/repair-summary.test.ts",
-    "src/features/export/RepairSummary.tsx",
-    "src/local/repair-summary.ts",
-    "src/demo/DemoApp.tsx",
-    "src/team/TeamWorkspace.tsx",
-    "src/style.css",
-    "tests/repair-summary.spec.ts",
-    "scripts/test-repair-summary.mjs",
-    "scripts/test-command-browser.mjs"
+    "src/api/team-event-close.ts",
+    "src/local/team-event-close.ts"
   ],
   "blocker": "Automatic approval review rejected git push -u origin build/member-controls: public source/documentation publication lacks explicit trusted user authorization for that exact external publication. No retry or workaround.",
-  "updated_at": "2026-12-26T17:11:36.997670+00:00",
+  "updated_at": "2026-12-26T19:58:35.108966+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -72,18 +50,27 @@
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified"
   },
-  "delivery_notes": "December26 retained target2;2primary commits14fe61f/bd851d4 plus one recovery export commit planned. Prior persistence replay2c47a86/cd039ff not recounted. No push/PR/merge/deploy/hostedmutation/quota/newautomation. V1incomplete January5at risk.",
+  "delivery_notes": "December26 retained target2;3meaningful daily commits14fe61f/bd851d4/76f6063. Recovery added1vertical ORDS0.3 export unit plus tests/docs. Prior persistence replay2c47a86/cd039ff not recounted. No push/PR/merge/deployment/hostedmutation/quota/newautomation. V1incomplete January5at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-25",
-    "commit_target": 3,
+    "local_date": "2026-12-26",
+    "commit_target": 2,
     "actual_commit_shas": [
-      "a130fa8bcc4bc6975e57625af0afabeb9a256495",
-      "1d6a482f5051a56cf5183df7fe74ac674cab679b"
+      "14fe61fbac24e3b681d07833d8229a8282543bd9",
+      "bd851d498d24e4e89d99e0dbc2d92d19481b1ee5",
+      "76f6063cb85d1f16e9c8199e6aea0f6f915911d9"
+    ],
+    "planned_daily_goal": "Durable exact-account member controls, explicit stale-request review and versioned device repair summaries",
+    "completed_unit_ids": [
+      "exact-account-member-controls",
+      "atomic-reviewed-membership-recovery",
+      "rendered-real-db-membership-retry-review",
+      "ords03-device-summary",
+      "rendered-real-db-summary-verification"
     ]
   },
   "post_merge_ci": {

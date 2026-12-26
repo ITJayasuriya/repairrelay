@@ -1,11 +1,9 @@
 # Status
 
-Latest — 26 December recovery: implemented local ORDS0.3 CSV/manifest summaries
-in demo and team mode on build/member-controls. Prior publication rejection is
-still blocking push/PR/CI/deployment; no retry or workaround. Daily target2 is
-retained, with2 earlier commits; this recovery adds one coherent export unit.
-V1 remains incomplete, deadline5 January unchanged. Current recovery details and
-actual final checks are at the end of this chronological record.
+Latest — 27 December: durable event-close API/storage and device-write guards
+implemented locally on build/member-controls. Checklist UI is under validation.
+Daily target3 selected once. Prior publication rejection remains; no push/PR/CI
+retry or deployment. V1 incomplete;5 January deadline unchanged.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1339,3 +1337,25 @@ to public ITJayasuriya/repairrelay; then push preserved work, open one main PR,
 require exact-head LinuxCI, review/normal merge and checked deployment. Do not
 retry via another tool. Next independent implementation is event-close UI and
 checklist, followed by PWA/storage/safe updates and the remaining release gates.
+
+Recovery final 2026-12-26T17:12:25.618706+00:00: new coherent commit 76f6063cb85d1f16e9c8199e6aea0f6f915911d9 on build/member-controls. Dailyactual3/retainedtarget2; no padding. Finalcheck/build pass at exact head, matching the reviewed/tested export tree. Full98browser run97passed/1oldambiguousselector then12correctedaffected passes;56unit and27realDBgroups pass. Current-headLinuxCI unavailable while publication remains blocked. Production1507fff HTTP200/mobilejourney verified; no deployment. Checkpoint/status intentionally remain modified with final SHA/evidence; preserve next run. Own lock released on exit.
+
+December27 closure storage: immutable close UUID/cursor/membership versions saved
+before send; additive IndexedDBv8 retains older work. Receipt and full confirmed
+snapshot commit together; lost responses retry the same identity/preconditions.
+One unresolved close blocks new case/member saves for that event transactionally
+across tabs. Pending case/member work, unfinished outcomes, repairer roles and
+stale checklist versions block queueing; server RPC remains canonical authority.
+Returned conflicts retain original requests. Explicit online review can stop a
+request only after changed/closed server state makes its preconditions unusable;
+it records reviewedAt and does not claim to undo any committed closure. Recovery
+and sign-out counts include account-scoped close requests and retained history.
+
+Storage/API validation: check,58unit and build pass on working tree. Expanded22
+closure/outbox/member/lease tests had20pass and2 new-test expected-history-count
+assertions corrected; all4closure cases then pass Chromium/WebKit. Earlier v7
+schema assertions updated to additivev8. No production dependency or SQL change.
+Thermo/Ponytail review032 removes loosely shaped result storage and reuses one
+atomic completion path for receipt/review; no unresolved structural finding in
+this data slice. Native checklist UI and rendered realDB verification are next.
+Publication remains blocked by prior automatic-review rejection; no retry.

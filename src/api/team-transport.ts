@@ -2,6 +2,11 @@ import { z } from "zod";
 import type { TeamTransport } from "../sync/team-sync";
 import { teamEventSchema } from "./team-contract";
 import {
+  closeEventSchema,
+  parseEventCloseReceipt,
+  type TeamEventCloseTransport,
+} from "./team-event-close";
+import {
   createEventSchema,
   parseEventList,
   type TeamEventTransport,
@@ -87,8 +92,20 @@ export async function createTeamTransport(
     TeamEventTransport &
     TeamMemberTransport & {
       bootstrap: (eventId: string) => Promise<unknown>;
-    } = {
+    } & TeamEventCloseTransport = {
     accountId: user.id,
+    closeEvent: async (input) => {
+      const value = closeEventSchema.parse(input);
+      return parseEventCloseReceipt(
+        await request("/rest/v1/rpc/close_repair_event", {
+          p_event_id: value.eventId,
+          p_command_id: value.commandId,
+          p_expected_change_seq: value.expectedChangeSeq,
+          p_expected_membership_version: value.expectedMembershipVersion,
+        }),
+        value,
+      );
+    },
     listEvents: async (after) => {
       const cursor =
         after === undefined ? undefined : z.uuid().parse(after).toLowerCase();
