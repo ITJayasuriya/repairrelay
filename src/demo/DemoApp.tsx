@@ -1,3 +1,4 @@
+import { DeviceReadiness } from "../pwa/DeviceReadiness";
 import { RepairSummary } from "../features/export/RepairSummary";
 import { readDemoSummary } from "../local/repair-summary";
 import { DemoSync } from "../features/sync/DemoSync";
@@ -115,9 +116,9 @@ export function DemoApp() {
         </div>
         <aside className="notice">
           This demo stays in this browser. Ownership is simulated; D- references
-          are provisional. Browser storage can be cleared or evicted. Offline
-          app loading is still in development. Standard summaries are device
-          downloads; they never publish demo data.
+          are provisional. Browser storage can be cleared or evicted. Open
+          device storage and offline app below to check this browser. Standard
+          summaries are device downloads; they never publish demo data.
         </aside>
         <RepairSummary load={readDemoSummary} disabled={!ready || busy} />
         <DemoSync disabled={!ready || busy} setBusy={setBusy} />
@@ -126,6 +127,7 @@ export function DemoApp() {
           occupied={items.length > 0}
           setBusy={setBusy}
         />
+        <DeviceReadiness />
         <p className="save-status" role="status">
           {busy
             ? "Saving to this device…"

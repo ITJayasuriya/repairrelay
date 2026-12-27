@@ -487,3 +487,16 @@ footer {
 .event-close .member-review-confirm {
   margin-block: 1rem;
 }
+
+.device-readiness {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--ticket);
+  border: 1px solid #d5d0c3;
+}
+.device-readiness summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 2.75rem;
+  align-content: center;
+}

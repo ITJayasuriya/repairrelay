@@ -1,9 +1,12 @@
 # Status
 
-Latest — 27 December: durable event-close API/storage and device-write guards
-implemented locally on build/member-controls. Checklist UI is under validation.
-Daily target3 selected once. Prior publication rejection remains; no push/PR/CI
-retry or deployment. V1 incomplete;5 January deadline unchanged.
+Latest — 27 December recovery: static offline shell, natural waiting updates
+and device storage/protection controls verified locally on build/member-controls.
+PWA10, product110, unit59 and realDB30 browser groups pass; check/build pass.
+Primary three closure commits are retained; one coherent recovery commit is next.
+Publication remains blocked by the prior automatic approval rejection. No retry,
+current-head Linux CI or deployment. Full v1 is incomplete; 5 January is at risk.
+See the final entries for evidence and the exact next action.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1408,3 +1411,66 @@ release/rollback verification, current-headLinuxCI and checked deployment; exter
 organiser/volunteer/pilot validation still missing. The event-close software slice
 is complete locally; fullv1 is not. Unpublished work has blocked integration since
 December25; January5 remains at risk. No quota lost time or extra automation.
+
+December27 final 2026-12-26T20:09:39.135037+00:00: daily target3 retained and met with
+88f52007bdfcbc963f801939482ea7f4d6eabe57,
+a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817,
+6c86ccb4acd5a35e3de96e865e3874a849f05777. Final exact6c86ccb check/59unit/build
+pass; same reviewed source passed full110Chromium/WebKit,30real localDBbrowser
+groups and SQL/RLS/races. Live1507fff HTTP200/mobilejourney passed; unchanged.
+No push/PR/merge/deployment, hosted mutation, dependency change, quota failure,
+new schedule or subagent. Eight substantive local commits are preserved above
+integratedmain569853b; prior5not recounted. Automatic approval review previously
+rejected publishing build/member-controls source/docs to publicITJayasuriya/repairrelay
+for missing exact trusted authorization. Owner must explicitly authorize that
+publication; do not retry or use an alternate route without it. Then push the
+preserved branch, open one mainPR, require exact-headLinuxCI, review and normal
+merge/deployment. Independent next work: PWA/storage/persistence/safe updates,
+then device/a11y/load/clean-checkout/release/rollback gates and missing pilot.
+Fullv1 incomplete; deadline unchanged. Finalcheckpoint/status intentionally dirty
+with post-commit evidence; preserve next run. Own writer lock released at exit.
+
+December27 recovery continues the existing goal/target3 without rerolling. No
+ready necessary implementation PR; optional dependencyPR45 changed to6b6fcb0
+and still fails quality52103491863. Prior publication rejection remains; no retry.
+Native Vite-build static-shell cache, manifest, device storage/protection controls
+and natural waiting-update disclosure implemented. Only explicit build assets
+are cacheable; OAuth/API/query/mutation responses bypass it. New workers never
+skip waiting, claim clients or refresh open forms; all old tabs/windows must close
+for activation. No IndexedDB migration, new package or server authorization change.
+Production-build browser acceptance and strict review are next; not yet passed.
+
+Recovery verification: full110Chromium/WebKit product suite passes(28.2s),
+check/59unit/build pass. Expanded productionPWA10pass(9.2s) after correcting a
+WebKit storage-wrapper fixture:9initialpass/1fixturefailure, product unchanged.
+Initial localhost sandbox denial was retried with authorized local execution.
+Mobile360/desktop1280Chromium/WebKit screenshots inspected, no overflow; Chromium
+axe passes. Review033 resolves cache identity/template/publicassets, reload
+precache semantics, initial rejected-worker status and listener cleanup; no
+structural blocker, no dependency or IndexedDB/server mutation. Final listener
+cleanup needs exact finalPWA rerun; local realDB/liveverification and commit next.
+
+December27 recovery final acceptance before commit: exact reviewed source passes
+check/59unit/build; final productionPWA10Chromium/WebKit pass(8.6s), including
+keyboard disclosure/focus and360/1280waiting-notice screenshots. Full110product
+suite passed(28.2s); all30actual localSupabase browser groups rerun/pass, including
+real concurrent claims, offline reconnect, committed response loss and member/
+closure exact-byte retries. SQL/RLS/races were unchanged and not rerun in recovery;
+primary-run passing evidence remains historical. ProductionHTTP200revision1507fff
+mobile intake/claim/offline note/online reload persistence verified again, no
+overflow; no deployment. Chromiumaxe and both engines’ mobile/desktop screenshots
+inspected. Review033 has no unresolved structural finding. No package/schema/
+hosted mutation, extra automation, subagent or quota failure.
+
+This closes the static shell/device-protection/update slice locally. It does not
+close the whole offline beta: cold offline team reentry still requires online
+identity confirmation, even with the cached shell. A confirmed open team session
+can work offline; reloading team entry cannot yet resume it offline. This is the
+next concrete mandatory recovery gap: implement explicit same-account cached
+workspace entry without treating cached identity/membership as server authority;
+verify account-switch fencing and real localDB offline reload/reconnection.
+Then real-device/a11y/load measurements, clean-checkout/release/rollback evidence,
+current-head Linux CI/deployment and missing external pilot remain. The deadline
+is unchanged. Publication has blocked integration since December25. Preserve
+all unpublished work and obtain explicit owner authorization for public branch
+publication; do not retry the rejected push through another route.

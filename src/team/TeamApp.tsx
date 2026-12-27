@@ -1,3 +1,4 @@
+import { DeviceReadiness } from "../pwa/DeviceReadiness";
 import { useEffect, useRef, useState } from "react";
 import { createTeamAuth } from "../api/team-auth";
 import { TeamRequestError } from "../api/team-transport";
@@ -220,8 +221,9 @@ export function TeamApp({
             session={session}
           />
         )}
+        <DeviceReadiness />
         <footer>
-          Organiser tools and offline installation are still being built.{" "}
+          Download an event online before taking team work offline.{" "}
           <a href="/demo">Use the independent local demo</a> for a complete
           practice workflow.
         </footer>

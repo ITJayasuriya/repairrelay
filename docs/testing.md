@@ -141,3 +141,13 @@ before final full pass. The actual late-note journey caught PostgREST55000 as
 HTTP500; narrow mutation error mapping and a unit regression now preserve a
 terminal rejected state. Unknown500 remains unavailable. No hosted database,
 localFirefox/current-headLinuxCI, real-device or assistive-technology pass claimed.
+
+## Production offline shell (27 December recovery)
+
+`npm run test:pwa:local` runs the separate production-fixture suite on this Mac;
+`npm run test:pwa` includes Firefox for Linux CI. See [offline-app.md](offline-app.md)
+for exact acceptance/failure cases and the cache/update boundary. The default
+product suite continues using Vite development responses and excludes this file,
+so its mocked network cases never acquire a production worker. Fixtures bind
+localhost only, disable connected services, and use temporary build directories.
+CI runs both suites; no current-head Linux run is claimed while publication is blocked.
