@@ -254,3 +254,73 @@ test("another tab's account switch rejects an already-running tab's handles", as
   }, session);
   expect(rejected).toBe(true);
 });
+
+test("saved team entry retains only the existing same-account fence and lists only its downloaded events", async ({
+  page,
+}) => {
+  await page.goto("/demo");
+  const result = await page.evaluate(async () => {
+    const url = "/src/local/team-cache.ts";
+    const {
+      activateTeamAccount,
+      readActiveTeamAccount,
+      retainTeamAccount,
+      listCachedTeamEvents,
+      cacheTeamBootstrap,
+    }: typeof import("../src/local/team-cache") = await import(url);
+    const a = crypto.randomUUID(),
+      b = crypto.randomUUID();
+    const seed = async (accountId: string, title: string) => {
+      const session = (await activateTeamAccount(accountId))!;
+      const eventId = crypto.randomUUID();
+      await cacheTeamBootstrap(session, eventId, {
+        schema_version: 1,
+        role: "owner",
+        cursor: 0,
+        cases: [],
+        notes: [],
+        event: {
+          id: eventId,
+          owner_id: accountId,
+          title,
+          event_date: "2026-12-28",
+          timezone: "Asia/Colombo",
+          status: "open",
+          membership_version: 0,
+          change_seq: 0,
+          next_ticket_no: 1,
+          created_at: new Date().toISOString(),
+        },
+      });
+    };
+    await seed(b, "Other account bench");
+    await seed(a, "Saved hinge bench");
+    const current = await readActiveTeamAccount();
+    await retainTeamAccount(a);
+    const retained = await readActiveTeamAccount();
+    const listed = await listCachedTeamEvents(retained!);
+    await retainTeamAccount(b);
+    let staleRejected = false;
+    try {
+      await listCachedTeamEvents(retained!);
+    } catch {
+      staleRejected = true;
+    }
+    const switched = await readActiveTeamAccount();
+    await activateTeamAccount(null);
+    await retainTeamAccount(a);
+    return {
+      current,
+      retained,
+      titles: listed.map((e) => e.title),
+      switched,
+      staleRejected,
+      afterLogout: await readActiveTeamAccount(),
+    };
+  });
+  expect(result.retained).toEqual(result.current);
+  expect(result.titles).toEqual(["Saved hinge bench"]);
+  expect(result.switched).toBeNull();
+  expect(result.staleRejected).toBe(true);
+  expect(result.afterLogout).toBeNull();
+});

@@ -24,6 +24,7 @@ import { TeamMembers } from "./TeamMembers";
 
 import { TeamEvents } from "./TeamEvents";
 import { TeamEventClose } from "./TeamEventClose";
+import { TeamSavedEvents } from "./TeamSavedEvents";
 
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
 
@@ -136,7 +137,7 @@ export function TeamWorkspace({
       document.removeEventListener("visibilitychange", reconnect);
     };
   }, [opened, retry]);
-  async function download(id: string) {
+  async function openEvent(id: string, mode: "download" | "saved") {
     if (operation.current) return;
     operation.current = true;
     const captured = ++generation.current;
@@ -148,19 +149,21 @@ export function TeamWorkspace({
     setOpened("");
     try {
       z.uuid().parse(id);
-      const connected = await owner.connect();
-      if (
-        connected.session.accountId !== session.accountId ||
-        connected.session.generation !== session.generation
-      )
-        throw new TeamRequestError("authentication");
-      const input = await connected.transport.bootstrap(id);
-      await cacheTeamBootstrap(session, id, input);
+      if (mode === "download") {
+        const connected = await owner.connect();
+        if (
+          connected.session.accountId !== session.accountId ||
+          connected.session.generation !== session.generation
+        )
+          throw new TeamRequestError("authentication");
+        const input = await connected.transport.bootstrap(id);
+        await cacheTeamBootstrap(session, id, input);
+      }
       const data = await readTeamWorkspace(session, id);
       if (captured !== generation.current) return;
       setWorkspace(data);
       setOpened(id);
-      setConfirmedAt(new Date().toLocaleString());
+      setConfirmedAt(mode === "download" ? new Date().toLocaleString() : "");
     } catch (cause) {
       if (captured !== generation.current) return;
       setError(
@@ -183,6 +186,11 @@ export function TeamWorkspace({
         work queued for review or retry. Ticket numbers and ownership require
         server confirmation.
       </p>
+      <TeamSavedEvents
+        session={session}
+        disabled={busy}
+        onOpen={(id) => void openEvent(id, "saved")}
+      />
       <TeamEvents
         owner={owner}
         session={session}
@@ -194,7 +202,7 @@ export function TeamWorkspace({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void download(eventId.trim());
+          void openEvent(eventId.trim(), "download");
         }}
       >
         <label htmlFor="event-id">Event ID</label>
@@ -232,14 +240,20 @@ export function TeamWorkspace({
             {workspace.snapshot.event.status}
           </p>
           <p className="notice">
-            Last confirmed role: {workspace.snapshot.role}. Checked{" "}
-            {confirmedAt}. Membership may change; the server checks every write.
+            Last confirmed role: {workspace.snapshot.role}.{" "}
+            {confirmedAt
+              ? `Checked ${confirmedAt}.`
+              : "Loaded from device storage; refresh online to check current membership."}{" "}
+            Membership may change; the server checks every write.
           </p>
           <p className="count">
             {workspace.pending.length} queued changes on this device · confirmed
             cursor {workspace.snapshot.cursor}
           </p>
-          <button disabled={busy} onClick={() => void download(opened)}>
+          <button
+            disabled={busy}
+            onClick={() => void openEvent(opened, "download")}
+          >
             Refresh membership and queue
           </button>
           <button

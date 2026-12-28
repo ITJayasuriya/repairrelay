@@ -5,9 +5,9 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, extname, resolve, sep } from "node:path";
 
-// Test builds deliberately exclude connected-service configuration.
-process.env.VITE_SUPABASE_URL = "";
-process.env.VITE_SUPABASE_PUBLISHABLE_KEY = "";
+// Synthetic public configuration only; never connect these builds to a real service.
+process.env.VITE_SUPABASE_URL = "http://127.0.0.1:4175";
+process.env.VITE_SUPABASE_PUBLISHABLE_KEY = "synthetic-public-test";
 const directory = await mkdtemp(join(tmpdir(), "repairrelay-pwa-"));
 for (const version of ["one", "two"]) {
   await build({
@@ -44,6 +44,39 @@ const server = createServer(async (request, response) => {
     version = url.pathname.endsWith("two") ? "two" : "one";
     broken = url.searchParams.has("broken");
     response.end("ok");
+    return;
+  }
+  if (
+    url.pathname === "/auth/v1/user" ||
+    url.pathname === "/rest/v1/rpc/bootstrap_repair_event"
+  ) {
+    response.setHeader("Content-Type", "application/json");
+    const accountId = "10000000-0000-4000-8000-000000000001";
+    response.end(
+      JSON.stringify(
+        url.pathname === "/auth/v1/user"
+          ? { id: accountId }
+          : {
+              schema_version: 1,
+              role: "owner",
+              cursor: 0,
+              cases: [],
+              notes: [],
+              event: {
+                id: "20000000-0000-4000-8000-000000000002",
+                owner_id: accountId,
+                title: "Saved repair bench",
+                event_date: "2026-12-28",
+                timezone: "Asia/Colombo",
+                status: "open",
+                membership_version: 0,
+                change_seq: 0,
+                next_ticket_no: 1,
+                created_at: "2026-12-28T00:00:00Z",
+              },
+            },
+      ),
+    );
     return;
   }
   if (url.pathname === "/api/probe" || url.pathname === "/auth/callback") {

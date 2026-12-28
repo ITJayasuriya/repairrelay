@@ -1,12 +1,13 @@
 # Status
 
-Latest — 27 December recovery: static offline shell, natural waiting updates
-and device storage/protection controls verified locally on build/member-controls.
-PWA10, product110, unit59 and realDB30 browser groups pass; check/build pass.
-Primary three closure commits are retained; one coherent recovery commit is next.
-Publication remains blocked by the prior automatic approval rejection. No retry,
-current-head Linux CI or deployment. Full v1 is incomplete; 5 January is at risk.
-See the final entries for evidence and the exact next action.
+Latest — 28 December: cold offline team reopening implemented on build/member-controls.
+Explicit saved account/event entry retains provisional work without waiting for
+expired credential refresh. Same-account refresh keeps forms; account switches
+and signout fence the complete view. Check/build and64unit,112Chromium/WebKit
+product and12productionPWA cases pass. All32realDBbrowser groups pass, including
+production cold reload/reconnect/revocation/offline signout. Daily target5 retained.
+Prior publication rejection remains; no push/PR/current-headLinuxCI/deployment.
+Fullv1 is incomplete and5January remains at risk.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1474,3 +1475,67 @@ current-head Linux CI/deployment and missing external pilot remain. The deadline
 is unchanged. Publication has blocked integration since December25. Preserve
 all unpublished work and obtain explicit owner authorization for public branch
 publication; do not retry the rejected push through another route.
+
+Recovery completed locally at 2026-12-27T13:55:14.050928+00:00: commit
+9b813e60154e82fb75325b26b3add459f0be8a00. Exact-head check,59unit and build pass;
+reviewed identical product source passed110Chromium/WebKit,10productionPWA and
+30real localDB browser groups. Primary3commits plus1recovery commit equals4
+against retained target3; no reroll/padding. Nine total preserved unpublished
+commits above main569853b. The commit includes operating/rollback guide and
+strict review033. Current-head LinuxCI is unavailable; no push/PR/merge/deployment
+or hosted mutation. Prior automatic approval review’s public-publication rejection
+remains the sole integration blocker; owner must explicitly authorize publishing
+build/member-controls to publicITJayasuriya/repairrelay. Do not retry via another
+route. Next independent work is cold offline team workspace reentry; fullv1 and
+external validation remain incomplete. Finalcheckpoint/status intentionally stay
+modified with post-commit evidence for the next meaningful commit. Own writer
+lock is released on exit.
+
+28 December primary: acquired own atomic writer lock after absent-lock/checkpoint
+and actual history reconciliation. Prior9localcommits and dirty final evidence
+preserved. Local random target5 selected once. OpenPRs are optional dependency
+updates;45head6b6fcb0 quality52103491863 remains failed, no necessary ready merge.
+No publication retry after prior automatic approval rejection.
+
+Reviewed cold offline entry reuses the existing active-account generation and
+atomic workspace reader; no new migration/store/dependency. Explicit local
+reopen does not authenticate or construct a transport. SDK expected UUID must
+match the existing device fence; malformed/denied/changing storage fails closed.
+Signout requires online identity confirmation before device reopening; pending
+records are retained. Initial missing/expired credentials allow explicit local
+recovery only on the volunteer's unlocked device. Same-account refresh no longer
+invalidates in-flight verification or unmounts forms. The account-level IndexedDB
+observer hides all account/recovery views when another tab changes the fence.
+
+Review034 resolves SDK-refresh blocking, duplicate initial-event races, stale
+account view exposure, fake fresh timestamps, WebKit worker fixture interception
+and tests reloading before durable save acknowledgment. Local check/build,63unit,
+112Chromium/WebKitproduct(1.4m) and12productionPWA(13.6s) pass on reviewed source.
+Production tests cover expired SDK credentials, repeated offline reloads with
+pending intake/dependent notes, keyboard entry, differing SDK account, Chromium
+axe/nooverflow and360/1280screenshots. Initial failures and fixture corrections
+were resolved before those passes. No localFirefox/LinuxCI/device/AT pass claimed.
+
+Next coherent unit: actual localSupabase production-shell reload/reconnect,
+committed lost response, permissions revoked while offline, offline signout and
+accountB isolation. Initial harness inherited NODE_ENV=development from Vite's
+existing dev server, so it truthfully failed static-readiness acceptance; isolated
+production build subprocess fixes that harness problem. Full realDB run in
+progress; no passing new database result claimed yet. Then contributor guidance,
+load/accessibility/cleancheckout/release/rollback and missing pilot gates remain.
+
+December28 acceptance before first source commit: final check/64unit/build pass.
+All32real localSupabasebrowser groups pass after fixing the actual offline
+signout feedback: SDK local credential removal is verified even when remote
+revocation fails; the UI reports remote revocation unconfirmed. Recovery/SDK
+storage failures still fail visibly. Five new cases and six notes survive three
+cold offline reloads with expired credentials, refresh through realAuth and
+sync exactly once after a committed lost response (12requests/11commands). Exact
+first two envelopes match. Revoked coordinator late intake is rejected and
+retained; offline signout blocks cold reopening, and actual accountB sees noAwork.
+Full112product tests passed earlier; final12affected entry/cache tests pass(7.3s).
+Chromiumaxe and360/1280realDBproduction screenshots inspected,nooverflow. Saved
+events now precede online discovery/setup to reduce phone scrolling. FinalPWA
+rerun covers this order and signout source. No hosted changes or publication.
+
+Final productionPWA12Chromium/WebKit pass(13.1s) after layout/signout source; review034 has no unresolved structural blocker. Commit the complete offline-entry unit now.

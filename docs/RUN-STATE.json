@@ -1,58 +1,29 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-27",
+  "local_date": "2026-12-28",
   "state": "in_progress",
-  "planned_daily_goal": "Durable server-confirmed event closure with explicit device checklist and real database recovery verification",
-  "commit_target": 3,
+  "planned_daily_goal": "Cold offline same-account team workspace recovery with reconnect authority fencing",
+  "commit_target": 5,
   "completed_unit_ids": [
-    "durable-event-close-data",
-    "native-event-close-checklist",
-    "terminal-domain-rejection-recovery",
-    "rendered-real-db-close-and-late-work",
-    "closure-contributor-operations-guide",
-    "static-offline-shell",
-    "natural-two-tab-waiting-update",
-    "storage-protection-controls",
-    "production-pwa-acceptance"
+    "cold-offline-device-entry",
+    "same-account-refresh-fence",
+    "production-offline-expired-credential-regression"
   ],
-  "actual_commit_shas": [
-    "88f52007bdfcbc963f801939482ea7f4d6eabe57",
-    "a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817",
-    "6c86ccb4acd5a35e3de96e865e3874a849f05777"
-  ],
+  "actual_commit_shas": [],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "6c86ccb4acd5a35e3de96e865e3874a849f05777",
+  "last_tested_sha": "9b813e60154e82fb75325b26b3add459f0be8a00",
   "actual_test_results": [
-    "Recovery final source check,59unit and build pass",
-    "Full110Chromium/WebKit product tests pass(28.2s); PWA final10pass(8.6s) on both engines with keyboard focus, static-only cache, offline reload/write/reload, two-tab natural update and initial/upgrade/storage failure recovery",
-    "All30real localSupabase browser groups pass again, including membership/closure lost responses and concurrent claims",
-    "Chromium axe and360/1280Chromium/WebKit offline/storage/waiting screenshots inspected; no overflow",
-    "Existing productionHTTP200revision1507fff mobile intake/claim/offlinenote/online reload persistence pass; no deployment",
-    "Local SQL/RLS/races passed earlier primary run; unchanged server not rerun in recovery",
-    "Current-headLinuxCI/localFirefox/realphones/screenreaders unrun"
+    "Final reviewed source check/64unit/build pass",
+    "Full112Chromium/WebKit product pass (1.4m); final affected12account/cache pass (7.3s)",
+    "ProductionPWA12pass (13.6s), final layout/signout PWA rerun pending",
+    "All32actual localSupabase browser groups pass including real production cold reload,11dependentwrites,credential refresh,lost response,revocation,offline signout and accountB isolation",
+    "Chromiumaxe and360/1280realDBproduction screenshots inspected; no overflow"
   ],
-  "next_action": "Commit reviewed PWA shell/storage/waiting-update feature and actual final verification evidence, then exact-head check/unit/build. Publication remains blocked; no retry.",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "src/pwa",
-    "scripts/offline-shell.ts",
-    "scripts/pwa-test-server.mjs",
-    "tests/pwa.spec.ts",
-    "public",
-    "vite.config.ts",
-    "playwright.pwa.config.ts",
-    "playwright.config.ts",
-    "package.json",
-    ".github/workflows/ci.yml",
-    "src/demo/DemoApp.tsx",
-    "src/team/TeamApp.tsx",
-    "src/style.css",
-    "index.html"
-  ],
+  "next_action": "Commit cold-entry source/tests and review; commit verified realDB production acceptance and volunteer/contributor guidance; then reproducible envelope/release evidence.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-27T13:52:23.688772+00:00",
+  "updated_at": "2026-12-28T14:54:43.221808+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -70,7 +41,7 @@
   },
   "ci": {
     "tested_sha": null,
-    "result": "No current-headLinuxCI because publication remains blocked; prior integrated main569853b CI51732847661success remains historical evidence."
+    "result": "No current-headLinuxCI because public publication remains blocked; local finalsource checks/browser evidence recorded separately."
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
@@ -79,31 +50,36 @@
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified",
-    "last_verified_at": "2026-12-26T20:09:39.135037+00:00",
+    "last_verified_at": "2026-12-27T13:55:14.050928+00:00",
     "this_run_deployed": false,
     "verified_revision": "1507fff"
   },
-  "delivery_notes": "December27 retained random target3, primary3commits plus1coherent PWA recovery commit pending. Prior5commits preserved, not recounted. No publication retry, deployment, quota failure, newautomation, dependency or hostedmutation. V1 incomplete January5 at risk; cold offline team reentry remains a concrete gap.",
+  "delivery_notes": "December27 target3 retained; primary3commits88f5200/a3aab2d/6c86ccb plus1meaningful recoverycommit9b813e6; actual4withoutpadding. Nine total unpublished commits above main569853b, prior5not recounted. Staticofflineapp/storageprotection/naturalwaitingupdate verified; no publicationretry/deployment/quota/newautomation/dependency/hostedmutation. V1incompleteJanuary5atrisk; cold offline team reentry remains mandatory.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-26",
-    "commit_target": 2,
+    "local_date": "2026-12-27",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "14fe61fbac24e3b681d07833d8229a8282543bd9",
-      "bd851d498d24e4e89d99e0dbc2d92d19481b1ee5",
-      "76f6063cb85d1f16e9c8199e6aea0f6f915911d9"
+      "88f52007bdfcbc963f801939482ea7f4d6eabe57",
+      "a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817",
+      "6c86ccb4acd5a35e3de96e865e3874a849f05777",
+      "9b813e60154e82fb75325b26b3add459f0be8a00"
     ],
-    "planned_daily_goal": "Durable exact-account member controls, explicit stale-request review and versioned device repair summaries",
+    "planned_daily_goal": "Durable server-confirmed event closure with explicit device checklist and real database recovery verification",
     "completed_unit_ids": [
-      "exact-account-member-controls",
-      "atomic-reviewed-membership-recovery",
-      "rendered-real-db-membership-retry-review",
-      "ords03-device-summary",
-      "rendered-real-db-summary-verification"
+      "durable-event-close-data",
+      "native-event-close-checklist",
+      "terminal-domain-rejection-recovery",
+      "rendered-real-db-close-and-late-work",
+      "closure-contributor-operations-guide",
+      "static-offline-shell",
+      "natural-two-tab-waiting-update",
+      "storage-protection-controls",
+      "production-pwa-acceptance"
     ]
   },
   "post_merge_ci": {

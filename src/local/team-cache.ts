@@ -81,6 +81,41 @@ export async function activateTeamAccount(
   });
 }
 
+// A reload can reopen this device's last active account, never create authority
+// from an SDK cache. Signing out or switching accounts invalidates this fence.
+export async function readActiveTeamAccount() {
+  const session = (await teamCache.control.get("active"))?.session;
+  return session
+    ? z.object({ accountId: z.uuid(), generation: z.uuid() }).parse(session)
+    : null;
+}
+
+export async function retainTeamAccount(accountId: string) {
+  z.uuid().parse(accountId);
+  await teamCache.transaction("rw", teamCache.control, async () => {
+    const current = await readActiveTeamAccount();
+    if (current && current.accountId !== accountId)
+      await teamCache.control.put({ id: "active", session: null });
+  });
+}
+
+export async function listCachedTeamEvents(session: Session) {
+  return teamCache.transaction(
+    "r",
+    teamCache.control,
+    teamCache.events,
+    async () => {
+      await requireActive(session);
+      return (
+        await teamCache.events
+          .where("accountId")
+          .equals(session.accountId)
+          .toArray()
+      ).map((row) => parseTeamBootstrap(row.snapshot, row.eventId).event);
+    },
+  );
+}
+
 export async function requireActive(session: Session) {
   const current = (await teamCache.control.get("active"))?.session;
   if (

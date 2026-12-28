@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { createTeamAuth } from "../api/team-auth";
 import { TeamRequestError } from "../api/team-transport";
 import { exportTeamRecovery } from "../local/team-recovery";
-import type { Session } from "../local/team-cache";
+import { requireActive, type Session } from "../local/team-cache";
+import { liveQuery } from "dexie";
 
 import { TeamWorkspace } from "./TeamWorkspace";
 
@@ -15,7 +16,11 @@ export function TeamApp({
   owner: Owner | null;
   initialError?: string;
 }) {
-  const [session, setSession] = useState<Session | null>(null);
+  const [connection, setConnection] = useState<{
+    session: Session;
+    kind: "confirmed" | "saved";
+  } | null>(null);
+  const session = connection?.session ?? null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(initialError);
   const [review, setReview] = useState<number | null>(null);
@@ -23,12 +28,30 @@ export function TeamApp({
   const reviewHeading = useRef<HTMLHeadingElement>(null);
   const logoutButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const subscription = owner?.auth.onAuthStateChange(() => {
-      setSession(null);
-      setReview(null);
+    const subscription = owner?.auth.onAuthStateChange((event, identity) => {
+      // Token refresh and delayed initial recovery must not unmount saved forms.
+      setConnection((current) =>
+        event === "SIGNED_OUT" ||
+        (identity && current && identity.user.id !== current.session.accountId)
+          ? null
+          : current,
+      );
     });
     return () => subscription?.data.subscription.unsubscribe();
   }, [owner]);
+  useEffect(() => {
+    if (!session) return;
+    const subscription = liveQuery(() => requireActive(session)).subscribe({
+      error: () => {
+        setError(
+          "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+        );
+        setConnection(null);
+        setReview(null);
+      },
+    });
+    return () => subscription.unsubscribe();
+  }, [session]);
   useEffect(() => {
     if (review !== null) reviewHeading.current?.focus();
     else logoutButton.current?.focus();
@@ -70,12 +93,18 @@ export function TeamApp({
         </p>
         <section className="detail" aria-labelledby="connection-heading">
           <h2 id="connection-heading">
-            {session ? "Account confirmed" : "Team connection"}
+            {session
+              ? connection?.kind === "saved"
+                ? "Saved device work"
+                : "Account confirmed"
+              : "Team connection"}
           </h2>
           <p className="notice">
             {session
-              ? "Identity confirmed online. Download an event below. Its visible tab syncs on reconnect; you can also sync manually."
-              : "Sign in online to confirm your identity. Signing out keeps this device’s team work for the same account."}
+              ? connection?.kind === "saved"
+                ? "Opened from this device. Identity and membership are not confirmed online. Saved work stays provisional; every sync verifies this same account and current server permissions."
+                : "Identity confirmed online. Download an event below. Its visible tab syncs on reconnect; you can also sync manually."
+              : "Sign in online to confirm your identity, or explicitly reopen this device’s saved account while offline. Use this only on your own unlocked device. Signing out requires online sign-in before local work can reopen."}
           </p>
           {!owner ? (
             <p role="status">
@@ -164,11 +193,13 @@ export function TeamApp({
                       disabled={busy}
                       onClick={() =>
                         void run(async () => {
-                          setSession(null);
+                          setConnection(null);
                           setReview(null);
-                          await owner.signOut();
+                          const result = await owner.signOut();
                           setMessage(
-                            "Signed out on this browser. Team work remains on this device for the same account.",
+                            result.revocationPending
+                              ? "Signed out on this browser. Remote session revocation could not be confirmed. Team work remains on this device; sign in online with the same account to continue."
+                              : "Signed out on this browser. Team work remains on this device for the same account.",
                           );
                         })
                       }
@@ -197,11 +228,25 @@ export function TeamApp({
                 onClick={() =>
                   void run(async () => {
                     const connected = await owner.connect();
-                    setSession(connected.session);
+                    setConnection({
+                      session: connected.session,
+                      kind: "confirmed",
+                    });
                   })
                 }
               >
                 Confirm existing sign-in
+              </button>
+              <button
+                disabled={busy}
+                onClick={() =>
+                  void run(async () => {
+                    const saved = await owner.openSavedWork();
+                    setConnection({ session: saved, kind: "saved" });
+                  })
+                }
+              >
+                Open saved team work on this device
               </button>
             </div>
           )}

@@ -323,3 +323,160 @@ test("storage protection denial and failure are honest and preserve form text", 
     page.getByRole("button", { name: "Request storage protection" }),
   ).toBeEnabled();
 });
+
+test("production team shell reopens saved work across cold offline reloads and fences a different account", async ({
+  page,
+  context,
+  browserName,
+}, testInfo) => {
+  test.setTimeout(60000);
+  const accountId = "10000000-0000-4000-8000-000000000001";
+  const eventId = "20000000-0000-4000-8000-000000000002";
+  await page.goto("/demo");
+  await openDevice(page);
+  await page.evaluate((accountId) => {
+    const token = `${btoa(JSON.stringify({ alg: "HS256" }))}.${btoa(JSON.stringify({ sub: accountId, exp: Math.floor(Date.now() / 1000) + 3600 }))}.synthetic`;
+    localStorage.setItem(
+      "repairrelay-auth:127.0.0.1:4175",
+      JSON.stringify({
+        access_token: token,
+        refresh_token: "synthetic",
+        token_type: "bearer",
+        expires_in: 3600,
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: { id: accountId, aud: "authenticated", role: "authenticated" },
+      }),
+    );
+  }, accountId);
+  let userRequests = 0,
+    mutations = 0;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/auth/v1/user")) userRequests++;
+    if (request.url().includes("/rpc/apply_repair_command")) mutations++;
+  });
+  await page.goto("/events");
+  await page
+    .getByRole("button", { name: "Open saved team work on this device" })
+    .click();
+  await expect(page.getByRole("alert")).toContainText("authentication");
+  await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  await page.getByLabel("Event ID", { exact: true }).fill(eventId);
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Saved repair bench", exact: true }),
+  ).toBeVisible();
+  // Expired credentials must not make locally acknowledged work inaccessible.
+  await page.evaluate(() => {
+    const key = "repairrelay-auth:127.0.0.1:4175";
+    const cached = JSON.parse(localStorage.getItem(key)!);
+    cached.expires_at = Math.floor(Date.now() / 1000) - 120;
+    localStorage.setItem(key, JSON.stringify(cached));
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await page
+    .getByRole("button", { name: "Open saved team work on this device" })
+    .focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Saved device work", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Identity and membership are not confirmed online.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  const initialRequests = userRequests;
+  await page
+    .getByRole("button", {
+      name: "Open saved event Saved repair bench",
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByText("Loaded from device storage", { exact: false }),
+  ).toBeVisible();
+  expect(userRequests).toBe(initialRequests);
+  await page.getByLabel("Item category", { exact: true }).fill("Radio");
+  await page
+    .getByLabel("Fault description", { exact: true })
+    .fill("Cold offline dial");
+  await page.getByRole("button", { name: "Save provisional intake" }).click();
+  await page
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  const draft = page
+    .getByRole("listitem")
+    .filter({ has: page.getByText("Cold offline dial", { exact: true }) });
+  await draft
+    .getByLabel("Handoff note", { exact: true })
+    .fill("Preserve after cold reload");
+  await draft.getByRole("button", { name: "Save pending note" }).click();
+  await expect(draft.getByRole("status")).toHaveText(
+    "Saved on this device. Awaiting server confirmation.",
+  );
+  await expect(
+    page.getByText("Preserve after cold reload", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("2 queued changes on this device", { exact: false }),
+  ).toBeVisible();
+  await page.reload();
+  await page
+    .getByRole("button", { name: "Open saved team work on this device" })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "Open saved event Saved repair bench",
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByText("2 queued changes on this device", { exact: false }),
+  ).toBeVisible();
+  await page
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  await expect(
+    page.getByText("Preserve after cold reload", { exact: true }),
+  ).toBeVisible();
+  expect(mutations).toBe(0);
+  if (browserName === "chromium")
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: testInfo.outputPath(`cold-team-${width}.png`),
+      fullPage: true,
+    });
+  }
+  // Simulate another cached SDK account on the next visit. It must invalidate A.
+  await page.evaluate(() => {
+    const key = "repairrelay-auth:127.0.0.1:4175";
+    const cached = JSON.parse(localStorage.getItem(key)!);
+    cached.user.id = "30000000-0000-4000-8000-000000000003";
+    cached.expires_at = Math.floor(Date.now() / 1000) + 3600;
+    localStorage.setItem(key, JSON.stringify(cached));
+  });
+  await page.reload();
+  await page
+    .getByRole("button", { name: "Open saved team work on this device" })
+    .click();
+  await expect(page.getByRole("alert")).toContainText("authentication");
+  await expect(
+    page.getByText("Cold offline dial", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", {
+      name: "Open saved event Saved repair bench",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+});
