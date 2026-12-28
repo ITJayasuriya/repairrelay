@@ -1,3 +1,4 @@
+import { measureEventEnvelope } from "./measure-event-envelope.mjs";
 import { verifyOfflineWorkspace } from "./test-workspace-offline.mjs";
 import { verifyRepairSummary } from "./test-repair-summary.mjs";
 import { verifyWorkspaceClosure } from "./test-workspace-closure.mjs";
@@ -58,12 +59,16 @@ const token = (actor, exp = Math.floor(Date.now() / 1000) + 600) => {
   const body = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: actor, role: "authenticated", aud: "authenticated", exp })}`;
   return `${body}.${createHmac("sha256", secret).update(body).digest("base64url")}`;
 };
-const actors = [randomUUID(), randomUUID(), randomUUID()];
+const measureEnvelope = process.env.REPAIRRELAY_MEASURE_ENVELOPE === "1";
+const actors = Array.from({ length: measureEnvelope ? 10 : 3 }, () =>
+  randomUUID(),
+);
 const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
 const discoveryEvent = randomUUID();
 const closureEvent = randomUUID();
 const offlineEvent = randomUUID();
+const envelopeEvent = randomUUID();
 const senderEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
@@ -941,6 +946,16 @@ try {
     0,
   );
   await otherTab.close();
+  if (measureEnvelope)
+    await measureEventEnvelope(
+      pages[0],
+      browser,
+      local,
+      actors,
+      token,
+      envelopeEvent,
+      sql,
+    );
   console.log(
     "PASS: rendered workspace downloads real event and provisional work; offline/unauthorized reads and cross-tab invalidation hide stale authority without deleting recovery data",
   );
@@ -951,6 +966,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }

@@ -10,23 +10,29 @@
     "production-offline-expired-credential-regression",
     "realDB-production-cold-reload-reconnect",
     "realDB-offline-revocation-signout-isolation",
-    "offline-contributor-guide"
+    "offline-contributor-guide",
+    "measured-event-envelope-storage-and-sync"
   ],
-  "actual_commit_shas": ["11fb4542349878a7dcd456bbc0b9982d9e6f7f71"],
+  "actual_commit_shas": [
+    "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
+    "dce5d7dbbd7e6eed5049d5842294dc19f40c612d"
+  ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
+  "last_tested_sha": "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
   "actual_test_results": [
     "Final reviewed source check/64unit/build pass",
     "Full112Chromium/WebKit product pass (1.4m); final affected12account/cache pass (7.3s)",
     "Final12productionPWA Chromium/WebKit pass(13.1s), expired credentials/two cold reloads/different account/worker/storage failures",
     "All32actual localSupabase browser groups pass including real production cold reload,11dependentwrites,credential refresh,lost response,revocation,offline signout and accountB isolation",
-    "Chromiumaxe and360/1280realDBproduction screenshots inspected; no overflow"
+    "Chromiumaxe and360/1280realDBproduction screenshots inspected; no overflow",
+    "Optional envelope run passes all32realDB groups plus actual500cases/5000notes:5cachedreads max20.3ms,100localsaves p9515ms,100foregroundcommands9575.1ms,10actors/100RPC275.5ms; raw report revisiondce5d7d sourceclean",
+    "npm audit December28zero vulnerabilities"
   ],
-  "next_action": "Commit verified realDB production recovery harness and operating guide; assess whole-project release and event-envelope performance gaps next.",
+  "next_action": "Commit reproducible envelope evidence; implement mandatory team assignment/status filters and bounded ticket pages without changing command/storage authority.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-28T14:57:14.726679+00:00",
+  "updated_at": "2026-12-28T15:00:58.385321+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

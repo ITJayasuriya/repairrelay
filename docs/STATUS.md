@@ -1550,3 +1550,14 @@ that team sync/PWA/closure/export were absent; they remain local and unpublished
 No source change after tested firstcommit; check/build follow the integration
 commit. Daily target5 retained, actual1sofar; no padding. Next independent work is
 release evidence, especially the unmeasured500case/5000note operating envelope.
+
+December28 secondcommit dce5d7dbbd7e6eed5049d5842294dc19f40c612d records realDB
+production recovery acceptance and contributor operation. Optional measured run
+passes all32actualDBbrowser groups plus the500case/5000note envelope:5cached
+reads max20.3ms,100local saves p9515ms,100foreground commands9575.1ms,tenactual
+localAuthactors/100concurrentRPCs275.5ms. Integrity asserts cursor200/200receipts/
+5200notes; raw environment/revision/samples committed separately. API-only lab,
+not React/phone/WAN/fieldWebVitals evidence. npm audit reports zero advisories.
+No dependency/schema/hosted changes. The audit identifies missing mandatory team
+assignment/status filters and unbounded confirmed-ticket rendering. Next fix
+that queue presentation before UI-scale verification. Daily target5,actual2sofar.
