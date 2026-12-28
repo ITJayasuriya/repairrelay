@@ -1,6 +1,6 @@
 # Implemented architecture
 
-Reviewed 8 December 2026. This describes running code; IMPLEMENTATION.md remains
+Reviewed 28 December 2026. This describes running code; IMPLEMENTATION.md remains
 the full v1 contract. Team entry is available in source, while the deployed demo
 may run an earlier revision: use STATUS.md and its deployment evidence.
 
@@ -30,7 +30,12 @@ Requests are bounded and do not expose response bodies as user diagnostics.
 `local/team-cache.ts` owns a separate Dexie database, account/event compound keys
 and a persisted account generation. Every guarded read/write rejects stale handles,
 including A→B→A switches. Identity changes invalidate authority while retaining
-records. This is stale-client protection, not encryption or server authorization.
+records. Same-account initial recovery/refresh retains its generation; explicit
+signout clears it before SDK revocation. Deliberate saved-work entry can read this
+existing fence and downloaded events without a live token, but cannot activate a
+new account or construct a transport. The SDK's cached expected UUID is checked
+before/after the read to reject identity changes. This is unlocked-device local
+access, not authentication, encryption or server authorization.
 
 `api/team-contract.ts` validates bootstrap/feed identities, versions, outcomes and
 contiguous cursor order. Feed application stores the entire snapshot and cursor
@@ -40,8 +45,23 @@ dependencies; confirmed ticket numbers and owners remain server fields.
 `team-delivery.ts` freezes envelopes before sending and retains receipts. The
 bounded foreground sender pulls through a returned receipt sequence before
 acknowledgment; storing receipt/removing command/releasing dependency is atomic.
-There is no Background Sync requirement or polling loop. Two-tab leasing and
-reconnect scheduling are unfinished. Team event screens/sending are not yet wired.
+There is no Background Sync requirement or polling loop. An expiring local lease
+and account generation fence competing tabs; server idempotency remains the final
+safety net. A bounded foreground retry scheduler uses online/visibility hints and
+manual retry, pauses terminal/auth/permission failures and retains frozen intent.
+TeamWorkspace wires downloaded/saved events, provisional intake, notes, online
+claims, coordinator assignment, progress/outcomes and explicit conflict review.
+Resolution retains original intent/history and dependent notes atomically.
+
+Organiser setup, exact-account membership edits and event closure persist their
+versioned request before sending. Lost responses retry original bytes after
+reload. Stale/closed requests require explicit review/retirement; receipt and
+full confirmed snapshot commit together. Event closure reserves device writes
+and requires the other-device checklist. ORDS0.3 CSV plus manifest come from an
+atomic confirmed snapshot, exclude provisional work and require privacy/mapping
+review. The static-only production worker never caches auth/API traffic or forces
+activation; all old tabs must close for a waiting update. See team-offline.md,
+team-members.md, event-closure.md and export-mapping.md for operating boundaries.
 
 `team-recovery.ts` reads only the active account in one transaction. Logout offers
 cancel and manual recovery download, then invalidates senders without deleting
@@ -66,6 +86,8 @@ Linux CI additionally requires Firefox, SQL assertions/races and real local-DB
 browser groups. See testing.md for commands. An intercepted Auth test is not
 Google consent evidence. Screenshots/axe are not device/screen-reader validation.
 
-No PWA shell/update protocol, ORDS mapping, complete team workflow/conflict UI,
-hosted migration evidence, measured event-size performance or stable v1 release
-is claimed. See reviews/2026-12-08.md for the weekly audit and remaining gates.
+The local source has the workflows above, but their publication, current-head
+Linux CI and deployment remain blocked. Hosted migration/Google consent evidence,
+measured event-size performance, real-device/assistive-technology trials, clean
+checkout, pilot evidence and stable v1 release remain open. See STATUS.md for
+current evidence; reviews/2026-12-08.md is historical and not a current scope list.

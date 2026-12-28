@@ -149,5 +149,16 @@ localFirefox/current-headLinuxCI, real-device or assistive-technology pass claim
 for exact acceptance/failure cases and the cache/update boundary. The default
 product suite continues using Vite development responses and excludes this file,
 so its mocked network cases never acquire a production worker. Fixtures bind
-localhost only, disable connected services, and use temporary build directories.
+localhost only, use a synthetic localhost API without connected credentials,
+and use temporary build directories.
 CI runs both suites; no current-head Linux run is claimed while publication is blocked.
+
+## Cold offline team entry (28 December)
+
+See [offline team work](team-offline.md) for the actual production/localDB journey,
+fixture cleanup and failure boundaries. Final source check/64unit/build pass;
+112Chromium/WebKit product cases pass, followed by12affected entry/cache cases;
+12productionPWA cases pass after the final layout/signout change. All32real
+localSupabasebrowser groups pass including the production-shell11-command cold
+reload/expired-credential/lost-response/revocation/offline-signout journey.
+No hosted mutation or current-headLinuxCI/localFirefox/device/AT pass claimed.

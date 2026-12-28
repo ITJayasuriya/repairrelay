@@ -7,23 +7,26 @@
   "completed_unit_ids": [
     "cold-offline-device-entry",
     "same-account-refresh-fence",
-    "production-offline-expired-credential-regression"
+    "production-offline-expired-credential-regression",
+    "realDB-production-cold-reload-reconnect",
+    "realDB-offline-revocation-signout-isolation",
+    "offline-contributor-guide"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["11fb4542349878a7dcd456bbc0b9982d9e6f7f71"],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "9b813e60154e82fb75325b26b3add459f0be8a00",
+  "last_tested_sha": "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
   "actual_test_results": [
     "Final reviewed source check/64unit/build pass",
     "Full112Chromium/WebKit product pass (1.4m); final affected12account/cache pass (7.3s)",
-    "ProductionPWA12pass (13.6s), final layout/signout PWA rerun pending",
+    "Final12productionPWA Chromium/WebKit pass(13.1s), expired credentials/two cold reloads/different account/worker/storage failures",
     "All32actual localSupabase browser groups pass including real production cold reload,11dependentwrites,credential refresh,lost response,revocation,offline signout and accountB isolation",
     "Chromiumaxe and360/1280realDBproduction screenshots inspected; no overflow"
   ],
-  "next_action": "Commit cold-entry source/tests and review; commit verified realDB production acceptance and volunteer/contributor guidance; then reproducible envelope/release evidence.",
+  "next_action": "Commit verified realDB production recovery harness and operating guide; assess whole-project release and event-envelope performance gaps next.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-28T14:54:43.221808+00:00",
+  "updated_at": "2026-12-28T14:57:14.726679+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

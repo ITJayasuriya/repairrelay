@@ -11,10 +11,12 @@ clearing can still remove local work. Installation is not a backup.
 
 The local demo remains independent of Supabase. Team identity must be confirmed
 online and an event downloaded before offline work. The shell contains no event
-snapshot and never grants membership or ownership. Reopening the team entry
-still requires online identity confirmation with the current implementation;
-the offline shell does not add offline authentication. Keep the confirmed team
-session open for offline event work. Manual/foreground sync needs no Background
+snapshot and never grants membership or ownership. After downloading an event,
+**Open saved team work on this device** explicitly reopens the last active account
+without waiting for expired credential refresh. This is local access on your own
+unlocked device, not offline authentication. Signing out fences local access until
+online sign-in; another account cannot reopen the previous account's work. Follow
+[offline team work](team-offline.md). Manual/foreground sync needs no Background
 Sync or realtime subscription.
 
 ## Storage controls
@@ -58,14 +60,15 @@ not from user requests. Auth/session/event payloads never enter the shell cache.
 ## Contributor verification and rollback
 
 Run `npm run test:pwa:local` on this Mac (Chromium/WebKit); `npm run test:pwa`
-also requires Linux Firefox. It builds two disposable, secret-free production
-fixtures, with distinct synthetic HTML metadata, in OS temporary directories.
+also requires Linux Firefox. It builds two disposable production
+fixtures with a localhost-only synthetic public API configuration, with distinct synthetic HTML metadata, in OS temporary directories.
 A localhost-only test server switches fixtures or rejects an install asset.
 Production code contains no test endpoint or synthetic revision. Test-server
 responses disable HTTP caching; the product cache itself is exercised.
 
 The suite verifies offline reload/new local writes/reload persistence, uncached
-auth/API/mutation traffic, cached team chunk loading, two-tab waiting behavior,
+auth/API/mutation traffic, cached team chunk loading and explicit same-account
+cold offline reopening with expired credentials, two-tab waiting behavior,
 retained unsaved forms, preserved committed tickets across natural activation,
 old-cache cleanup, failed initial/upgrade installation, storage-denial/failure,
 Chromium axe and mobile/desktop screenshots. Existing unit/database/product

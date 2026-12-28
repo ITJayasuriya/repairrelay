@@ -1,3 +1,4 @@
+import { verifyOfflineWorkspace } from "./test-workspace-offline.mjs";
 import { verifyRepairSummary } from "./test-repair-summary.mjs";
 import { verifyWorkspaceClosure } from "./test-workspace-closure.mjs";
 import assert from "node:assert/strict";
@@ -62,6 +63,7 @@ const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
 const discoveryEvent = randomUUID();
 const closureEvent = randomUUID();
+const offlineEvent = randomUUID();
 const senderEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
@@ -903,6 +905,15 @@ try {
     .getByRole("button", { name: "Download event", exact: true })
     .click();
   await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  await verifyOfflineWorkspace(
+    browser,
+    local,
+    actors,
+    authPassword,
+    offlineEvent,
+    rpc,
+    sql,
+  );
   const otherTab = await contexts[0].newPage();
   await otherTab.goto(
     `http://127.0.0.1:${server.httpServer.address().port}/demo`,
@@ -911,13 +922,14 @@ try {
     const { activateTeamAccount } = await import("/src/local/team-cache.ts");
     await activateTeamAccount(null);
   });
-  // Both organiser setup and workspace invalidate; verify each authority boundary.
-  for (const message of [
-    "Account or device storage changed. Confirm your sign-in again. Saved work is retained.",
-    "Account or device storage changed. Confirm your sign-in again. Work is retained.",
-  ]) {
-    await pages[0].getByRole("alert").filter({ hasText: message }).waitFor();
-  }
+  // The entry fence now unmounts all account views, including recovery controls.
+  await pages[0]
+    .getByRole("alert")
+    .filter({
+      hasText:
+        "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+    })
+    .waitFor();
   assert.equal(
     await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
     0,
@@ -939,6 +951,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }

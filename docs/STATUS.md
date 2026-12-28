@@ -1539,3 +1539,14 @@ events now precede online discovery/setup to reduce phone scrolling. FinalPWA
 rerun covers this order and signout source. No hosted changes or publication.
 
 Final productionPWA12Chromium/WebKit pass(13.1s) after layout/signout source; review034 has no unresolved structural blocker. Commit the complete offline-entry unit now.
+
+December28 first commit11fb4542349878a7dcd456bbc0b9982d9e6f7f71 records the
+reviewed source, unit/cache/productionPWA regressions and checkpoint. FinalPWA12
+pass(13.1s); Chromium/WebKit360/1280cold-entry screenshots inspected. Second unit
+adds the real production/localDB regression harness, isolated production build,
+random fixture cleanup, whole-account cross-tab invalidation assertion and
+volunteer/contributor guide. Updated README/architecture correct stale statements
+that team sync/PWA/closure/export were absent; they remain local and unpublished.
+No source change after tested firstcommit; check/build follow the integration
+commit. Daily target5 retained, actual1sofar; no padding. Next independent work is
+release evidence, especially the unmeasured500case/5000note operating envelope.
