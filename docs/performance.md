@@ -43,5 +43,7 @@ are reported, not brittle CI assertions. Integrity assertions are mandatory.
 
 Remaining performance gates: rendered500case queue with filters/paging, actual
 input-to-save acknowledgment, real Android/iOS hardware, constrained WAN/CPU,
-production boot and repeat-run distributions. The team queue currently renders
-all tickets and needs bounded presentation before treating this as UI evidence.
+production boot and repeat-run distributions. The local team queue now renders ten tickets at a time with confirmed assignment/
+status filters. A500case/5000note browser fixture asserts fewer than1200DOMnodes
+in that region and preserves pending authority/form text. This is a DOM bound,
+not a wall-clock rendering measurement; the UI timing gates above remain open.

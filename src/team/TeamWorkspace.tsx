@@ -11,7 +11,7 @@ import { queueTeamIntent, readTeamWorkspace } from "../local/team-outbox";
 
 import { TeamConflictError } from "../local/team-delivery";
 import { TeamConflictReview } from "./TeamConflictReview";
-import { TeamCaseActions } from "./TeamCaseActions";
+import { TeamTickets } from "./TeamTickets";
 import { TeamDraftForm } from "./TeamDraftForm";
 import { syncTeamEvent } from "../sync/team-sync";
 
@@ -295,59 +295,17 @@ export function TeamWorkspace({
             eventId={opened}
             disabled={busy}
           />
-          <h3>Confirmed tickets</h3>
-          {workspace.snapshot.cases.length === 0 ? (
-            <p>No confirmed tickets yet.</p>
-          ) : (
-            <ul className="team-tickets">
-              {workspace.snapshot.cases.map((repair) => (
-                <li key={repair.id}>
-                  <h4>
-                    Ticket {repair.ticket_no} · {repair.category}
-                  </h4>
-                  <p>{repair.fault}</p>
-                  <p className="handoff">
-                    {repair.status} · Confirmed owner:{" "}
-                    {repair.assigned_to ? (
-                      <bdi>{repair.assigned_to}</bdi>
-                    ) : (
-                      "Unassigned"
-                    )}
-                  </p>
-                  {workspace.snapshot.event.status === "open" && (
-                    <TeamCaseActions
-                      session={session}
-                      eventId={opened}
-                      repair={repair}
-                      role={workspace.snapshot.role}
-                      pending={workspace.pending.some(
-                        (c) => c.intent.caseId === repair.id,
-                      )}
-                      disabled={busy}
-                      claim={async () => {
-                        await retry.request(() => sync(repair.id));
-                      }}
-                    />
-                  )}
-                  {workspace.snapshot.event.status === "open" &&
-                    (workspace.snapshot.role !== "repairer" ||
-                      repair.assigned_to === session.accountId) && (
-                      <TeamDraftForm
-                        session={session}
-                        eventId={opened}
-                        caseId={repair.id}
-                        disabled={busy}
-                      />
-                    )}
-                  {workspace.snapshot.notes
-                    .filter((note) => note.case_id === repair.id)
-                    .map((note) => (
-                      <p key={note.id}>{note.body}</p>
-                    ))}
-                </li>
-              ))}
-            </ul>
-          )}
+          <TeamTickets
+            key={`tickets-${opened}`}
+            session={session}
+            eventId={opened}
+            snapshot={workspace.snapshot}
+            pending={workspace.pending}
+            disabled={busy}
+            claim={async (caseId) => {
+              await retry.request(() => sync(caseId));
+            }}
+          />
           {workspace.pending.length > 0 && (
             <details>
               <summary>Review device work awaiting confirmation</summary>

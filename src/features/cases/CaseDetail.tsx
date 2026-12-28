@@ -1,13 +1,11 @@
 import { useState, type SubmitEvent } from "react";
-import { outcomes, type CaseAction, type RepairCase } from "../../domain/case";
+import {
+  outcomes,
+  statusLabels,
+  type CaseAction,
+  type RepairCase,
+} from "../../domain/case";
 
-export const statusLabels = {
-  queued: "Queued",
-  "in-progress": "In progress",
-  "waiting-for-part": "Waiting for part",
-  completed: "Completed",
-  unrepairable: "Unrepairable",
-};
 export const outcomeLabels = {
   repaired: "Repaired",
   repairable: "Repairable — more work needed",

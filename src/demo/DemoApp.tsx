@@ -4,14 +4,14 @@ import { readDemoSummary } from "../local/repair-summary";
 import { DemoSync } from "../features/sync/DemoSync";
 import { BackupRestore } from "../features/recovery/BackupRestore";
 import { useEffect, useState } from "react";
-import { type CaseAction, type RepairCase } from "../domain/case";
+import { statusLabels, type CaseAction, type RepairCase } from "../domain/case";
 import {
   exportDemoBackup,
   saveDemoCommand,
   watchDemoCases,
 } from "../local/demo-store";
 import { Intake } from "../features/cases/Intake";
-import { CaseDetail, statusLabels } from "../features/cases/CaseDetail";
+import { CaseDetail } from "../features/cases/CaseDetail";
 
 export function DemoApp() {
   const [items, setItems] = useState<RepairCase[]>([]);

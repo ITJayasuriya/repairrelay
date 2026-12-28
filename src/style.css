@@ -500,3 +500,15 @@ footer {
   min-height: 2.75rem;
   align-content: center;
 }
+
+.queue-filters {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #d5d0c3;
+}
+.queue-filters legend {
+  font-weight: 600;
+}

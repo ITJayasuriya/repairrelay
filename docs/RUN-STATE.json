@@ -11,11 +11,14 @@
     "realDB-production-cold-reload-reconnect",
     "realDB-offline-revocation-signout-isolation",
     "offline-contributor-guide",
-    "measured-event-envelope-storage-and-sync"
+    "measured-event-envelope-storage-and-sync",
+    "confirmed-team-assignment-status-filtering",
+    "bounded-ticket-pages-and-form-text-protection"
   ],
   "actual_commit_shas": [
     "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
-    "dce5d7dbbd7e6eed5049d5842294dc19f40c612d"
+    "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
+    "465a9e364ea262aa7a5923a3d4b86cff6567e0f7"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
@@ -27,12 +30,14 @@
     "All32actual localSupabase browser groups pass including real production cold reload,11dependentwrites,credential refresh,lost response,revocation,offline signout and accountB isolation",
     "Chromiumaxe and360/1280realDBproduction screenshots inspected; no overflow",
     "Optional envelope run passes all32realDB groups plus actual500cases/5000notes:5cachedreads max20.3ms,100localsaves p9515ms,100foregroundcommands9575.1ms,10actors/100RPC275.5ms; raw report revisiondce5d7d sourceclean",
-    "npm audit December28zero vulnerabilities"
+    "npm audit December28zero vulnerabilities",
+    "Queue source check/64unit/build pass;112legacy product cases pass;2new500case/5000note view cases pass after correcting test CJS import/primary-key assumptions; all32realDBbrowser groups pass again",
+    "500case region renders10tickets/<1200DOMnodes; confirmed ownership preserved during pending reassignment; native unsaved-text cancel, empty/shrink, keyboard,Chromiumaxe and16px controls/nooverflow360/1280 pass"
   ],
-  "next_action": "Commit reproducible envelope evidence; implement mandatory team assignment/status filters and bounded ticket pages without changing command/storage authority.",
+  "next_action": "Commit reviewed confirmed-queue filters/paging. Create isolated detached clean checkout and verify npmci/check/unit/build/full product/PWA/SQL; record weekly release audit and live production revision without publishing.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-28T15:00:58.385321+00:00",
+  "updated_at": "2026-12-28T15:09:33.846349+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

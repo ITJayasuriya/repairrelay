@@ -1561,3 +1561,20 @@ not React/phone/WAN/fieldWebVitals evidence. npm audit reports zero advisories.
 No dependency/schema/hosted changes. The audit identifies missing mandatory team
 assignment/status filters and unbounded confirmed-ticket rendering. Next fix
 that queue presentation before UI-scale verification. Daily target5,actual2sofar.
+
+December28 thirdcommit465a9e3 records the reproducible event-envelope runner/raw
+lab evidence. Fourthunit closes a mandatory queue gap: confirmed assignment/status
+filters and10ticket pages, extracted without changing permissions or optimistic
+fields. Pending reassignment keeps the old confirmed owner in matching filters;
+saved notes survive views. Native confirmation prevents silently dropping text
+still in ticket forms when changing filters/pages. No new draft store/callback
+chain. Shared status labels avoid divergence; TeamWorkspace shrinks410->368lines.
+
+Review035 finds no unresolved structural blocker. Source check/64unit/build pass;
+112legacy browser cases pass and2new500case/5000note cases pass(2.9s) after fixing
+fixture CJS imports and primary-key-order assumptions. All32realDBbrowser groups
+pass again, including actual production cold-entry/revocation/signout. New region
+renders10tickets/<1200DOMnodes; keyboard/Chromiumaxe/16px native controls and
+360/1280screenshots inspected with nooverflow. This is a DOM bound, not measured
+UI latency. Next coherent release unit is clean checkout and the weekly audit;
+no source publication/deployment or hosted mutation has occurred.
