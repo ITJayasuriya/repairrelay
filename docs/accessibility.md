@@ -1,0 +1,35 @@
+# Accessibility evidence and remaining trials
+
+WCAG2.2AA is the evaluation target, not a certification claim. Current application
+source tested at893028a on28December2026. No real participant or screen-reader
+session is fabricated.
+
+Verified in Chromium/WebKit browser acceptance:
+
+- Ordinary labelled native controls and keyboard entry for demo/team forms;
+  explicit sync/conflict/member/closure review and focus return.
+- New confirmed-ticket queue: native assignment/status selects, ten-ticket pages,
+  result status, keyboard next-page focus, truthful empty/shrink states and native
+  confirmation before clearing text still in ticket forms. Saved work survives
+  filtering; pending assignment does not change the confirmed owner.
+- Cold offline saved-work entry via keyboard, membership/freshness disclaimer,
+  expired credentials, storage/error/revocation recovery and account fencing.
+  -360/1280px screenshots inspected for offline, pending, filtered, waiting-update
+  and failure states. No horizontal overflow in those checks; queue controls
+  compute to16px system text on the phone-size viewport.
+- Chromium axe scans pass in the covered journeys, including the500case/5000note
+  queue fixture and the actual production/localDB cold-entry journey. Axe runs
+  are intentionally Chromium-only due the documented Firefox scanner issue.
+
+These results cover the automated journeys, not every possible data value or
+accessibility criterion. Physical Android/iOS installation, VoiceOver/Safari,
+NVDA/Firefox, actual browser200%/400%zoom, forced colours, reduced motion and
+manual contrast/focus/error-announcement assessment are **not verified** in this
+run. Desktop WebKit is not an iPhone. No assertion of full WCAG conformance or
+screen-reader usefulness follows from screenshots and axe.
+
+Next trial: keyboard-only event walkthrough including filtered tickets and a
+cancelled unsaved-form confirmation; then VoiceOver/Safari and NVDA/Firefox with
+an actual operator. Record browser/device versions, task, observed issue,
+severity and fix/remaining action. Keep untested combinations visible in release
+notes. Do not close these gates because the deadline arrives.

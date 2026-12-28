@@ -51,6 +51,9 @@ safety net. A bounded foreground retry scheduler uses online/visibility hints an
 manual retry, pauses terminal/auth/permission failures and retains frozen intent.
 TeamWorkspace wires downloaded/saved events, provisional intake, notes, online
 claims, coordinator assignment, progress/outcomes and explicit conflict review.
+TeamTickets filters confirmed assignment/status and renders ten tickets per page;
+pending work remains separate, and native confirmation protects form text when
+changing views.
 Resolution retains original intent/history and dependent notes atomically.
 
 Organiser setup, exact-account membership edits and event closure persist their
@@ -88,6 +91,8 @@ Google consent evidence. Screenshots/axe are not device/screen-reader validation
 
 The local source has the workflows above, but their publication, current-head
 Linux CI and deployment remain blocked. Hosted migration/Google consent evidence,
-measured event-size performance, real-device/assistive-technology trials, clean
-checkout, pilot evidence and stable v1 release remain open. See STATUS.md for
-current evidence; reviews/2026-12-08.md is historical and not a current scope list.
+production/phone UI performance, real-device/assistive-technology trials, fresh
+local database setup, actual release rollback, pilot evidence and stable v1
+release remain open. Desktop API envelope measurements and source/dependency
+clean-checkout verification now have separate evidence. See STATUS.md and reviews/2026-12-28.md for current evidence;
+reviews/2026-12-08.md is historical and not a current scope list.

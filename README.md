@@ -32,6 +32,9 @@ Run `npm run check`, `npm test`, `npm run build`, `npm run test:e2e:local`
 (Chromium/WebKit on this Mac) or `npm run test:e2e` (all engines in Linux CI).
 See [verification](docs/testing.md), [status](docs/STATUS.md),
 [implementation](docs/IMPLEMENTATION.md) and [operations](docs/OPERATIONS.md).
+The [clean checkout](docs/clean-checkout.md), [performance](docs/performance.md)
+and [accessibility scope](docs/accessibility.md) record actual local evidence
+and unverified release gates.
 For the owner/member workflow and recovery behavior, read
 [team membership](docs/team-members.md).
 

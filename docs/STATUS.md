@@ -1,13 +1,15 @@
 # Status
 
-Latest — 28 December: cold offline team reopening implemented on build/member-controls.
-Explicit saved account/event entry retains provisional work without waiting for
-expired credential refresh. Same-account refresh keeps forms; account switches
-and signout fence the complete view. Check/build and64unit,112Chromium/WebKit
-product and12productionPWA cases pass. All32realDBbrowser groups pass, including
-production cold reload/reconnect/revocation/offline signout. Daily target5 retained.
-Prior publication rejection remains; no push/PR/current-headLinuxCI/deployment.
-Fullv1 is incomplete and5January remains at risk.
+Latest — 28 December: explicit cold offline team reopening/account fencing,
+clear offline signout, confirmed assignment/status filters and10ticket pages,
+API-scale measurements and clean-checkout release evidence delivered locally.
+Clean893028a: npmci/check/64unit/build,114product/12PWAChromium-WebKit,
+SQL/RLS/6races and32realDBbrowser groups pass. Target5, four commits plus final
+clean-checkout/weekly-audit commit. Prior9unpublished commits preserved.
+Publication remains blocked by the earlier automatic approval rejection; no
+push/PR/current-headLinuxCI/hosted mutation/deployment. Live1507fff verified.
+Fullv1 is incomplete; 5January remains at risk. Read reviews/2026-12-28.md for
+remaining mandatory software, hosted integration, device/AT/rollback/pilot gates.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1578,3 +1580,44 @@ renders10tickets/<1200DOMnodes; keyboard/Chromiumaxe/16px native controls and
 360/1280screenshots inspected with nooverflow. This is a DOM bound, not measured
 UI latency. Next coherent release unit is clean checkout and the weekly audit;
 no source publication/deployment or hosted mutation has occurred.
+
+December28 fourthcommit893028a04747e35e5d7b51755bbb6d1ba2b78c54 closes confirmed
+queue filtering/paging. A detached clean checkout at that exact revision installed
+fresh dependencies without copied.env or reusednode_modules. npmci342packages/7s/
+zeroaudit,check64unit/build pass; full114productChromium/WebKit(41.9s),12production
+PWA(25.3s),SQL/RLS/6racegroups andall32actualDBbrowser groups pass. Checkout stayed
+clean before/after and was removed safely; original work remained intact. Existing
+host browser binaries and disposable DB were reused; this is not new-machine
+Docker or fresh migration verification. No hosted database or credential file used.
+
+Weeklyreview2026-12-28 covers structure/authority/CI/source boundaries and remaining
+release scope. No structural blocker found in today's changes; larger unpublished
+branch still needs full exact-head review/CI before normal integration. Native
+queue guards eliminate callback/draft-store proliferation; largest source514CSS,
+workspace368,tickets171; test runner971 must keep new journeys in separatemodules.
+DesktopAPI measurements do not establish phone/UI/WAN performance. Dedicated
+accessibility report discloses unrunhumanAT/realdevices/zoom/forcedcolors/reducedmotion.
+
+Remaining software gaps are explicit rather than silently dropped: reliable
+persisted last-confirmation metadata through cold reload; unsupported-command
+negotiation/update UX; authorised event deletion/retention. Current schema1
+rejection/recovery, archive tombstones and event closure are not all of those
+contracts. Hosted additive migration/config/actualGoogleOAuth/teamdeployment,
+current-headLinuxCI, freshDBsetup, actualcompatibleartifactrollback, phones/AT,
+constrained-network/UItiming and missingorganiser/volunteer/pilot evidence remain.
+Eightdaysremain through5January; fullv1 is not ready, no tag/release claimed.
+
+Finalread-onlytriage: main569853b unchanged, PR45head6b6fcb0 quality52103491863
+failed; otheropenPRsoptionaldependencies,none necessaryready. ProductionHTTP200
+revision1507fff mobileintake/claim/offlinenote/ONLINEreloadpersist/nooverflow
+passed with onlyPagesrequests; screenshot inspected,no deployment. Publication
+has blocked integration since25December. Priorautomaticapprovalreview rejected
+public build/member-controls source/docs push for lacking exacttrustedauthorization.
+No retry/alternatetool/bypass this run. Owner must explicitlyauthorise publishing
+that branch toITJayasuriya/repairrelay; then push14preservedcommits/openonePR,
+requireexactheadLinuxCI/fullreview/normalmerge and checked deployment. Independent
+nextwork remains the concrete software/release gates above. Noquota failure,
+newautomation,subagent,paidresource,dependency/schema/hostedmutation. Final audit
+commit will complete5actualmeaningfulcommits againsttarget5; not completed_day
+because integration remains blocked. Finalpostcommitcheckpoint/status intentionally
+stay modified for continuity; ownwriterlock is released on exit.

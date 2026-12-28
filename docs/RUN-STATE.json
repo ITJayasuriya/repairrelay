@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-28",
-  "state": "in_progress",
-  "planned_daily_goal": "Cold offline same-account team workspace recovery with reconnect authority fencing",
+  "state": "blocked_other",
+  "planned_daily_goal": "Cold offline same-account team recovery, bounded confirmed queue, measured event envelope and clean-checkout release evidence",
   "commit_target": 5,
   "completed_unit_ids": [
     "cold-offline-device-entry",
@@ -13,31 +13,33 @@
     "offline-contributor-guide",
     "measured-event-envelope-storage-and-sync",
     "confirmed-team-assignment-status-filtering",
-    "bounded-ticket-pages-and-form-text-protection"
+    "bounded-ticket-pages-and-form-text-protection",
+    "clean-checkout-source-dependencies-and-full-tests",
+    "weekly-maintainability-accessibility-release-audit"
   ],
   "actual_commit_shas": [
     "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
     "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
-    "465a9e364ea262aa7a5923a3d4b86cff6567e0f7"
+    "465a9e364ea262aa7a5923a3d4b86cff6567e0f7",
+    "893028a04747e35e5d7b51755bbb6d1ba2b78c54"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
+  "last_tested_sha": "893028a04747e35e5d7b51755bbb6d1ba2b78c54",
   "actual_test_results": [
-    "Final reviewed source check/64unit/build pass",
-    "Full112Chromium/WebKit product pass (1.4m); final affected12account/cache pass (7.3s)",
-    "Final12productionPWA Chromium/WebKit pass(13.1s), expired credentials/two cold reloads/different account/worker/storage failures",
-    "All32actual localSupabase browser groups pass including real production cold reload,11dependentwrites,credential refresh,lost response,revocation,offline signout and accountB isolation",
-    "Chromiumaxe and360/1280realDBproduction screenshots inspected; no overflow",
-    "Optional envelope run passes all32realDB groups plus actual500cases/5000notes:5cachedreads max20.3ms,100localsaves p9515ms,100foregroundcommands9575.1ms,10actors/100RPC275.5ms; raw report revisiondce5d7d sourceclean",
-    "npm audit December28zero vulnerabilities",
-    "Queue source check/64unit/build pass;112legacy product cases pass;2new500case/5000note view cases pass after correcting test CJS import/primary-key assumptions; all32realDBbrowser groups pass again",
-    "500case region renders10tickets/<1200DOMnodes; confirmed ownership preserved during pending reassignment; native unsaved-text cancel, empty/shrink, keyboard,Chromiumaxe and16px controls/nooverflow360/1280 pass"
+    "Clean checkout893028a: npmci342packages/7s/zero vulnerabilities, check64unit/build pass; no ignored env or reused node_modules",
+    "Clean checkout full114Chromium/WebKit product tests pass(41.9s); productionPWA12pass(25.3s)",
+    "Clean checkout SQL/RLS and6concurrency groups pass; all32real localSupabasebrowser groups pass, including production expired-credential cold reload/11writes/lost response/revocation/offline signout/accountB isolation",
+    "500case/5000note queue:10rendered tickets/<1200DOMnodes; confirmed owner preserved under pending reassignment, native unsaved-form cancel, retained notes, page/filter/shrink/empty/keyboard/Chromiumaxe/16px/nooverflow360/1280 pass; screenshots inspected",
+    "API envelope atcleanapplicationdce5d7d:5restores max20.3ms,100localwrites p9515ms,100foreground commands9575.1ms;10real localactors/100RPC275.5ms;200receipts/cursor200/5200notes verified; raw samples committed",
+    "Existing liveHTTP200revision1507fff mobileintake/claim/offlinenote/ONLINEreload persistence pass; only Pages requests; screenshot inspected; no deployment",
+    "Weekly Ponytail/Thermo review034/035 and projectaudit completed; no unresolved structural finding in this run; no dependency/schema/hosted mutation",
+    "Current-headLinuxCI/localFirefox/realphones/humanAT/fresh-databaseprovisioning/actualreleaseartifactrollback unrun"
   ],
-  "next_action": "Commit reviewed confirmed-queue filters/paging. Create isolated detached clean checkout and verify npmci/check/unit/build/full product/PWA/SQL; record weekly release audit and live production revision without publishing.",
+  "next_action": "Owner must explicitly authorize public publication of build/member-controls to ITJayasuriya/repairrelay. Then push14preservedcommits,open one mainPR,require exact-headLinuxCI,full branch review/normalmerge and checked hosted integration/deployment. Do not retry or alternate route without approval. Independent next: persist confirmation timestamps; explicit unsupported-version update/recovery UX; authorised event deletion/retention; fresh localDB setup and actual compatible rollback; devices/AT/WAN/pilot release gates.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-28T15:09:33.846349+00:00",
+  "updated_at": "2026-12-28T15:16:19.934747+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -55,7 +57,7 @@
   },
   "ci": {
     "tested_sha": null,
-    "result": "No current-headLinuxCI because public publication remains blocked; local finalsource checks/browser evidence recorded separately."
+    "result": "No current-headLinuxCI: prior public-publication approval rejection remains. Clean checkout893028a passes all local checks/browsers/SQL/realDB; audit commit changes only documentation/checkpoint."
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
@@ -64,11 +66,11 @@
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified",
-    "last_verified_at": "2026-12-27T13:55:14.050928+00:00",
+    "last_verified_at": "2026-12-28T15:16:19.934747+00:00",
     "this_run_deployed": false,
     "verified_revision": "1507fff"
   },
-  "delivery_notes": "December27 target3 retained; primary3commits88f5200/a3aab2d/6c86ccb plus1meaningful recoverycommit9b813e6; actual4withoutpadding. Nine total unpublished commits above main569853b, prior5not recounted. Staticofflineapp/storageprotection/naturalwaitingupdate verified; no publicationretry/deployment/quota/newautomation/dependency/hostedmutation. V1incompleteJanuary5atrisk; cold offline team reentry remains mandatory.",
+  "delivery_notes": "December28 randomtarget5 retained;4source/acceptance/evidence commits11fb454,dce5d7d,465a9e3,893028a plus final coherent clean-checkout/weekly audit commit planned. Initial9unpublished preserved,14total after finalcommit. Localsoftware progress only; publication blocked sinceDec25 andJan5at risk. No quota/newautomation/subagent/dependency/schema/hostedmutation/publication/deployment.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
