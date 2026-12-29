@@ -209,6 +209,10 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   await expect(
     page.getByText("Other account private draft", { exact: true }),
   ).toHaveCount(0);
+  const received = await page
+    .locator("time")
+    .evaluateAll((times) => times.map((time) => time.getAttribute("datetime")));
+  expect(received).toHaveLength(3);
   await page.context().setOffline(true);
   await page.getByLabel("Item category", { exact: true }).fill("Radio");
   await page
@@ -285,6 +289,13 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
       ).toBe(true);
     }
   }
+  expect(
+    await page
+      .locator("time")
+      .evaluateAll((times) =>
+        times.map((time) => time.getAttribute("datetime")),
+      ),
+  ).toEqual(received);
   snapshot.role = "repairer";
   snapshot.event.membership_version++;
   await page

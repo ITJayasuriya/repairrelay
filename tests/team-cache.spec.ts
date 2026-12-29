@@ -324,3 +324,123 @@ test("saved team entry retains only the existing same-account fence and lists on
   expect(result.staleRejected).toBe(true);
   expect(result.afterLogout).toBeNull();
 });
+
+test("confirmation times commit with snapshots, survive reopening and never advance on failed or local work", async ({
+  page,
+}) => {
+  await page.goto("/demo");
+  const result = await page.evaluate(async () => {
+    const cacheUrl = "/src/local/team-cache.ts",
+      outboxUrl = "/src/local/team-outbox.ts";
+    const {
+      activateTeamAccount,
+      cacheTeamBootstrap,
+      cacheTeamPage,
+      teamCache,
+    }: typeof import("../src/local/team-cache") = await import(cacheUrl);
+    const {
+      readTeamWorkspace,
+      queueTeamIntent,
+    }: typeof import("../src/local/team-outbox") = await import(outboxUrl);
+    const session = (await activateTeamAccount(crypto.randomUUID()))!;
+    const eventId = crypto.randomUUID();
+    const snapshot = {
+      schema_version: 1 as const,
+      role: "owner" as const,
+      cursor: 0,
+      cases: [],
+      notes: [],
+      event: {
+        id: eventId,
+        owner_id: session.accountId,
+        title: "Confirmation bench",
+        event_date: "2026-12-29",
+        timezone: "Asia/Colombo",
+        status: "open" as const,
+        membership_version: 0,
+        change_seq: 0,
+        next_ticket_no: 1,
+        created_at: new Date().toISOString(),
+      },
+    };
+    // A real older row has no metadata; no new time may be invented on read.
+    await teamCache.events.put({
+      accountId: session.accountId,
+      eventId,
+      snapshot,
+    });
+    const legacy = (await readTeamWorkspace(session, eventId)).confirmation;
+    await cacheTeamBootstrap(session, eventId, snapshot);
+    const first = (await readTeamWorkspace(session, eventId)).confirmation;
+    await queueTeamIntent(session, eventId, {
+      commandId: crypto.randomUUID(),
+      caseId: crypto.randomUUID(),
+      kind: "create",
+      payload: { category: "Other", fault: "Synthetic hinge" },
+    });
+    const local = (await readTeamWorkspace(session, eventId)).confirmation;
+    const row = (await teamCache.events.get([session.accountId, eventId]))!;
+    // Deliberately old timestamps make a failed atomic write observable without timers.
+    const old = {
+      membershipCheckedAt: "2026-11-25T00:00:00.000Z",
+      queueReceivedAt: "2026-11-25T00:00:00.000Z",
+    };
+    await teamCache.events.put({ ...row, confirmation: old });
+    let aborted = false;
+    try {
+      await teamCache.transaction(
+        "rw",
+        teamCache.control,
+        teamCache.events,
+        async () => {
+          await cacheTeamPage(session, eventId, 0, { cursor: 0, changes: [] });
+          throw new Error("Injected abort after metadata/snapshot write");
+        },
+      );
+    } catch {
+      aborted = true;
+    }
+    const rollback = (await readTeamWorkspace(session, eventId)).confirmation;
+    let malformed = false;
+    try {
+      await cacheTeamPage(session, eventId, 0, { cursor: 1, changes: [] });
+    } catch {
+      malformed = true;
+    }
+    const rejected = (await readTeamWorkspace(session, eventId)).confirmation;
+    await cacheTeamPage(session, eventId, 0, { cursor: 0, changes: [] });
+    const pulled = (await readTeamWorkspace(session, eventId)).confirmation;
+    teamCache.close();
+    await teamCache.open();
+    const reopened = await readTeamWorkspace(session, eventId);
+    return {
+      legacy,
+      first,
+      local,
+      old,
+      aborted,
+      rollback,
+      malformed,
+      rejected,
+      pulled,
+      reopened: reopened.confirmation,
+      pending: reopened.pending.length,
+    };
+  });
+  expect(result.legacy).toEqual({
+    membershipCheckedAt: null,
+    queueReceivedAt: null,
+  });
+  expect(result.first.membershipCheckedAt).toMatch(/^2026-/);
+  expect(result.first.queueReceivedAt).toBe(result.first.membershipCheckedAt);
+  expect(result.local).toEqual(result.first);
+  expect(result.aborted && result.malformed).toBe(true);
+  expect(result.rollback).toEqual(result.old);
+  expect(result.rejected).toEqual(result.old);
+  expect(result.pulled.membershipCheckedAt).toBe(
+    result.old.membershipCheckedAt,
+  );
+  expect(result.pulled.queueReceivedAt).not.toBe(result.old.queueReceivedAt);
+  expect(result.reopened).toEqual(result.pulled);
+  expect(result.pending).toBe(1);
+});

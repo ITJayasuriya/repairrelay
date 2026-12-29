@@ -89,6 +89,7 @@ test("500-ticket queue filters confirmed ownership/status, pages ten at a time a
             eventId,
             snapshot: workspace.snapshot,
             pending: workspace.pending,
+            queueReceivedAt: workspace.confirmation.queueReceivedAt,
             disabled: false,
             claim: async () => {
               throw new Error("Claims need the real server journey");
@@ -199,7 +200,7 @@ test("500-ticket queue filters confirmed ownership/status, pages ten at a time a
   await expect(
     queue.getByRole("heading", { name: "Ticket 7 · Electronics", exact: true }),
   ).toBeVisible();
-  await expect(queue.locator(".handoff").first()).toHaveText(
+  await expect(queue.locator(".handoff").first()).toContainText(
     "in-progress · Confirmed owner: Unassigned",
   );
   await queue.getByLabel("Ticket assignment").selectOption("assigned");

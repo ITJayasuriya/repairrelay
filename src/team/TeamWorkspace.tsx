@@ -38,7 +38,6 @@ export function TeamWorkspace({
   const [eventId, setEventId] = useState("");
   const [opened, setOpened] = useState("");
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [confirmedAt, setConfirmedAt] = useState("");
   const [busy, setBusy] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
   const [error, setError] = useState("");
@@ -163,7 +162,6 @@ export function TeamWorkspace({
       if (captured !== generation.current) return;
       setWorkspace(data);
       setOpened(id);
-      setConfirmedAt(mode === "download" ? new Date().toLocaleString() : "");
     } catch (cause) {
       if (captured !== generation.current) return;
       setError(
@@ -241,10 +239,36 @@ export function TeamWorkspace({
           </p>
           <p className="notice">
             Last confirmed role: {workspace.snapshot.role}.{" "}
-            {confirmedAt
-              ? `Checked ${confirmedAt}.`
-              : "Loaded from device storage; refresh online to check current membership."}{" "}
-            Membership may change; the server checks every write.
+            {workspace.confirmation.membershipCheckedAt ? (
+              <>
+                Membership checked{" "}
+                <time dateTime={workspace.confirmation.membershipCheckedAt}>
+                  {new Date(
+                    workspace.confirmation.membershipCheckedAt,
+                  ).toLocaleString()}
+                </time>{" "}
+                (device clock).
+              </>
+            ) : (
+              "Membership check time unknown; refresh online to check current membership."
+            )}{" "}
+            Loaded from device storage; membership may change. The server checks
+            every write.
+          </p>
+          <p className="handoff">
+            {workspace.confirmation.queueReceivedAt ? (
+              <>
+                Confirmed queue received{" "}
+                <time dateTime={workspace.confirmation.queueReceivedAt}>
+                  {new Date(
+                    workspace.confirmation.queueReceivedAt,
+                  ).toLocaleString()}
+                </time>{" "}
+                (device clock).
+              </>
+            ) : (
+              "Queue receipt time unknown; sync online to check for changes."
+            )}
           </p>
           <p className="count">
             {workspace.pending.length} queued changes on this device · confirmed
@@ -301,6 +325,7 @@ export function TeamWorkspace({
             eventId={opened}
             snapshot={workspace.snapshot}
             pending={workspace.pending}
+            queueReceivedAt={workspace.confirmation.queueReceivedAt}
             disabled={busy}
             claim={async (caseId) => {
               await retry.request(() => sync(caseId));

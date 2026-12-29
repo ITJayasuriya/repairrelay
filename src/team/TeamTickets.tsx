@@ -13,6 +13,7 @@ export function TeamTickets({
   eventId,
   snapshot,
   pending,
+  queueReceivedAt,
   disabled,
   claim,
 }: {
@@ -20,6 +21,7 @@ export function TeamTickets({
   eventId: string;
   snapshot: TeamSnapshot;
   pending: PendingTeamCommand[];
+  queueReceivedAt: string | null;
   disabled: boolean;
   claim: (caseId: string) => Promise<void>;
 }) {
@@ -134,6 +136,22 @@ export function TeamTickets({
                   <bdi>{repair.assigned_to}</bdi>
                 ) : (
                   "Unassigned"
+                )}
+                <br />
+                {
+                  pending.filter((c) => c.intent.caseId === repair.id).length
+                }{" "}
+                queued changes ·{" "}
+                {queueReceivedAt ? (
+                  <>
+                    Queue received{" "}
+                    <time dateTime={queueReceivedAt}>
+                      {new Date(queueReceivedAt).toLocaleString()}
+                    </time>{" "}
+                    (device clock)
+                  </>
+                ) : (
+                  "Queue receipt time unknown"
                 )}
               </p>
               {snapshot.event.status === "open" && (

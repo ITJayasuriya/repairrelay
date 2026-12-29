@@ -1,45 +1,25 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-28",
-  "state": "blocked_other",
-  "planned_daily_goal": "Cold offline same-account team recovery, bounded confirmed queue, measured event envelope and clean-checkout release evidence",
-  "commit_target": 5,
+  "local_date": "2026-12-29",
+  "state": "in_progress",
+  "planned_daily_goal": "Persist truthful server confirmation times and make unsupported protocol recovery explicit without risking saved work; close remaining independent release gaps",
+  "commit_target": 3,
   "completed_unit_ids": [
-    "cold-offline-device-entry",
-    "same-account-refresh-fence",
-    "production-offline-expired-credential-regression",
-    "realDB-production-cold-reload-reconnect",
-    "realDB-offline-revocation-signout-isolation",
-    "offline-contributor-guide",
-    "measured-event-envelope-storage-and-sync",
-    "confirmed-team-assignment-status-filtering",
-    "bounded-ticket-pages-and-form-text-protection",
-    "clean-checkout-source-dependencies-and-full-tests",
-    "weekly-maintainability-accessibility-release-audit"
+    "durable-membership-and-queue-receipt-times",
+    "atomic-time-rollback-legacy-and-cold-offline-regressions"
   ],
-  "actual_commit_shas": [
-    "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
-    "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
-    "465a9e364ea262aa7a5923a3d4b86cff6567e0f7",
-    "893028a04747e35e5d7b51755bbb6d1ba2b78c54"
-  ],
+  "actual_commit_shas": [],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "893028a04747e35e5d7b51755bbb6d1ba2b78c54",
+  "last_tested_sha": "ffe4f2a48f530e47edbb3a8dca0af43fa485a873",
   "actual_test_results": [
-    "Clean checkout893028a: npmci342packages/7s/zero vulnerabilities, check64unit/build pass; no ignored env or reused node_modules",
-    "Clean checkout full114Chromium/WebKit product tests pass(41.9s); productionPWA12pass(25.3s)",
-    "Clean checkout SQL/RLS and6concurrency groups pass; all32real localSupabasebrowser groups pass, including production expired-credential cold reload/11writes/lost response/revocation/offline signout/accountB isolation",
-    "500case/5000note queue:10rendered tickets/<1200DOMnodes; confirmed owner preserved under pending reassignment, native unsaved-form cancel, retained notes, page/filter/shrink/empty/keyboard/Chromiumaxe/16px/nooverflow360/1280 pass; screenshots inspected",
-    "API envelope atcleanapplicationdce5d7d:5restores max20.3ms,100localwrites p9515ms,100foreground commands9575.1ms;10real localactors/100RPC275.5ms;200receipts/cursor200/5200notes verified; raw samples committed",
-    "Existing liveHTTP200revision1507fff mobileintake/claim/offlinenote/ONLINEreload persistence pass; only Pages requests; screenshot inspected; no deployment",
-    "Weekly Ponytail/Thermo review034/035 and projectaudit completed; no unresolved structural finding in this run; no dependency/schema/hosted mutation",
-    "Current-headLinuxCI/localFirefox/realphones/humanAT/fresh-databaseprovisioning/actualreleaseartifactrollback unrun"
+    "Timestamp working tree: check/64unit/build pass; final14affected storage+entry and2queue Chromium/WebKit pass;12productionPWA pass(13.6s); keyboard/Chromiumaxe/3601280screenshots inspected",
+    "No new SQL/realDB/LinuxCI/live pass yet; prior results historical"
   ],
-  "next_action": "Owner must explicitly authorize public publication of build/member-controls to ITJayasuriya/repairrelay. Then push14preservedcommits,open one mainPR,require exact-headLinuxCI,full branch review/normalmerge and checked hosted integration/deployment. Do not retry or alternate route without approval. Independent next: persist confirmation timestamps; explicit unsupported-version update/recovery UX; authorised event deletion/retention; fresh localDB setup and actual compatible rollback; devices/AT/WAN/pilot release gates.",
+  "next_action": "Commit reviewed timestamp slice, then implement authenticated protocol negotiation and explicit retained-work update/recovery errors. Prior public-push approval denial remains; no retry.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-28T15:16:19.934747+00:00",
+  "updated_at": "2026-12-29T15:25:04.571175+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -70,32 +50,35 @@
     "this_run_deployed": false,
     "verified_revision": "1507fff"
   },
-  "delivery_notes": "December28 randomtarget5 retained;4source/acceptance/evidence commits11fb454,dce5d7d,465a9e3,893028a plus final coherent clean-checkout/weekly audit commit planned. Initial9unpublished preserved,14total after finalcommit. Localsoftware progress only; publication blocked sinceDec25 andJan5at risk. No quota/newautomation/subagent/dependency/schema/hostedmutation/publication/deployment.",
+  "delivery_notes": "December28 target5retained/actual5meaningfulcommits11fb454,dce5d7d,465a9e3,893028a,ffe4f2a. Initial9unpublished preserved,14total above main569853b. Explicit offline saved work/fencing/offline signout, confirmed queue filters/10ticketpages, rawAPIenvelope and cleancheckout/weeklyauditevidence delivered locally. No padding/quota/newautomation/subagent/dependency/schema/hostedmutation/publication/deployment. Publication blocked sinceDec25;fullv1 incomplete/Jan5at risk.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-27",
-    "commit_target": 3,
+    "local_date": "2026-12-28",
+    "commit_target": 5,
     "actual_commit_shas": [
-      "88f52007bdfcbc963f801939482ea7f4d6eabe57",
-      "a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817",
-      "6c86ccb4acd5a35e3de96e865e3874a849f05777",
-      "9b813e60154e82fb75325b26b3add459f0be8a00"
+      "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
+      "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
+      "465a9e364ea262aa7a5923a3d4b86cff6567e0f7",
+      "893028a04747e35e5d7b51755bbb6d1ba2b78c54",
+      "ffe4f2a48f530e47edbb3a8dca0af43fa485a873"
     ],
-    "planned_daily_goal": "Durable server-confirmed event closure with explicit device checklist and real database recovery verification",
+    "planned_daily_goal": "Cold offline same-account team recovery, bounded confirmed queue, measured event envelope and clean-checkout release evidence",
     "completed_unit_ids": [
-      "durable-event-close-data",
-      "native-event-close-checklist",
-      "terminal-domain-rejection-recovery",
-      "rendered-real-db-close-and-late-work",
-      "closure-contributor-operations-guide",
-      "static-offline-shell",
-      "natural-two-tab-waiting-update",
-      "storage-protection-controls",
-      "production-pwa-acceptance"
+      "cold-offline-device-entry",
+      "same-account-refresh-fence",
+      "production-offline-expired-credential-regression",
+      "realDB-production-cold-reload-reconnect",
+      "realDB-offline-revocation-signout-isolation",
+      "offline-contributor-guide",
+      "measured-event-envelope-storage-and-sync",
+      "confirmed-team-assignment-status-filtering",
+      "bounded-ticket-pages-and-form-text-protection",
+      "clean-checkout-source-dependencies-and-full-tests",
+      "weekly-maintainability-accessibility-release-audit"
     ]
   },
   "post_merge_ci": {

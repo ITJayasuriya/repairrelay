@@ -15,10 +15,17 @@ import type { TeamEventClosure } from "./team-event-close";
 
 export type Session = { accountId: string; generation: string };
 type ActiveAccount = { id: "active"; session: Session | null };
+export const teamConfirmationSchema = z.object({
+  membershipCheckedAt: z.iso.datetime().nullable().default(null),
+  queueReceivedAt: z.iso.datetime().nullable().default(null),
+});
+
 type CachedEvent = {
   accountId: string;
   eventId: string;
   snapshot: TeamSnapshot;
+  // Additive metadata: older clients can read it, older rows have unknown times.
+  confirmation?: z.infer<typeof teamConfirmationSchema>;
 };
 
 // Auth wiring must call activateTeamAccount on every identity transition, including logout.
@@ -161,10 +168,15 @@ export async function cacheTeamBootstrap(
             snapshot.event.membership_version)
       )
         throw new Error("Stale bootstrap would rewind the team cursor.");
+      const receivedAt = new Date().toISOString();
       await teamCache.events.put({
         accountId: session.accountId,
         eventId,
         snapshot,
+        confirmation: {
+          membershipCheckedAt: receivedAt,
+          queueReceivedAt: receivedAt,
+        },
       });
     },
   );
@@ -226,6 +238,10 @@ export async function cacheTeamPage(
       await teamCache.events.put({
         ...row,
         snapshot: parseTeamBootstrap(snapshot, eventId),
+        confirmation: {
+          ...teamConfirmationSchema.parse(row.confirmation ?? {}),
+          queueReceivedAt: new Date().toISOString(),
+        },
       });
     },
   );

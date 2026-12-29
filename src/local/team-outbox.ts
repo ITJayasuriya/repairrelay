@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { parseTeamBootstrap, teamCaseSchema } from "../api/team-contract";
-import { requireActive, teamCache, type Session } from "./team-cache";
+import {
+  requireActive,
+  teamCache,
+  teamConfirmationSchema,
+  type Session,
+} from "./team-cache";
 import { requireNoPendingClosure } from "./team-event-close";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -105,7 +110,11 @@ export async function readTeamWorkspace(session: Session, eventId: string) {
         lastByCase.set(c.intent.caseId, c.commandId);
       }
       // Provisional intake and notes remain separate from confirmed server fields.
-      return { snapshot, pending };
+      return {
+        snapshot,
+        pending,
+        confirmation: teamConfirmationSchema.parse(row.confirmation ?? {}),
+      };
     },
   );
 }

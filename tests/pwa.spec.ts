@@ -367,6 +367,11 @@ test("production team shell reopens saved work across cold offline reloads and f
   await expect(
     page.getByRole("heading", { name: "Saved repair bench", exact: true }),
   ).toBeVisible();
+  const received = await page
+    .locator("time")
+    .evaluateAll((times) => times.map((time) => time.getAttribute("datetime")));
+  expect(received).toHaveLength(2);
+  expect(received[0]).toBe(received[1]);
   // Expired credentials must not make locally acknowledged work inaccessible.
   await page.evaluate(() => {
     const key = "repairrelay-auth:127.0.0.1:4175";
@@ -398,6 +403,13 @@ test("production team shell reopens saved work across cold offline reloads and f
   await expect(
     page.getByText("Loaded from device storage", { exact: false }),
   ).toBeVisible();
+  expect(
+    await page
+      .locator("time")
+      .evaluateAll((times) =>
+        times.map((time) => time.getAttribute("datetime")),
+      ),
+  ).toEqual(received);
   expect(userRequests).toBe(initialRequests);
   await page.getByLabel("Item category", { exact: true }).fill("Radio");
   await page

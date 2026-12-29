@@ -4,8 +4,8 @@ Latest — 28 December: explicit cold offline team reopening/account fencing,
 clear offline signout, confirmed assignment/status filters and10ticket pages,
 API-scale measurements and clean-checkout release evidence delivered locally.
 Clean893028a: npmci/check/64unit/build,114product/12PWAChromium-WebKit,
-SQL/RLS/6races and32realDBbrowser groups pass. Target5, four commits plus final
-clean-checkout/weekly-audit commit. Prior9unpublished commits preserved.
+SQL/RLS/6races and32realDBbrowser groups pass. Target5, five meaningful commits delivered.
+Clean-checkout/weekly-audit evidence is committed. Prior9unpublished commits preserved.
 Publication remains blocked by the earlier automatic approval rejection; no
 push/PR/current-headLinuxCI/hosted mutation/deployment. Live1507fff verified.
 Fullv1 is incomplete; 5January remains at risk. Read reviews/2026-12-28.md for
@@ -1621,3 +1621,28 @@ newautomation,subagent,paidresource,dependency/schema/hostedmutation. Final audi
 commit will complete5actualmeaningfulcommits againsttarget5; not completed_day
 because integration remains blocked. Finalpostcommitcheckpoint/status intentionally
 stay modified for continuity; ownwriterlock is released on exit.
+
+December28 final 2026-12-28T15:17:47.434487+00:00: fifthcommitffe4f2a48f530e47edbb3a8dca0af43fa485a873 records clean-checkout and weeklyreleaseaudit. Exactfinalhead check/64unit/build pass; source/scripts/config/lockfile tree matches fullybrowser/SQL/DB-tested893028a. Actual5/target5,14total unpublishedabove569853b, prior9notrecounted. Checkpointblocked_other for priorpublicationapprovalrejection; no push/PR/merge/deploy/currentLinuxCI/hostedmutation. Lastlive1507fff verified. Finalcheckpoint/status intentionallydirty; next concrete software/release gates remain in weeklyaudit. Ownlock released after saving memory.
+
+29 December primary: checkpoint/absent lock checked before other work; own writer
+lock acquired. Target3 selected once. Prior14unpublished commits and dirty final
+records preserved. PR45 remains head6b6fcb0 with failed quality52103491863; other
+open PRs are optional dependency upgrades, none necessary/ready. CLI GitHub network
+failed; connected GitHub read succeeded. No publication retry after earlier denial.
+
+First unit: persisted membership-check and queue-received device-clock timestamps
+in the same event row as the snapshot/cursor, with explicit unknown legacy times.
+No new schema migration or dependency. Local/failed writes cannot advance them.
+Workspace/recovery and ticket handoff strip use that durable evidence. Strict
+review036 removes ephemeral React freshness state and keeps existing ownership
+boundaries. Initial test-only database-reopen and handoff selectors were corrected;
+see final verification below before treating this unit as accepted.
+
+Timestamp acceptance: check/64unit/build pass; final affected storage+entry14cases
+and corrected queue2cases pass Chromium/WebKit, productionPWA12pass(13.6s).
+Cold offline production reload retains exact original time attributes and2pending
+changes; older row has unknown times; abort/malformed page/local saves do not
+advance metadata. Chromiumaxe, keyboard and360/1280screenshots inspected. Initial
+localhost sandbox denial resolved; one approval timeout retried once successfully.
+No currentLinuxCI/localFirefox/physical-device pass or deployment claimed.
+Next: authenticated version negotiation and exportable update/recovery errors.
