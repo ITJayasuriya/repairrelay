@@ -492,3 +492,177 @@ test("production team shell reopens saved work across cold offline reloads and f
     }),
   ).toHaveCount(0);
 });
+
+test("actual production artifact rollback retains frozen team requests, dependent notes and offline use", async ({
+  page,
+  context,
+  request,
+  browserName,
+}, testInfo) => {
+  test.skip(
+    !process.env.REPAIRRELAY_ROLLBACK_REF,
+    "Use a reviewed compatible PWA ref with test:rollback:local for actual two-revision evidence.",
+  );
+  test.setTimeout(60000);
+  const { readFile } = await import("node:fs/promises");
+  const accountId = "10000000-0000-4000-8000-000000000001",
+    eventId = "20000000-0000-4000-8000-000000000002";
+  await page.goto("/events");
+  await openDevice(page);
+  await page.reload();
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true);
+  await page.evaluate((id) => {
+    const token = `${btoa(JSON.stringify({ alg: "HS256" }))}.${btoa(JSON.stringify({ sub: id, exp: Math.floor(Date.now() / 1000) + 3600 }))}.synthetic`;
+    localStorage.setItem(
+      "repairrelay-auth:127.0.0.1:4175",
+      JSON.stringify({
+        access_token: token,
+        refresh_token: "synthetic",
+        token_type: "bearer",
+        expires_in: 3600,
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: { id, aud: "authenticated", role: "authenticated" },
+      }),
+    );
+  }, accountId);
+  await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  await page.getByLabel("Event ID", { exact: true }).fill(eventId);
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await page.getByLabel("Item category", { exact: true }).fill("Radio");
+  await page
+    .getByLabel("Fault description", { exact: true })
+    .fill("Artifact rollback dial");
+  await page.getByRole("button", { name: "Save provisional intake" }).click();
+  await expect(
+    page.getByText("1 queued changes on this device", { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sync queued changes" }).click();
+  await expect(page.getByRole("alert")).toContainText("unavailable");
+  async function recovery(active: typeof page) {
+    await active.getByRole("button", { name: "Review sign out" }).click();
+    const downloading = active.waitForEvent("download");
+    await active
+      .getByRole("button", { name: "Download recovery record" })
+      .click();
+    const file = await downloading;
+    const data = JSON.parse(await readFile((await file.path())!, "utf8"));
+    await active.getByRole("button", { name: "Stay signed in" }).click();
+    await active
+      .getByRole("button", {
+        name: "Open saved event Saved repair bench",
+        exact: true,
+      })
+      .click();
+    return data.workspaces[0];
+  }
+  const before = await recovery(page);
+  expect(before.pending).toHaveLength(1);
+  expect(before.deliveries).toHaveLength(1);
+  async function changeArtifact(active: typeof page, version: "one" | "two") {
+    await request.post(`/__pwa/release/${version}`);
+    const device = active.locator("details.device-readiness");
+    if (!(await device.evaluate((el) => (el as HTMLDetailsElement).open)))
+      await device.locator("summary").click();
+    await active.getByRole("button", { name: "Check for app updates" }).click();
+    await expect(
+      active.getByText("A new app version is ready and waiting.", {
+        exact: true,
+      }),
+    ).toBeVisible();
+    await active.close();
+    const next = await context.newPage();
+    await next.goto("/events");
+    await expect(next.locator('meta[name="pwa-test-version"]')).toHaveAttribute(
+      "content",
+      version,
+    );
+    await next
+      .getByRole("button", { name: "Open saved team work on this device" })
+      .click();
+    await next
+      .getByRole("button", {
+        name: "Open saved event Saved repair bench",
+        exact: true,
+      })
+      .click();
+    return next;
+  }
+  const oldRevision = await page
+    .locator('meta[name="pwa-test-revision"]')
+    .getAttribute("content");
+  let active = await changeArtifact(page, "two");
+  const newRevision = await active
+    .locator('meta[name="pwa-test-revision"]')
+    .getAttribute("content");
+  expect(newRevision).not.toBe(oldRevision);
+  expect((await recovery(active)).deliveries).toEqual(before.deliveries);
+  await active
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  await active
+    .getByLabel("Handoff note", { exact: true })
+    .fill("Saved on the newer app");
+  await active.getByRole("button", { name: "Save pending note" }).click();
+  await expect(
+    active.getByText("2 queued changes on this device", { exact: false }),
+  ).toBeVisible();
+  const upgraded = await recovery(active);
+  active = await changeArtifact(active, "one");
+  expect(
+    await active
+      .locator('meta[name="pwa-test-revision"]')
+      .getAttribute("content"),
+  ).toBe(oldRevision);
+  const rolledBack = await recovery(active);
+  expect(rolledBack.pending).toEqual(upgraded.pending);
+  expect(rolledBack.deliveries).toEqual(before.deliveries);
+  expect(rolledBack.confirmation).toEqual(before.confirmation);
+  await context.setOffline(true);
+  await active
+    .getByText("Review device work awaiting confirmation", { exact: true })
+    .click();
+  await active
+    .getByLabel("Handoff note", { exact: true })
+    .fill("Saved offline after rollback");
+  await active.getByRole("button", { name: "Save pending note" }).click();
+  await expect(
+    active.getByText("3 queued changes on this device", { exact: false }),
+  ).toBeVisible();
+  const final = await recovery(active);
+  expect(final.pending.slice(0, 2)).toEqual(upgraded.pending);
+  expect(final.pending[2].dependsOn).toBe(final.pending[1].commandId);
+  expect(final.deliveries).toEqual(before.deliveries);
+  if (browserName === "chromium")
+    expect(
+      (await new AxeBuilder({ page: active }).analyze()).violations,
+    ).toEqual([]);
+  for (const width of [360, 1280]) {
+    await active.setViewportSize({ width, height: 900 });
+    expect(
+      await active.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await active.screenshot({
+      path: testInfo.outputPath(`actual-rollback-${width}.png`),
+      fullPage: true,
+    });
+  }
+  await testInfo.attach("artifact-rollback.json", {
+    body: JSON.stringify({
+      previous_revision: oldRevision,
+      current_revision: newRevision,
+      final_revision: oldRevision,
+      original_requests_preserved: true,
+      pending_before: before.pending.length,
+      pending_after: final.pending.length,
+      browser: browserName,
+    }),
+    contentType: "application/json",
+  });
+  await context.setOffline(false);
+});

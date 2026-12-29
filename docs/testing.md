@@ -162,3 +162,24 @@ fixture cleanup and failure boundaries. Final source check/64unit/build pass;
 localSupabasebrowser groups pass including the production-shell11-command cold
 reload/expired-credential/lost-response/revocation/offline-signout journey.
 No hosted mutation or current-headLinuxCI/localFirefox/device/AT pass claimed.
+
+## Durable freshness and version recovery (29 December)
+
+Confirmation times are persisted with each event snapshot/cursor. The cache suite
+covers legacy unknown times, aborted/invalid pulls, local-save invariance and
+reopen; production offline tests compare exact saved time attributes across cold
+reload. Time labels explicitly say device clock and do not grant permission.
+
+Authenticated protocol discovery checks command and snapshot support before event
+requests. Unit/SQL/browser tests cover overlap, missing/malformed/paused service,
+unsupported bootstrap without overwrite, and keyboard recovery of future snapshot
+fields/frozen envelopes without credentials. Original requests never acquire new
+versions/IDs merely because an update is required. See decisions036/037.
+
+`npm run test:db:fresh` verifies the migration chain on a separate new disposable
+local stack. A reviewed previous source ref with `npm run test:rollback:local`
+rehearses an actual old/new production artifact upgrade and rollback. Follow
+[release verification](release-verification.md) for commands, cleanup guarantees,
+actual evidence and limits. These optional heavier rehearsals supplement the
+normal required product/PWA/SQL/realDB suites; a skipped rollback case is not a
+passed rollback. No hosted database reset is permitted.

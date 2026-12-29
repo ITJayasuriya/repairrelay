@@ -83,3 +83,9 @@ additive; this feature has no IndexedDB/schema migration. A pre-PWA artifact has
 no replacement worker and alone will not displace a cached shell; use a reviewed
 PWA-bearing rollback artifact. A worker-removal migration is a separate reviewed
 operation, never an instruction to clear volunteer data.
+
+29December: [release verification](release-verification.md) adds a separate
+reviewed previous/current source artifact rehearsal, including frozen team
+requests, dependent notes and offline writes after rollback. A current/previous
+capability mismatch pauses with retained-work/update guidance; see decision037.
+Deploy the additive protocol discovery RPC before the updated team client.

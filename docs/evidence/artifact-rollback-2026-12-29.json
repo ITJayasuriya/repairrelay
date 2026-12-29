@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-29T15:41:01.132210+00:00",
+  "application_revision": "a9006a290524574bbf0f074224cd98bbdeef57fe",
+  "previous_revision": "b4a70929f6e85ff8d45fcf4e738f90fa43a2b9aa",
+  "command": "REPAIRRELAY_ROLLBACK_REF=b4a70929f6e85ff8d45fcf4e738f90fa43a2b9aa npm run test:rollback:local",
+  "result": "2passed Chromium/WebKit (12.2s)",
+  "assertions": [
+    "two different real production source artifacts; dependency lock equality checked",
+    "natural waiting upgrade and rollback; no forced activation/reload",
+    "one original frozen schema1 intake request preserved byte-identically",
+    "newer app dependent note retained after older artifact restored",
+    "last membership/queue confirmation metadata retained",
+    "third dependent note saved offline after rollback; original chain/requests unchanged",
+    "keyboard recovery/Chromiumaxe/nooverflow3601280; screenshots inspected"
+  ],
+  "limits": "Local synthetic localhost fixture API, reused installed dependencies after exact lock equality; no hosted deployment/database rollback or LinuxFirefox/physical-device/AT claims. Test harness working tree changed; application source/migrations remain a9006a2."
+}

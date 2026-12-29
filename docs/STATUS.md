@@ -1,15 +1,15 @@
 # Status
 
-Latest — 28 December: explicit cold offline team reopening/account fencing,
-clear offline signout, confirmed assignment/status filters and10ticket pages,
-API-scale measurements and clean-checkout release evidence delivered locally.
-Clean893028a: npmci/check/64unit/build,114product/12PWAChromium-WebKit,
-SQL/RLS/6races and32realDBbrowser groups pass. Target5, five meaningful commits delivered.
-Clean-checkout/weekly-audit evidence is committed. Prior9unpublished commits preserved.
-Publication remains blocked by the earlier automatic approval rejection; no
-push/PR/current-headLinuxCI/hosted mutation/deployment. Live1507fff verified.
-Fullv1 is incomplete; 5January remains at risk. Read reviews/2026-12-28.md for
-remaining mandatory software, hosted integration, device/AT/rollback/pilot gates.
+Latest — 29 December: durable role/queue receipt times and explicit protocol
+update/recovery shipped locally; fresh isolated database migration/SQL suites and
+actual previous/current PWA artifact upgrade/rollback verified. Target3; three
+coherent implementation units locally accepted. Final check/69unit/build,118Chromium-WebKit,
+12normalPWA and2separateactualrollback cases pass. SQL/RLS+6races and32realDBbrowser
+groups pass. Prior14unpublished commits preserved. Publication remains blocked by
+the earlier automatic approval rejection; no push/PR/LinuxCI/hosted write/deploy.
+Existing live1507fff verified. Seven days remain after today through5January;
+fullv1 incomplete/at risk. Next: authorised event deletion/retention and remaining
+hosted/teamOAuth/device/AT/WAN/pilot/release gates. See release-verification.md.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1669,3 +1669,43 @@ revocation and production cold offline reload11writes. SQL/RLS+6race groups pass
 Full116product Chromium/WebKit pass(34.5s); additional2finalprotocol cases pass
 (5.6s); PWA12pass(17.3s). No LinuxCI/localFirefox/hostedOAuth/device pass claimed.
 The capability RPC is additive; no receipts, commands or hosted data changed.
+
+December29 release-rehearsal acceptance: separate fresh Supabase stack applied all7
+committed migrations into an empty repair database and passed all7SQL/RLS suites;
+its own containers/volumes/temp directory were removed before evidence was saved.
+No existing/hosted database was reset. Actual reviewed b4a7092 and applicationa9006a2
+builds upgraded and rolled back naturally in Chromium/WebKit:2pass(12.2s), exact
+frozen create bytes, note dependency chain and confirmation times retained; new
+offline note after rollback succeeds. Chromiumaxe/keyboard/nooverflow3601280 and
+both screenshots inspected. Raw non-sensitive evidence and commands are in
+release-verification.md. Initial fixture/controller/unmounted workspace/WebKit
+interception assumptions were corrected before this final pass (review038).
+
+Final frozen tree: check/69unit/build pass; complete118Chromium/WebKit product
+cases pass(1.1m). Normal productionPWA12pass(42.9s),2explicit actual-rollback skips
+without a previous ref; those2passed separately above with the reviewed ref.
+All32realDB browsergroups andSQL/RLS+6races passed on unchanged applicationa9006a2.
+These are local tests. No current-headLinuxCI/localFirefox/physical-phone/humanAT
+or hostedOAuth success is claimed. Existing productionHTTP200revision1507fff
+mobileintake/claim/offlinenote/online reload persisted; only Pages requested.
+No deployment or public publication was attempted.
+
+Day35 pace: seven calendar days remain after today through5January. The local
+mandatory gaps in durable freshness, explicit protocol recovery, fresh database
+setup and compatible PWA-bearing rollback have evidence now. Fullv1 is incomplete.
+Next software scope is owner-authorised event deletion/retention with per-device
+pending-work checks and explicit other-device copy limits. Hosted migration/Google
+OAuth/team journey, exact-headLinuxCI, full unpublished-branch review/normal merge,
+physical devices/AT/constrained-network UI measurements and missing external pilot
+remain release gates. Publication has blocked integration since25December; this is
+material lost integration time, not a quota failure or a completed delivery day.
+The January5deadline remains at risk; no v1 tag or completion promise is made.
+
+Before public integration, the owner must explicitly authorize publication of
+build/member-controls to publicITJayasuriya/repairrelay. Earlier automatic approval
+review rejected that action for missing trusted public-publication authorization.
+No alternate-route retry was made. Preserve all local work; then push the existing
+branch, open one mainPR, perform whole-branch review and require its exact-head
+normal LinuxCI before merge and checked hosted migration/deployment. Final PR
+triage is unchanged: optional dependency updates only, PR45stillfailed, none ready
+and necessary. No new automation, subagent, package, paid service or hosted write.

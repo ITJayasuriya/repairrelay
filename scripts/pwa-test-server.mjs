@@ -1,6 +1,8 @@
 // Disposable secret-free production builds. Control endpoints exist only here.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { build } from "vite";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, extname, resolve, sep } from "node:path";
@@ -8,25 +10,81 @@ import { join, extname, resolve, sep } from "node:path";
 // Synthetic public configuration only; never connect these builds to a real service.
 process.env.VITE_SUPABASE_URL = "http://127.0.0.1:4175";
 process.env.VITE_SUPABASE_PUBLISHABLE_KEY = "synthetic-public-test";
+const rollbackRef = process.env.REPAIRRELAY_ROLLBACK_REF;
+if (
+  process.env.npm_lifecycle_event?.startsWith("test:rollback") &&
+  !rollbackRef
+)
+  throw new Error(
+    "Set REPAIRRELAY_ROLLBACK_REF to a reviewed compatible PWA commit before running the rollback rehearsal.",
+  );
 const directory = await mkdtemp(join(tmpdir(), "repairrelay-pwa-"));
-for (const version of ["one", "two"]) {
-  await build({
-    build: { outDir: join(directory, version), emptyOutDir: true },
-    plugins: [
-      {
-        name: "test-build-marker",
-        transformIndexHtml() {
-          return [
-            {
-              tag: "meta",
-              attrs: { name: "pwa-test-version", content: version },
-              injectTo: "head",
-            },
-          ];
+const currentSha = execFileSync("git", ["rev-parse", "HEAD"], {
+  encoding: "utf8",
+}).trim();
+let previousSha = currentSha,
+  previousRoot = process.cwd();
+try {
+  if (rollbackRef) {
+    previousSha = execFileSync(
+      "git",
+      ["rev-parse", "--verify", "--end-of-options", `${rollbackRef}^{commit}`],
+      { encoding: "utf8" },
+    ).trim();
+    assert.notEqual(
+      previousSha,
+      currentSha,
+      "Rollback needs two different reviewed source revisions.",
+    );
+    previousRoot = join(directory, "previous-source");
+    await mkdir(previousRoot);
+    const archive = execFileSync("git", ["archive", previousSha], {
+      maxBuffer: 32 * 1024 * 1024,
+    });
+    execFileSync("tar", ["-xf", "-", "-C", previousRoot], { input: archive });
+    assert.deepEqual(
+      await readFile(join(previousRoot, "package-lock.json")),
+      await readFile("package-lock.json"),
+      "Rehearsal requires the same checked dependency lock; build changed dependencies independently.",
+    );
+    await symlink(
+      resolve("node_modules"),
+      join(previousRoot, "node_modules"),
+      "dir",
+    );
+  }
+  for (const version of ["one", "two"]) {
+    const revision = version === "one" ? previousSha : currentSha;
+    await build({
+      root: version === "one" ? previousRoot : process.cwd(),
+      define: { __APP_REVISION__: JSON.stringify(revision.slice(0, 7)) },
+      build: { outDir: join(directory, version), emptyOutDir: true },
+      plugins: [
+        {
+          name: "test-build-marker",
+          transformIndexHtml() {
+            return [
+              {
+                tag: "meta",
+                attrs: { name: "pwa-test-revision", content: revision },
+                injectTo: "head",
+              },
+              {
+                tag: "meta",
+                attrs: { name: "pwa-test-version", content: version },
+                injectTo: "head",
+              },
+            ];
+          },
         },
-      },
-    ],
-  });
+      ],
+    });
+  }
+} catch {
+  await rm(directory, { recursive: true, force: true });
+  throw new Error(
+    "Disposable PWA build failed; check the reviewed reference, dependency lock and build output.",
+  );
 }
 let version = "one";
 let broken = false;
@@ -44,6 +102,15 @@ const server = createServer(async (request, response) => {
     version = url.pathname.endsWith("two") ? "two" : "one";
     broken = url.searchParams.has("broken");
     response.end("ok");
+    return;
+  }
+  if (url.pathname === "/rest/v1/rpc/apply_repair_command") {
+    response.writeHead(503, { "Content-Type": "application/json" });
+    response.end(
+      JSON.stringify({
+        message: "Synthetic unavailable; retain frozen request.",
+      }),
+    );
     return;
   }
   if (url.pathname === "/rest/v1/rpc/read_repair_protocol") {

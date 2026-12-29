@@ -19,7 +19,9 @@
     "test:pwa:local": "playwright test --config playwright.pwa.config.ts --project=chromium --project=webkit",
     "test:e2e:local": "playwright test --project=chromium --project=webkit",
     "test:db": "sh scripts/test-db.sh",
-    "test:db:browser": "node scripts/test-command-browser.mjs"
+    "test:db:browser": "node scripts/test-command-browser.mjs",
+    "test:db:fresh": "node scripts/verify-fresh-database.mjs",
+    "test:rollback:local": "playwright test --config playwright.pwa.config.ts --grep \"artifact rollback\" --project=chromium --project=webkit"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.2",
