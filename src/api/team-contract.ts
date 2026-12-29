@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { requireTeamVersion, teamSchemaVersion } from "./team-protocol";
 import { outcomes, statuses } from "../domain/case";
 
 const counter = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
@@ -46,7 +47,7 @@ export const teamNoteSchema = z.object({
   created_at: timestamp,
 });
 export const teamBootstrapSchema = z.object({
-  schema_version: z.literal(1),
+  schema_version: z.literal(teamSchemaVersion),
   event: teamEventSchema,
   role: z.enum(["owner", "coordinator", "repairer"]),
   cursor: counter,
@@ -98,6 +99,8 @@ export function parseTeamBootstrap(
   input: unknown,
   eventId: string,
 ): TeamSnapshot {
+  const header = z.object({ schema_version: z.unknown() }).parse(input);
+  requireTeamVersion(header.schema_version);
   const snapshot = teamBootstrapSchema.parse(input);
   const ids = new Set(snapshot.cases.map((c) => c.id));
   if (

@@ -55,10 +55,12 @@ export function TeamWorkspace({
       readTeamWorkspace(session, opened),
     ).subscribe({
       next: setWorkspace,
-      error: () => {
+      error: (cause) => {
         setWorkspace(null);
         setError(
-          "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+          cause instanceof TeamRequestError
+            ? cause.message
+            : "Account or device storage changed. Confirm your sign-in again. Work is retained.",
         );
       },
     });

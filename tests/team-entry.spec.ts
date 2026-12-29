@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // The app uses the real SDK with a synthetic saved session and intercepted Auth.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/rest/v1/rpc/read_repair_protocol", (route) =>
+    route.fulfill({ json: { command_versions: [1], snapshot_versions: [1] } }),
+  );
+});
+
 const accountId = "10000000-0000-4000-8000-000000000001";
 test("team entry verifies identity and reviews/downloads/retains pending work on logout", async ({
   page,

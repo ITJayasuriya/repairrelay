@@ -1646,3 +1646,26 @@ advance metadata. Chromiumaxe, keyboard and360/1280screenshots inspected. Initia
 localhost sandbox denial resolved; one approval timeout retried once successfully.
 No currentLinuxCI/localFirefox/physical-device pass or deployment claimed.
 Next: authenticated version negotiation and exportable update/recovery errors.
+
+First source commit b4a7092 persists confirmation times. Second unit implements
+authenticated command/snapshot capability negotiation before event requests,
+explicit update/recovery guidance, no overwrites of future snapshots and exact
+manual export of unsupported records/frozen requests. Review037 fixes a real
+nested-Dexie-transaction recovery abort by checking the version before the nested
+read. No dependency or hosted mutation. Local roster body matched its committed
+migration exactly; repaired its missing local history entry, then applied only
+new protocol migration to127.0.0.1:54322. SQL/RLS+6races pass. Full116product suite
+passed before the final recovery correction; the corrected2protocol cases pass
+Chromium/WebKit(5.6s), including actual future-record download and Chromiumaxe.
+PWA12pass(17.3s). RealDB browser run was interrupted by source HMR during editing;
+that result is a failed test run, not accepted evidence. Freeze source and rerun.
+Next: final realDB regressions and commit, then fresh disposable migration setup
+and an actual previous/current production-artifact rollback rehearsal.
+
+Protocol acceptance on final frozen application source: check/69unit/build pass;
+all32real localSupabasebrowser groups pass after rerun, including committed lost
+responses, actual reconnect/concurrent claims, token refresh/account switch,
+revocation and production cold offline reload11writes. SQL/RLS+6race groups pass.
+Full116product Chromium/WebKit pass(34.5s); additional2finalprotocol cases pass
+(5.6s); PWA12pass(17.3s). No LinuxCI/localFirefox/hostedOAuth/device pass claimed.
+The capability RPC is additive; no receipts, commands or hosted data changed.

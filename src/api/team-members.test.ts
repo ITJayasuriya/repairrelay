@@ -40,13 +40,16 @@ test("member transport validates before sending and preserves exact lost-respons
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockResolvedValueOnce(Response.json(roster))
     .mockRejectedValueOnce(new TypeError("lost response"))
     .mockResolvedValueOnce(Response.json(1));
   vi.stubGlobal("fetch", fetcher);
   const transport = await createTeamTransport(config, account, "test-token");
   expect(await transport.readMembers(eventId)).toEqual(roster);
-  expect(JSON.parse(fetcher.mock.calls[1]![1].body)).toEqual({
+  expect(JSON.parse(fetcher.mock.calls[2]![1].body)).toEqual({
     p_event_id: eventId,
     p_after: null,
   });
@@ -60,8 +63,8 @@ test("member transport validates before sending and preserves exact lost-respons
     reason: "unavailable",
   });
   expect(await transport.setMember(input)).toBe(1);
-  expect(fetcher.mock.calls[2]![1].body).toBe(fetcher.mock.calls[3]![1].body);
-  expect(JSON.parse(fetcher.mock.calls[3]![1].body)).toEqual({
+  expect(fetcher.mock.calls[3]![1].body).toBe(fetcher.mock.calls[4]![1].body);
+  expect(JSON.parse(fetcher.mock.calls[4]![1].body)).toEqual({
     p_event_id: eventId,
     p_user_id: memberId,
     p_expected_version: 0,
@@ -78,11 +81,16 @@ test("member transport validates before sending and preserves exact lost-respons
     await expect(
       transport.setMember({ ...input, ...patch } as typeof input),
     ).rejects.toThrow();
-  expect(fetcher).toHaveBeenCalledTimes(4);
+  expect(fetcher).toHaveBeenCalledTimes(5);
 });
 
 test("member receipt rejects invalid or regressed versions and retains transport failure types", async () => {
-  const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ id: account }));
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    );
   vi.stubGlobal("fetch", fetcher);
   const transport = await createTeamTransport(config, account, "test-token");
   const input = { eventId, userId: memberId, expectedVersion: 2, role: null };
@@ -105,6 +113,9 @@ test("PostgREST membership serialization conflict is terminal rather than a netw
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockResolvedValueOnce(
       Response.json(
         { code: "40001", message: "private payload" },

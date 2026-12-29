@@ -1,3 +1,4 @@
+import { requireTeamVersion } from "../api/team-protocol";
 import Dexie, { type EntityTable, type Table } from "dexie";
 import { z } from "zod";
 import type { TeamSyncLease } from "./team-sync-lease";
@@ -161,6 +162,7 @@ export async function cacheTeamBootstrap(
     async () => {
       await requireActive(session);
       const previous = await teamCache.events.get([session.accountId, eventId]);
+      if (previous) requireTeamVersion(previous.snapshot.schema_version);
       if (
         previous &&
         (previous.snapshot.cursor > snapshot.cursor ||

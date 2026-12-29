@@ -58,6 +58,9 @@ test("close transport retains the caller's exact identity/preconditions and clas
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: accountId }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockImplementation(async () => Response.json(receipt));
   vi.stubGlobal("fetch", fetcher);
   const transport = await createTeamTransport(
@@ -67,7 +70,7 @@ test("close transport retains the caller's exact identity/preconditions and clas
   );
   await transport.closeEvent(input);
   await transport.closeEvent(input);
-  const calls = fetcher.mock.calls.slice(1);
+  const calls = fetcher.mock.calls.slice(2);
   expect(calls.map(([url]) => url)).toEqual(
     Array(2).fill("https://example.supabase.co/rest/v1/rpc/close_repair_event"),
   );

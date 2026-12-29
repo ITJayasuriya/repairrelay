@@ -1,3 +1,4 @@
+import { TeamRequestError } from "../api/team-error";
 import { useEffect, useState } from "react";
 import { liveQuery } from "dexie";
 import { listCachedTeamEvents, type Session } from "../local/team-cache";
@@ -14,18 +15,22 @@ export function TeamSavedEvents({
   onOpen: (id: string) => void;
 }) {
   const [events, setEvents] = useState<Events>([]);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   useEffect(() => {
     const subscription = liveQuery(() =>
       listCachedTeamEvents(session),
     ).subscribe({
       next: (rows) => {
         setEvents(rows);
-        setError(false);
+        setError("");
       },
-      error: () => {
+      error: (cause) => {
         setEvents([]);
-        setError(true);
+        setError(
+          cause instanceof TeamRequestError
+            ? cause.message
+            : "Saved events could not be read. Keep browser storage and try again.",
+        );
       },
     });
     return () => subscription.unsubscribe();
@@ -39,9 +44,7 @@ export function TeamSavedEvents({
         the server accepts it.
       </p>
       {error ? (
-        <p role="alert">
-          Saved events could not be read. Keep browser storage and try again.
-        </p>
+        <p role="alert">{error}</p>
       ) : events.length === 0 ? (
         <p>No downloaded events for this account. Download one online first.</p>
       ) : (

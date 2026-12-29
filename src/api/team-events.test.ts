@@ -44,21 +44,27 @@ test("discovery uses bounded UUID keyset reads and rejects query injection befor
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockResolvedValue(Response.json([event]));
   vi.stubGlobal("fetch", fetcher);
   const transport = await createTeamTransport(config, account, "test-token");
   expect(await transport.listEvents(account)).toEqual([event]);
-  expect(fetcher.mock.calls[1]![0]).toBe(
+  expect(fetcher.mock.calls[2]![0]).toBe(
     `${config.url}/rest/v1/events?select=*&order=id.asc&limit=50&id=gt.${account}`,
   );
   await expect(transport.listEvents("x&owner_id=eq.anyone")).rejects.toThrow();
-  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(fetcher).toHaveBeenCalledTimes(3);
 });
 
 test("creation preserves caller identity and normalized payload across lost response retry", async () => {
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockRejectedValueOnce(new TypeError("network"))
     .mockResolvedValue(Response.json(event));
   vi.stubGlobal("fetch", fetcher);
@@ -67,8 +73,8 @@ test("creation preserves caller identity and normalized payload across lost resp
     reason: "unavailable",
   });
   expect(await transport.createEvent(input)).toEqual(event);
-  expect(fetcher.mock.calls[1]![1].body).toBe(fetcher.mock.calls[2]![1].body);
-  expect(JSON.parse(fetcher.mock.calls[2]![1].body)).toEqual({
+  expect(fetcher.mock.calls[2]![1].body).toBe(fetcher.mock.calls[3]![1].body);
+  expect(JSON.parse(fetcher.mock.calls[3]![1].body)).toEqual({
     p_event_id: eventId,
     p_title: "Bench",
     p_event_date: input.eventDate,
@@ -84,11 +90,16 @@ test("creation preserves caller identity and normalized payload across lost resp
     await expect(
       transport.createEvent({ ...input, ...patch }),
     ).rejects.toThrow();
-  expect(fetcher).toHaveBeenCalledTimes(3);
+  expect(fetcher).toHaveBeenCalledTimes(4);
 });
 
 test("creation rejects mismatched server identity, owner and event fields", async () => {
-  const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ id: account }));
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    );
   vi.stubGlobal("fetch", fetcher);
   const transport = await createTeamTransport(config, account, "test-token");
   for (const patch of [

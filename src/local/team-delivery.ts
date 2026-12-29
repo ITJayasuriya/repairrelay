@@ -1,3 +1,4 @@
+import { requireTeamVersion, teamSchemaVersion } from "../api/team-protocol";
 import { z } from "zod";
 import { teamAppliedSchema, teamCaseSchema } from "../api/team-contract";
 import { requireActive, teamCache, type Session } from "./team-cache";
@@ -8,7 +9,7 @@ import {
 } from "./team-outbox";
 
 const envelopeSchema = z.object({
-  p_schema_version: z.literal(1),
+  p_schema_version: z.literal(teamSchemaVersion),
   p_event_id: z.uuid(),
   p_command_id: z.uuid(),
   p_case_id: z.uuid(),
@@ -69,7 +70,7 @@ export async function prepareTeamDelivery(
         command.commandId,
       ];
       const envelope: TeamEnvelope = {
-        p_schema_version: 1,
+        p_schema_version: teamSchemaVersion,
         p_event_id: eventId,
         p_command_id: command.commandId,
         p_case_id: command.intent.caseId,
@@ -79,6 +80,7 @@ export async function prepareTeamDelivery(
       };
       const stored = await teamCache.deliveries.get(key);
       if (stored) {
+        requireTeamVersion(stored.envelope.p_schema_version);
         const delivery = deliverySchema.parse(stored);
         if (
           delivery.accountId !== session.accountId ||

@@ -19,14 +19,9 @@ import {
   type TeamMemberTransport,
 } from "./team-members";
 
-export class TeamRequestError extends Error {
-  constructor(
-    public readonly reason:
-      "authentication" | "permission" | "unavailable" | "rejected",
-  ) {
-    super(`Team request: ${reason}. Pending work is retained.`);
-  }
-}
+import { TeamRequestError } from "./team-error";
+import { requireTeamProtocol } from "./team-protocol";
+export { TeamRequestError } from "./team-error";
 
 // A pass captures one token. Never read a mutable SDK session while dispatching.
 // Verify identity with Auth, rather than trusting a decoded JWT or cached user.
@@ -55,6 +50,11 @@ export async function createTeamTransport(
         redirect: "error",
       });
       if (!response.ok) {
+        if (
+          response.status === 404 &&
+          path === "/rest/v1/rpc/read_repair_protocol"
+        )
+          throw new TeamRequestError("update_required");
         // PostgREST also exposes terminal domain/serialization rejections as 500.
         if (response.status === 500) {
           const failure = z.object({ code: z.string() }).safeParse(
@@ -96,6 +96,7 @@ export async function createTeamTransport(
   };
   const user = z.object({ id: z.uuid() }).parse(await request("/auth/v1/user"));
   if (user.id !== accountId) throw new TeamRequestError("authentication");
+  requireTeamProtocol(await request("/rest/v1/rpc/read_repair_protocol", {}));
   const transport: TeamTransport &
     TeamEventTransport &
     TeamMemberTransport & {

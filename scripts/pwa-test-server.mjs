@@ -46,6 +46,13 @@ const server = createServer(async (request, response) => {
     response.end("ok");
     return;
   }
+  if (url.pathname === "/rest/v1/rpc/read_repair_protocol") {
+    response.setHeader("Content-Type", "application/json");
+    response.end(
+      JSON.stringify({ command_versions: [1], snapshot_versions: [1] }),
+    );
+    return;
+  }
   if (
     url.pathname === "/auth/v1/user" ||
     url.pathname === "/rest/v1/rpc/bootstrap_repair_event"

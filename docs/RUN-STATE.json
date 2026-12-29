@@ -6,20 +6,24 @@
   "commit_target": 3,
   "completed_unit_ids": [
     "durable-membership-and-queue-receipt-times",
-    "atomic-time-rollback-legacy-and-cold-offline-regressions"
+    "atomic-time-rollback-legacy-and-cold-offline-regressions",
+    "authenticated-protocol-capability-boundary",
+    "explicit-update-required-and-raw-future-record-recovery"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["b4a7092"],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "ffe4f2a48f530e47edbb3a8dca0af43fa485a873",
+  "last_tested_sha": "b4a7092",
   "actual_test_results": [
-    "Timestamp working tree: check/64unit/build pass; final14affected storage+entry and2queue Chromium/WebKit pass;12productionPWA pass(13.6s); keyboard/Chromiumaxe/3601280screenshots inspected",
-    "No new SQL/realDB/LinuxCI/live pass yet; prior results historical"
+    "Final protocol application working tree: check/69unit/build pass;116productChromium/WebKit pass34.5s plus2corrected protocol cases pass5.6s;12productionPWA pass17.3s",
+    "SQL/RLS+6racegroups pass after verified local roster bookkeeping reconciliation and additive protocol migration;32real localDB browsergroups pass on frozen application including production11writes/lostresponse/revocation/accountswitch",
+    "Unknown future snapshot and frozen envelope remain exported exact with warning/noAuth; newer bootstrap cannot overwrite confirmed copy; original schema1retry remains byte-identical; Chromiumaxe/keyboard/nooverflow3601280 pass",
+    "No currentLinuxCI/localFirefox/hostedmigration/OAuth/device/deployment; prior evidence historical"
   ],
-  "next_action": "Commit reviewed timestamp slice, then implement authenticated protocol negotiation and explicit retained-work update/recovery errors. Prior public-push approval denial remains; no retry.",
+  "next_action": "Commit reviewed protocol slice. Then run new separate disposable local Supabase fresh migration verifier and real previous/current build PWA rollback rehearsal; preserve publication blocker.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-29T15:25:04.571175+00:00",
+  "updated_at": "2026-12-29T15:33:07.070101+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

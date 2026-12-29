@@ -1,3 +1,4 @@
+import { teamSchemaVersion } from "../api/team-protocol";
 import { requireActive, teamCache, type Session } from "./team-cache";
 import { readMembership, parseMembershipReview } from "./team-membership";
 import { readEventCreation } from "./team-event-creation";
@@ -27,7 +28,21 @@ export async function exportTeamRecovery(session: Session) {
         .toArray();
       const workspaces = [];
       for (const event of events) {
-        const workspace = await readTeamWorkspace(session, event.eventId);
+        // Recovery is for manual review: a future snapshot must remain downloadable
+        // even when this older client cannot render it. Never rewrite its contents.
+        const workspace =
+          event.snapshot.schema_version === teamSchemaVersion
+            ? await readTeamWorkspace(session, event.eventId)
+            : {
+                snapshot: event.snapshot,
+                confirmation: event.confirmation,
+                pending: await teamCache.commands
+                  .where("[accountId+eventId]")
+                  .equals([session.accountId, event.eventId])
+                  .toArray(),
+                warning:
+                  "Unsupported snapshot version; original device records for manual review only.",
+              };
         const deliveries = await teamCache.deliveries
           .where("[accountId+eventId]")
           .equals([session.accountId, event.eventId])

@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+test.beforeEach(async ({ page }) => {
+  await page.route("**/rest/v1/rpc/read_repair_protocol", (route) =>
+    route.fulfill({ json: { command_versions: [1], snapshot_versions: [1] } }),
+  );
+});
+
 const accountId = "10000000-0000-4000-8000-000000000001";
 test("roster paginates consistently, hides revoked and stale data and fences account switches", async ({
   page,
