@@ -282,19 +282,30 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   ).toContainText("3 queued");
   if (browserName === "chromium") {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    for (const width of [360, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.screenshot({
-        path: testInfo.outputPath(`team-workspace-${width}.png`),
-        fullPage: true,
-      });
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-    }
   }
+  for (const [width, font] of [
+    [320, 16],
+    [640, 16],
+    [1280, 16],
+    [1280, 32],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate((font) => {
+      document.documentElement.style.fontSize = `${font}px`;
+    }, font);
+    await page.screenshot({
+      path: testInfo.outputPath(`team-workspace-${width}-${font}.png`),
+      fullPage: true,
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "";
+  });
   expect(
     await page
       .locator("time")

@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import {
   outcomes,
   statusLabels,
@@ -21,6 +21,7 @@ export function CaseDetail({
   save: (action: CaseAction) => Promise<boolean>;
 }) {
   const [error, setError] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
   async function note(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -35,7 +36,9 @@ export function CaseDetail({
   return (
     <section className="detail" aria-labelledby="detail-title">
       <p className="eyebrow">At the bench · {item.reference}</p>
-      <h2 id="detail-title">{item.fault}</h2>
+      <h2 id="detail-title" ref={heading} tabIndex={-1}>
+        {item.fault}
+      </h2>
       <p>{item.category}</p>
       <div className="handoff">
         <strong>{statusLabels[item.status]}</strong>
@@ -52,7 +55,9 @@ export function CaseDetail({
             <button
               className="primary"
               disabled={busy}
-              onClick={() => void save({ kind: "claim" })}
+              onClick={async () => {
+                if (await save({ kind: "claim" })) heading.current?.focus();
+              }}
             >
               Claim in demo
             </button>
@@ -97,7 +102,8 @@ export function CaseDetail({
                   const outcome = outcomes.find(
                     (o) => o === data.get("outcome"),
                   );
-                  if (outcome) await save({ kind: "close", outcome });
+                  if (outcome && (await save({ kind: "close", outcome })))
+                    heading.current?.focus();
                 }}
               >
                 <label>

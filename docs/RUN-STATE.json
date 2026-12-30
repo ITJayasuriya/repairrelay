@@ -1,39 +1,40 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-30",
-  "state": "blocked_other",
-  "planned_daily_goal": "Owner-only closed-event deletion, pending-safe device clearing, explicit retention and recovery evidence",
+  "local_date": "2026-12-31",
+  "state": "in_progress",
+  "planned_daily_goal": "Close desktop accessibility/reflow and constrained-network UI release gaps with real browser evidence and necessary fixes",
   "commit_target": 2,
   "completed_unit_ids": [
-    "owner-only-content-free-event-deletion",
-    "pending-safe-device-purge-and-session-fence",
-    "realDB-deletion-loss-reload-and-other-device-recovery",
-    "fresh8migration8SQL-RLS-rehearsal",
-    "actual-v8-v9-deletion-and-case-artifact-rollback",
-    "retention-contributor-and-rollout-guide",
-    "existing-production-demo-journey"
+    "keyboard-continuity-and-native-filter-sizing",
+    "134-local-product-browser-regressions",
+    "desktop-reflow-and-browser-preference-evidence"
   ],
-  "actual_commit_shas": ["d4841ebe168471eb81d789d5f3979ace15e7f7ad"],
+  "actual_commit_shas": [],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "d4841ebe168471eb81d789d5f3979ace15e7f7ad",
+  "last_tested_sha": "8df39fc plus reviewed accessibility worktree; exact feature SHA recorded after commit",
   "actual_test_results": [
-    "Exact d4841eb application: check/71unit/build pass; complete128ChromiumWebKit product cases pass1.3m; all35real localSupabase browser groups pass.",
-    "8SQL/RLS suites and7racegroups pass, including owner isolation, atomic deletion rollback and concurrent create/deletion retries.",
-    "Fresh unique local stack:8migrations and8SQL/RLS suites pass; own containers/volumes/temp removed, original stack preserved. Evidence recorded after cleanup.",
-    "Actual ecb041f(v8)->d4841eb(v9)->old->new artifacts:4ChromiumWebKit cases pass19.7s. Exact newer deletion request/snapshot retained and current app recovers it. Older app lacks deletion controls/count/export; limitation documented.",
-    "Normal productionPWA12pass14.6s/4explicit skips without reviewed ref; actual4passed separately. Finalready-checklist2cases pass3.2s;360/1280screenshots/keyboard/nativevalidation/Chromiumaxe inspected.",
-    "Existing productionHTTP200revision1507fff mobileintake/claim/offlinenote/online reload persistence/nooverflow verified;Pagesonly, nodeployment.",
-    "Initial offline mock, account-error assertion and WebKit SW fixture assumptions corrected before final passes. No currentLinuxCI/localFirefox/hostedGoogleOAuth/physical-phone/humanAT/constrainedWAN/pilot pass."
+    "check passed; 71 unit tests passed; production build passed",
+    "Full134 Chromium/WebKit product cases passed55.5s; three intended regression failures before fixes",
+    "Inspected320/640/1280team pending/error and doubled1280roottext; Chromium forced-colour/reduced-motion/axe pass",
+    "Native Safari200%confirmed/300%intake+claim reflow on8df39fc; actual400%/humanAT/physicalphones unverified"
   ],
-  "next_action": "Owner must explicitly authorize publishing existing build/member-controls source/docs to public ITJayasuriya/repairrelay. Then push preserved branch once/open one main PR/fullbranch review/exacthead Linux CI/normal merge/checked hosted additive migrations+GoogleOAuth/team journey+deployment. Do not retry or alternate route before approval. Independent next existing run: remaining desktop accessibility/zoom/forced-colours/reduced-motion and constrained-network UI evidence; real devices/AT/pilot and stable release/tag remain gates.",
+  "next_action": "Commit reviewed accessibility increment only, then execute opt-in production500case/5000note real-local-DB UI timing harness under baseline and150msRTT/1.6Mbps/4xCPU profiles. No publication retry.",
   "dirty_files": [
-    "retention source, migration and regression tests",
     "docs/RUN-STATE.json",
-    "docs/STATUS.md"
+    "docs/STATUS.md",
+    "docs/accessibility.md",
+    "docs/decisions/041-accessibility-release-audit.md",
+    "src/features/cases/CaseDetail.tsx",
+    "src/team/TeamApp.tsx",
+    "src/style.css",
+    "tests/accessibility.spec.ts",
+    "tests/team-entry.spec.ts",
+    "scripts/measure-workspace-ui.mjs",
+    "scripts/test-workspace-offline.mjs"
   ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2026-12-30T16:55:12.354457+00:00",
+  "updated_at": "2026-12-30T19:56:37.846778+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -51,7 +52,7 @@
   },
   "ci": {
     "tested_sha": null,
-    "result": "No current-head LinuxCI/publication after prior automatic approval rejection. Local final check71unit/build plus128product/12PWA/4actualrollback/35realDB/8SQLRLS7races/fresh8migration8SQL pass on applicationd4841eb; later commit changes harness/docs only."
+    "result": "No current-head LinuxCI/publication after prior automatic approval rejection. Exact final8df39fc local check71unit/build pass; identical applicationd4841eb passed128product/12PWA/4actualrollback/35realDB/8SQLRLS7races/fresh8migration8SQL. LocalFirefox/hostedOAuth/phones/humanAT/pilot remain unverified."
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
@@ -64,28 +65,27 @@
     "this_run_deployed": false,
     "verified_revision": "1507fff"
   },
-  "delivery_notes": "December30 target2 retained; first meaningful source commitd4841eb, second actual compatible artifact/freshDB/retention-guide unit ready to commit. Prior17local commits preserved. Day36:6days aftertoday throughJan5; integration blocked sinceDec25, fullv1 incomplete/deadline at risk. No quota/dependency/newautomation/subagent/paidservice/hostedmutation.",
+  "delivery_notes": "December30 target2 retained/actual2 meaningful commits d4841eb and8df39fc. Prior17preserved;19totalunpublished above origin/main569853b. Owner deletion/device retention and actual v8-v9 recovery/fresh8migration evidence delivered locally. Day36:6days aftertoday throughJan5; integration blocked sinceDec25;fullv1 incomplete/deadline at risk. No quota/dependency/newautomation/subagent/paidservice/hostedmutation/deployment.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-29",
-    "planned_daily_goal": "Durable truthful confirmation times, explicit protocol update/recovery, fresh migration setup and actual compatible artifact rollback",
-    "commit_target": 3,
+    "local_date": "2026-12-30",
+    "planned_daily_goal": "Owner-only closed-event deletion, pending-safe device clearing, explicit retention and recovery evidence",
+    "commit_target": 2,
     "actual_commit_shas": [
-      "b4a70929f6e85ff8d45fcf4e738f90fa43a2b9aa",
-      "a9006a290524574bbf0f074224cd98bbdeef57fe",
-      "ecb041f0136510d64722ddadab4acf23d5c6c91b"
+      "d4841ebe168471eb81d789d5f3979ace15e7f7ad",
+      "8df39fcf5c3f796aca6e12ff81c5280f64c79dac"
     ],
     "completed_unit_ids": [
-      "durable-membership-and-queue-receipt-times",
-      "atomic-time-rollback-legacy-and-cold-offline-regressions",
-      "authenticated-protocol-capability-boundary",
-      "explicit-update-required-and-raw-future-record-recovery",
-      "separate-fresh-local-stack-all-migrations-and-SQL-RLS",
-      "actual-previous-current-production-artifact-upgrade-rollback",
+      "owner-only-content-free-event-deletion",
+      "pending-safe-device-purge-and-session-fence",
+      "realDB-deletion-loss-reload-and-other-device-recovery",
+      "fresh8migration8SQL-RLS-rehearsal",
+      "actual-v8-v9-deletion-and-case-artifact-rollback",
+      "retention-contributor-and-rollout-guide",
       "existing-production-demo-journey"
     ]
   },

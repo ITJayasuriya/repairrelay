@@ -41,3 +41,18 @@ Chromiumaxe passed.360/1280screenshots inspected; no horizontal overflow and tex
 inputs compute16px. The previous/current PWA pending-deletion state was also
 inspected at360px. These do not close the humanAT/physical-device/zoom/forced-colour
 and reduced-motion trials listed above.
+
+31 December desktop audit: three reproduced issues were fixed: team skip focus,
+demo claim/close focus continuity and14px demo filter text. New keyboard/reflow/
+preference regressions and the full134Chromium/WebKit suite pass. Full team
+pending/error forms at320/640/1280px and doubled root text at1280px have no
+horizontal overflow; screenshots inspected in both engines. Chromium forced
+colours retains selected-ticket borders and visible keyboard outlines. Reduced
+motion has no running page animations. Chromium axe passes. These are browser
+emulations, not a Windows high-contrast user trial.
+
+Native Safari additionally passed intake and claim/reflow at200% and300% on the
+preceding8df39fc build;200% was confirmed in the site's zoom menu. Safari's menu
+stops at300%. The new automation separately exercises320px reflow and200%text
+sizing; neither is a claim of actual400%zoom. See[review041](decisions/041-accessibility-release-audit.md).
+Actual400%, physical phones, human VoiceOver/Safari and NVDA/Firefox remain open.

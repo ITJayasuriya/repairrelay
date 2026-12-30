@@ -1,17 +1,31 @@
 # Status
 
-Latest — 30 December: owner-only closed-event deletion and pending-safe clearing
-of an account's device copy shipped locally in d4841eb. Check/71unit/build,
-128Chromium-WebKit product cases,35realDBbrowser groups,8SQL/RLS suites and7race
-groups passed. A separate fresh stack passed all8migrations/8SQL suites and was
-removed. Actual previousv8/currentv9 artifact4cases passed, preserving newer
-deletion intent through rollback/current-app recovery. Daily target2; firstcommit
-complete, release evidence/guide is the second unit. Prior17local commits preserved.
-Public integration still needs explicit trusted publication authorization after
-the earlier automatic approval rejection; no push/merge/hosted write/deployment.
-Existing live1507fff verified. Six days remain after today through5January;
-fullv1 incomplete/at risk. Next: exact-headLinuxCI/fullbranchreview/normalmerge,
-hosted migrations and GoogleOAuth/team journey, device/AT/WAN/pilot and release/tag.
+Latest — 30 December: owner-only deletion of closed events and safe clearing of
+an account's device copy are implemented locally. Two meaningful commits match
+today's target of two: d4841eb (feature) and 8df39fc (actual artifact recovery,
+fresh database evidence and retention guide). The previous 17 local commits are
+preserved; 19 commits remain unpublished above origin/main.
+
+Exact final 8df39fc passed check, 71 unit tests and build. Its application/schema
+source is identical to d4841eb, which passed 128 Chromium/WebKit product cases,
+35 real local Supabase browser groups, eight SQL/RLS suites and seven race groups.
+Standard production PWA tests: 12 passed. Actual previous v8/current v9 artifact
+rollback: four passed, including preserved deletion intent and current-app recovery.
+A fresh disposable stack passed all eight migrations and eight SQL/RLS suites,
+then was removed. Review findings in decisions 039/040 are resolved.
+
+The existing live demo still serves 1507fff and passed mobile intake, claim,
+offline note and online reload persistence. No deployment, hosted mutation or
+publication retry occurred. Automatic approval review previously rejected the
+public source/docs push for missing trusted publication authorization. The owner
+must explicitly authorize publishing build/member-controls to ITJayasuriya/repairrelay.
+Then require whole-branch review, exact-head Linux CI, normal merge and checked
+hosted migrations/Google OAuth/team verification before deployment.
+
+Six calendar days remain after today through 5 January. Full v1 is incomplete
+and the deadline is at risk. Physical devices, human assistive technology,
+constrained-network UI measurements and external organiser/volunteer/pilot
+validation remain open. See event-retention.md and release-verification.md.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1798,3 +1812,28 @@ after spacing changes; keyboard/native validation/offline error andChromiumaxe
 pass. Application/migration source remains exactlyd4841eb; the second commit adds
 its actual compatibility harness/evidence and contributor/retention documentation.
 No structural findings remain in039/040; fullunpublishedbranchreview stillrequired.
+
+Final record 2026-12-30T16:56:56.411688+00:00: actual commits d4841ebe168471eb81d789d5f3979ace15e7f7ad
+and 8df39fcf5c3f796aca6e12ff81c5280f64c79dac. Exact final check/71unit/build pass;
+application/schema equality with the fully browser/DB-tested feature revision
+verified. Target two, actual two. State blocked_other, not completed_day, because
+public integration and required v1 gates remain. Final checkpoint/status only are
+intentionally modified after the evidence commit. Own writer lock is released on
+exit; no quota failure or completed delivery day is fabricated.
+
+31 December — daily target two selected once;19prior unpublished commits preserved.
+Implemented three reproduced accessibility corrections: focusable team skip
+anchor, stable ticket-heading focus after successful demo claim/close, and16px
+filter text through deletion of a compact label override. New keyboard/reflow/
+preference tests plus full134Chromium/WebKit product cases pass(55.5s); check,
+71unit tests and build pass. First regression run failed all three intended
+assertions before fixes. A macOS WebKit traversal assumption was corrected to
+Option-Shift-Tab, then passed. Review041 has no unresolved structural blocker.
+Both-engine320/640/1280team pending/error screenshots, doubled1280root-text and
+Chromium forced-colour selection were inspected; no overflow. Native Safari200%
+confirmed/300%intake+claim reflow checked on preceding8df39fc, settings restored.
+Actual400%/phones/humanAT/pilot remain unverified. No hosted mutation/deployment.
+Next coherent unit: production500case/5000note UI acknowledgment/restore and
+100-command manual sync measurements using real local Auth/Postgres, with explicit
+CDP network/CPU profiles and raw samples. Existing publication blocker retained;
+no push retry, LinuxCI, merge or v1 completion is claimed.

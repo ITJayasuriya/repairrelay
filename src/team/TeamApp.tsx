@@ -86,7 +86,7 @@ export function TeamApp({
         <span className="mode">Team mode · separate from demo</span>
         <a href="/demo">Local demo</a>
       </header>
-      <main id="team" className="team-entry">
+      <main id="team" className="team-entry" tabIndex={-1}>
         <p className="eyebrow">The shared repair bench</p>
         <h1>Connect your team</h1>
         <p>
