@@ -88,7 +88,7 @@ Never substitute a hosted URL, reset hosted data, log fixture credentials or run
 untrusted fork code with production credentials.
 
 PostgREST can expose terminal SQL55000 domain rejections as HTTP500. The transport
-classifies that code only for the three known mutation RPCs as rejected; unknown
+classifies that code only for the known mutation RPCs as rejected; unknown
 500 responses remain unavailable. This prevents endless automatic retry of late
 closed-event work while retaining the original request for review.
 

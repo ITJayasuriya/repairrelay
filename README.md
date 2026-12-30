@@ -16,8 +16,10 @@ exact-account member management, foreground sync and explicit conflict review.
 These are tested against disposable local Supabase; the public demo currently
 serves the earlier independent demo revision. The local source also implements
 server-confirmed event closure, reviewed ORDS0.3 summaries, a static offline shell,
-safe waiting updates and explicit reopening of downloaded team work offline.
+safe waiting updates, explicit reopening of downloaded team work offline and
+owner-confirmed deletion with pending-safe device clearing.
 See [offline team work](docs/team-offline.md) and [device storage](docs/offline-app.md).
+See [event retention](docs/event-retention.md) for deletion, retry and copy limits.
 These changes still need current-head Linux CI, integration and deployment.
 Do not enter visitor personal information. No pilot results or full v1 completion
 are claimed.

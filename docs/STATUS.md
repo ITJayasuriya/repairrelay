@@ -1,15 +1,17 @@
 # Status
 
-Latest — 29 December: durable role/queue receipt times and explicit protocol
-update/recovery shipped locally; fresh isolated database migration/SQL suites and
-actual previous/current PWA artifact upgrade/rollback verified. Target3; three
-meaningful commits: b4a7092, a9006a2, ecb041f. Final check/69unit/build,118Chromium-WebKit,
-12normalPWA and2separateactualrollback cases pass. SQL/RLS+6races and32realDBbrowser
-groups pass. Prior14unpublished commits preserved. Publication remains blocked by
-the earlier automatic approval rejection; no push/PR/LinuxCI/hosted write/deploy.
-Existing live1507fff verified. Seven days remain after today through5January;
-fullv1 incomplete/at risk. Next: authorised event deletion/retention and remaining
-hosted/teamOAuth/device/AT/WAN/pilot/release gates. See release-verification.md.
+Latest — 30 December: owner-only closed-event deletion and pending-safe clearing
+of an account's device copy shipped locally in d4841eb. Check/71unit/build,
+128Chromium-WebKit product cases,35realDBbrowser groups,8SQL/RLS suites and7race
+groups passed. A separate fresh stack passed all8migrations/8SQL suites and was
+removed. Actual previousv8/currentv9 artifact4cases passed, preserving newer
+deletion intent through rollback/current-app recovery. Daily target2; firstcommit
+complete, release evidence/guide is the second unit. Prior17local commits preserved.
+Public integration still needs explicit trusted publication authorization after
+the earlier automatic approval rejection; no push/merge/hosted write/deployment.
+Existing live1507fff verified. Six days remain after today through5January;
+fullv1 incomplete/at risk. Next: exact-headLinuxCI/fullbranchreview/normalmerge,
+hosted migrations and GoogleOAuth/team journey, device/AT/WAN/pilot and release/tag.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
@@ -1757,3 +1759,42 @@ create/delete retries. Source stayed frozen during these final browser runs.
 No LinuxCI/localFirefox/hostedOAuth/device pass is implied. Strict review039 has
 no unresolved structural blocker in today's feature. The next commit will add
 actualv8/v9 rollback/fresh migration evidence and the retention operating guide.
+
+30December release-rehearsal acceptance: actualecb041f(v8) andd4841eb(v9) artifacts
+pass all4Chromium/WebKit cases(19.7s). Frozen case/note work remains usable offline
+through rollback; a newerv9deletion request survives the oldv8app byte-identically
+and is recovered/sent under the current app. The older UI cannot display/export
+that new feature; this limit is documented. The initial WebKit test failed because
+its service-worker API request bypassed a context mock; a localhost fixture and
+successful-download assertion fixed the test, then all4cases passed. Review040
+finds no structural blocker. No production source changed afterd4841eb.
+
+Fresh uniquely named local stack applied all8migrations to an empty repair DB and
+passed8SQL/RLS suites; its containers/volumes/temp files were removed, original
+stack preserved. Non-sensitive evidence and the owner/volunteer retention guide
+are committed with this second unit. LiveHTTP200revision1507fff mobileintake/claim/
+offlinenote/online reload persistence and nooverflow verified; onlyPages requests,
+screenshot inspected. No deployment. PR47stillfcfbb8a greenCI52785157610 but package
+content/prepare changes remain unreviewed; PR45head6b6fcb0 is the prior failed
+optional dependency bundle. No necessary reviewed merge is waiting.
+
+Day36pace: six calendar days remain after today through5January. Publication has
+blocked integration since25December; this is material integration time lost, not
+a quota failure or a completed delivery day. All local software gates described
+here do not replace current-headLinuxCI, fullunpublishedbranchreview, hosted
+additive migration/actualGoogleOAuth/team journey, device/humanAT/constrainedWAN
+UI evidence and missingorganiser/volunteer/pilot validation. No stablev1tag or
+completion promise is made. Owner action remains explicit authorization to publish
+build/member-controls to publicITJayasuriya/repairrelay; automatic approval review
+previously rejected that exact public push for missing trusted authorization.
+No retry/alternate route was used. No new automation/subagent/paid service/package
+or hosted mutation. Finalcheckpoint/status remain dirty after the evidence commit.
+
+30December final release verification: standard productionPWA12cases passed(14.6s),
+with4explicit actual-artifact skips when no previous ref is supplied; those4
+passed separately with the reviewed ref(19.7s). Finalcheck/71unit/build passed.
+Final360/1280ready-checklist screenshots were recaptured/inspected in both engines
+after spacing changes; keyboard/native validation/offline error andChromiumaxe
+pass. Application/migration source remains exactlyd4841eb; the second commit adds
+its actual compatibility harness/evidence and contributor/retention documentation.
+No structural findings remain in039/040; fullunpublishedbranchreview stillrequired.

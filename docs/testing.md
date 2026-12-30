@@ -183,3 +183,25 @@ rehearses an actual old/new production artifact upgrade and rollback. Follow
 actual evidence and limits. These optional heavier rehearsals supplement the
 normal required product/PWA/SQL/realDB suites; a skipped rollback case is not a
 passed rollback. No hosted database reset is permitted.
+
+## Event deletion and device retention (30December)
+
+At applicationd4841eb, check/71unit/build and complete128Chromium/WebKit product
+cases passed(1.3m). Eight SQL/RLS suites and seven real race groups passed. All35
+real localSupabase browser groups passed on the frozen source, including the
+new rendered deletion journey in scripts/test-workspace-deletion.mjs.
+
+New storage tests verify reservation/receipt/purge rollback, pending-work checks,
+exact retry after reload, other account/event preservation and late second-tab
+response fencing. UI tests verify deliberate native consent, delayed send, lost
+response, repairer local clearing, offline failure, focus/Chromiumaxe and360/1280
+screenshots. Their first offline fixture mistakenly fulfilled its network mock
+while offline; explicit abort corrected the test. An older exact account-message
+assertion also failed before ordinary copy was restored and all suites reran.
+
+Fresh8migration/8SQL/RLS and actual previousv8/currentv9 artifact preservation
+are recorded in[release verification](release-verification.md). The old artifact
+does not understand the newer deletion controls; the current app must recover
+those untouched records. See[event retention](event-retention.md) for pending
+work and other-device/provider-backup limits. CurrentLinuxCI/localFirefox,
+hostedOAuth and human/device/pilot checks remain unverified.

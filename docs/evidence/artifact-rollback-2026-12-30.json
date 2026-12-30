@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-30T16:53:06.441588+00:00",
+  "application_revision": "d4841ebe168471eb81d789d5f3979ace15e7f7ad",
+  "previous_revision": "ecb041f0136510d64722ddadab4acf23d5c6c91b",
+  "command": "REPAIRRELAY_ROLLBACK_REF=ecb041f0136510d64722ddadab4acf23d5c6c91b npm run test:rollback:local",
+  "result": "4passed Chromium/WebKit (19.7s)",
+  "assertions": [
+    "Two real production source artifacts with equal checked dependency lock; v8 to v9 to v8 and back to v9",
+    "Natural waiting activation only after old tab closes; no forced reload or storage downgrade",
+    "Frozen intake bytes, dependent notes and confirmation times retained; new offline note after rollback",
+    "Immutable v9 deletion request and exact snapshot survive old v8 artifact unchanged; current app recovers and sends original ID/versions",
+    "Confirmed deletion removes content and retains one minimal receipt; request remains bound to original identity",
+    "Mobile pending-deletion screenshot inspected; existing artifact journey also checks keyboard, Chromiumaxe and no overflow"
+  ],
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "limits": "Synthetic localhost fixture API and reused installed dependencies. v8 app has no deletion controls or deletion-aware pending count/export; return to current app to inspect or finish preserved deletion rows. No hosted rollback/deployment/LinuxFirefox/physical-phone/humanAT claims. Application source/migrations exactly d4841eb; test harness changed afterward.",
+  "initial_failure": "WebKit service-worker requests bypassed the newly added context route mock, so initial bootstrap never saved an event. Moved fixture into actual localhost test server, waited for successful download, and reran all four cases successfully."
+}

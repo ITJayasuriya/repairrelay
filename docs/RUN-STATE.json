@@ -1,31 +1,39 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-30",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Owner-only closed-event deletion, pending-safe device clearing, explicit retention and recovery evidence",
   "commit_target": 2,
   "completed_unit_ids": [
     "owner-only-content-free-event-deletion",
-    "pending-safe-device-purge-and-session-fence"
+    "pending-safe-device-purge-and-session-fence",
+    "realDB-deletion-loss-reload-and-other-device-recovery",
+    "fresh8migration8SQL-RLS-rehearsal",
+    "actual-v8-v9-deletion-and-case-artifact-rollback",
+    "retention-contributor-and-rollout-guide",
+    "existing-production-demo-journey"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["d4841ebe168471eb81d789d5f3979ace15e7f7ad"],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": null,
+  "last_tested_sha": "d4841ebe168471eb81d789d5f3979ace15e7f7ad",
   "actual_test_results": [
-    "Frozen working tree: check/71unit/build pass; complete128ChromiumWebKit product cases pass1.3m; all35real localSupabase browser groups pass.",
-    "8SQL/RLS suites and7racegroups pass, including deletion authorization/isolation/rollback and create/deletion concurrency.",
-    "Chromiumaxe and360/1280screenshots inspected. Initial mocked-offline fixture and ordinary account-error-copy assertion corrected before final passes.",
-    "No currentLinuxCI/localFirefox/hostedGoogleOAuth/phones/humanAT/pilot pass."
+    "Exact d4841eb application: check/71unit/build pass; complete128ChromiumWebKit product cases pass1.3m; all35real localSupabase browser groups pass.",
+    "8SQL/RLS suites and7racegroups pass, including owner isolation, atomic deletion rollback and concurrent create/deletion retries.",
+    "Fresh unique local stack:8migrations and8SQL/RLS suites pass; own containers/volumes/temp removed, original stack preserved. Evidence recorded after cleanup.",
+    "Actual ecb041f(v8)->d4841eb(v9)->old->new artifacts:4ChromiumWebKit cases pass19.7s. Exact newer deletion request/snapshot retained and current app recovers it. Older app lacks deletion controls/count/export; limitation documented.",
+    "Normal productionPWA12pass14.6s/4explicit skips without reviewed ref; actual4passed separately. Finalready-checklist2cases pass3.2s;360/1280screenshots/keyboard/nativevalidation/Chromiumaxe inspected.",
+    "Existing productionHTTP200revision1507fff mobileintake/claim/offlinenote/online reload persistence/nooverflow verified;Pagesonly, nodeployment.",
+    "Initial offline mock, account-error assertion and WebKit SW fixture assumptions corrected before final passes. No currentLinuxCI/localFirefox/hostedGoogleOAuth/physical-phone/humanAT/constrainedWAN/pilot pass."
   ],
-  "next_action": "Commit tested event-retention vertical feature. Then verify actual ecb041f(v8) -> new(v9) -> old artifact rollback, including retained deletion requests, fresh8migration SQL suites and document limits.",
+  "next_action": "Owner must explicitly authorize publishing existing build/member-controls source/docs to public ITJayasuriya/repairrelay. Then push preserved branch once/open one main PR/fullbranch review/exacthead Linux CI/normal merge/checked hosted additive migrations+GoogleOAuth/team journey+deployment. Do not retry or alternate route before approval. Independent next existing run: remaining desktop accessibility/zoom/forced-colours/reduced-motion and constrained-network UI evidence; real devices/AT/pilot and stable release/tag remain gates.",
   "dirty_files": [
     "retention source, migration and regression tests",
     "docs/RUN-STATE.json",
     "docs/STATUS.md"
   ],
-  "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-30T16:40:54.500684+00:00",
+  "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
+  "updated_at": "2026-12-30T16:55:12.354457+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -43,7 +51,7 @@
   },
   "ci": {
     "tested_sha": null,
-    "result": "No current-headLinuxCI/publication after prior automatic approval rejection. Finalecb041f local check69unit/build pass; identical application full118product/12PWA/2realartifactrollback and32realDB/SQLRLS6races pass. Fresh7migration7SQL/RLS pass. LocalFirefox/hostedOAuth/devices/AT/pilot remain unrun."
+    "result": "No current-head LinuxCI/publication after prior automatic approval rejection. Local final check71unit/build plus128product/12PWA/4actualrollback/35realDB/8SQLRLS7races/fresh8migration8SQL pass on applicationd4841eb; later commit changes harness/docs only."
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
@@ -52,11 +60,11 @@
     "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
     "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
     "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified",
-    "last_verified_at": "2026-12-29T15:41:01.131758+00:00",
+    "last_verified_at": "2026-12-30T16:55:12.354557+00:00",
     "this_run_deployed": false,
     "verified_revision": "1507fff"
   },
-  "delivery_notes": "December29 target3retained/actual3meaningfulcommits b4a7092,a9006a2,ecb041f. Prior14unpublished preserved;17totalabove originmain569853b. Durabletimes/protocolrecovery/freshDB/actualartifactrollback delivered locally; no publication/deployment/hostedmutation/quota/dependency/newautomation/subagent. Day35pace:7days aftertoday throughJan5, deadlineatrisk; integrationblocksinceDec25;fullv1incomplete.",
+  "delivery_notes": "December30 target2 retained; first meaningful source commitd4841eb, second actual compatible artifact/freshDB/retention-guide unit ready to commit. Prior17local commits preserved. Day36:6days aftertoday throughJan5; integration blocked sinceDec25, fullv1 incomplete/deadline at risk. No quota/dependency/newautomation/subagent/paidservice/hostedmutation.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
@@ -101,5 +109,19 @@
     ],
     "on_integrated_main": ["2c47a86", "cd039ff"],
     "daily_counted": false
+  },
+  "pr_triage": {
+    "at": "2026-12-30T16:55:12.354560+00:00",
+    "pr47": {
+      "head": "fcfbb8a98208afc28004177550a142b30d849bb4",
+      "ci_run": 52785157610,
+      "result": "success; optional3-package minimatch/tooling change; package contents/prepare changes not yet approved, no merge"
+    },
+    "pr45": {
+      "head": "6b6fcb0c2f62d253f0be17d0c1ce514a518dc5c1",
+      "ci_run": 52103491863,
+      "result": "failure; optional bundled upgrades, no merge"
+    },
+    "necessary_reviewed_ready_pr": null
   }
 }

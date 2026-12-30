@@ -33,3 +33,11 @@ cancelled unsaved-form confirmation; then VoiceOver/Safari and NVDA/Firefox with
 an actual operator. Record browser/device versions, task, observed issue,
 severity and fix/remaining action. Keep untested combinations visible in release
 notes. Do not close these gates because the deadline arrives.
+
+30December retention addition: native disclosure, fieldsets/legends, labelled
+checkboxes, typed permanent-deletion confirmation, pending-request focus, error/
+status text and repairer local clearing passed Chromium/WebKit journeys atd4841eb.
+Chromiumaxe passed.360/1280screenshots inspected; no horizontal overflow and text
+inputs compute16px. The previous/current PWA pending-deletion state was also
+inspected at360px. These do not close the humanAT/physical-device/zoom/forced-colour
+and reduced-motion trials listed above.

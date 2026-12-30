@@ -2,7 +2,7 @@
 
 Live demo URL: https://isuru-repairrelay.pages.dev/demo
 
-Last verified27December2026: HTTP200, revision1507fff, mobile intake/claim/offline note/online reload persistence. Later local member, export and event-close work is not deployed; read docs/STATUS.md for the publication blocker and exact tested revisions.
+Last verified30December2026: HTTP200, revision1507fff, mobile intake/claim/offline note/online reload persistence. Later local member, export, closure and deletion work is not deployed; read docs/STATUS.md for the publication blocker and exact tested revisions.
 
 Build with npm run build. Deploy the checked revision using npm run deploy -- --project-name isuru-repairrelay --branch main. Wrangler uses the owner-approved limited Pages OAuth sign-in in the Mac keychain. This local sign-in is not available to GitHub-hosted CI. No cloud token is committed.
 
@@ -18,3 +18,10 @@ local device access does not authenticate or authorize server writes. Different
 accounts and explicit signout invalidate the saved account fence without deleting
 recovery records. Deployment/current-head CI remain blocked; these are local
 source capabilities, not a claim about the current public build.
+
+Owner-only deletion of closed events and every volunteer's device-copy clearing
+are documented in [event retention](event-retention.md). Apply only reviewed
+additive migrations; deletion deliberately removes live content and keeps a small
+private retired identity. Local fresh setup/rollback evidence is not hosted
+rollout approval. Other devices, downloaded files and provider backups have their
+own retention limits; pending work is never silently discarded.

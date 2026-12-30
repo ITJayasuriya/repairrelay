@@ -1,9 +1,8 @@
 # Local release setup and compatible rollback
 
-29 December2026. These are local release rehearsals, not a production deployment
+30 December2026. These are local release rehearsals, not a production deployment
 or a v1 tag. The public demo still serves1507fff. Required LinuxCI, hosted schema/
-Google OAuth integration, physical-device/AT checks, authorised event deletion
-and external pilot evidence remain separate gates.
+Google OAuth integration, physical-device/AT checks and external pilot evidence remain separate gates.
 
 ## A fresh disposable database
 
@@ -66,3 +65,33 @@ a future schema/removal, changed dependencies, arbitrary database down-migration
 or the hosted Cloudflare deployment process. Retain the actual checked artifacts
 when deploying. A rollback uses the complete previous PWA artifact and the existing
 additive server/schema contract; never clear volunteer storage to force it.
+
+## Additivev9 retention rehearsal —30December
+
+At applicationd4841eb, a new separate disposable stack applied all eight
+migrations, started with zero repair events and passed all eight SQL/RLS suites.
+Only this stack/volumes/temp files were removed; the original stack was preserved.
+[Actual fresh evidence](evidence/fresh-database-2026-12-30.json) records hashes,
+revision and environment. The original stack separately passed seven race groups
+and35realAuth/REST/browser groups, including deletion commit/lost response/retry,
+another device's retained late note and deliberate volunteer-copy clearing.
+
+The reviewed previous source isecb041f(IndexedDBv8), current applicationd4841eb(v9),
+with the same dependency lockfile. The actual artifact rehearsal now also saves a
+v9deletion request, restores the old v8app, compares the exact raw request and
+snapshot, returns to the current app and completes the original request. The
+older app cannot display/export the newer deletion feature; keep its unknown
+records intact and return to the current app to finish. This is data preservation
+and current-app recovery, not feature parity in the old UI. The existing frozen
+case/note/offline-write rollback remains separately covered.
+
+Use the current source with the reviewed ref:
+
+```sh
+REPAIRRELAY_ROLLBACK_REF=ecb041f0136510d64722ddadab4acf23d5c6c91b npm run test:rollback:local
+```
+
+The[retention guide](event-retention.md) defines what deletion removes and what it
+cannot erase. No hosted down-migration, server reset or browser clear is a rollback
+step. Full current-head LinuxCI/publication/normal merge/hostedOAuth/deployment
+remain blocked separately.

@@ -95,6 +95,11 @@ const types = {
   ".svg": "image/svg+xml",
   ".webmanifest": "application/manifest+json",
 };
+async function fixtureInput(request) {
+  let body = "";
+  for await (const chunk of request) body += chunk;
+  return JSON.parse(body);
+}
 const server = createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1:4175");
   response.setHeader("Cache-Control", "no-store");
@@ -102,6 +107,23 @@ const server = createServer(async (request, response) => {
     version = url.pathname.endsWith("two") ? "two" : "one";
     broken = url.searchParams.has("broken");
     response.end("ok");
+    return;
+  }
+  if (url.pathname === "/rest/v1/rpc/delete_repair_event") {
+    const input = await fixtureInput(request);
+    assert.equal(input.p_event_id, "20000000-0000-4000-8000-000000000003");
+    assert.equal(input.p_expected_change_seq, 3);
+    assert.equal(input.p_expected_membership_version, 1);
+    response.setHeader("Content-Type", "application/json");
+    response.end(
+      JSON.stringify({
+        status: "deleted",
+        event_id: input.p_event_id,
+        owner_id: "10000000-0000-4000-8000-000000000001",
+        command_id: input.p_command_id,
+        deleted_at: "2026-12-30T12:00:00Z",
+      }),
+    );
     return;
   }
   if (url.pathname === "/rest/v1/rpc/apply_repair_command") {
@@ -126,6 +148,10 @@ const server = createServer(async (request, response) => {
   ) {
     response.setHeader("Content-Type", "application/json");
     const accountId = "10000000-0000-4000-8000-000000000001";
+    const retention =
+      url.pathname === "/rest/v1/rpc/bootstrap_repair_event" &&
+      (await fixtureInput(request)).p_event_id ===
+        "20000000-0000-4000-8000-000000000003";
     response.end(
       JSON.stringify(
         url.pathname === "/auth/v1/user"
@@ -133,18 +159,20 @@ const server = createServer(async (request, response) => {
           : {
               schema_version: 1,
               role: "owner",
-              cursor: 0,
+              cursor: retention ? 3 : 0,
               cases: [],
               notes: [],
               event: {
-                id: "20000000-0000-4000-8000-000000000002",
+                id: retention
+                  ? "20000000-0000-4000-8000-000000000003"
+                  : "20000000-0000-4000-8000-000000000002",
                 owner_id: accountId,
                 title: "Saved repair bench",
                 event_date: "2026-12-28",
                 timezone: "Asia/Colombo",
-                status: "open",
-                membership_version: 0,
-                change_seq: 0,
+                status: retention ? "closed" : "open",
+                membership_version: retention ? 1 : 0,
+                change_seq: retention ? 3 : 0,
                 next_ticket_no: 1,
                 created_at: "2026-12-28T00:00:00Z",
               },

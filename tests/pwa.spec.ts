@@ -19,6 +19,41 @@ async function openDevice(page: import("@playwright/test").Page) {
   ).toBeVisible();
 }
 
+async function changeArtifact(
+  active: import("@playwright/test").Page,
+  context: import("@playwright/test").BrowserContext,
+  request: import("@playwright/test").APIRequestContext,
+  version: "one" | "two",
+) {
+  await request.post(`/__pwa/release/${version}`);
+  const device = active.locator("details.device-readiness");
+  if (!(await device.evaluate((el) => (el as HTMLDetailsElement).open)))
+    await device.locator("summary").click();
+  await active.getByRole("button", { name: "Check for app updates" }).click();
+  await expect(
+    active.getByText("A new app version is ready and waiting.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await active.close();
+  const next = await context.newPage();
+  await next.goto("/events");
+  await expect(next.locator('meta[name="pwa-test-version"]')).toHaveAttribute(
+    "content",
+    version,
+  );
+  await next
+    .getByRole("button", { name: "Open saved team work on this device" })
+    .click();
+  await next
+    .getByRole("button", {
+      name: "Open saved event Saved repair bench",
+      exact: true,
+    })
+    .click();
+  return next;
+}
+
 test("production shell opens offline and retains saved work without caching API or callback responses", async ({
   page,
   context,
@@ -562,39 +597,10 @@ test("actual production artifact rollback retains frozen team requests, dependen
   const before = await recovery(page);
   expect(before.pending).toHaveLength(1);
   expect(before.deliveries).toHaveLength(1);
-  async function changeArtifact(active: typeof page, version: "one" | "two") {
-    await request.post(`/__pwa/release/${version}`);
-    const device = active.locator("details.device-readiness");
-    if (!(await device.evaluate((el) => (el as HTMLDetailsElement).open)))
-      await device.locator("summary").click();
-    await active.getByRole("button", { name: "Check for app updates" }).click();
-    await expect(
-      active.getByText("A new app version is ready and waiting.", {
-        exact: true,
-      }),
-    ).toBeVisible();
-    await active.close();
-    const next = await context.newPage();
-    await next.goto("/events");
-    await expect(next.locator('meta[name="pwa-test-version"]')).toHaveAttribute(
-      "content",
-      version,
-    );
-    await next
-      .getByRole("button", { name: "Open saved team work on this device" })
-      .click();
-    await next
-      .getByRole("button", {
-        name: "Open saved event Saved repair bench",
-        exact: true,
-      })
-      .click();
-    return next;
-  }
   const oldRevision = await page
     .locator('meta[name="pwa-test-revision"]')
     .getAttribute("content");
-  let active = await changeArtifact(page, "two");
+  let active = await changeArtifact(page, context, request, "two");
   const newRevision = await active
     .locator('meta[name="pwa-test-revision"]')
     .getAttribute("content");
@@ -611,7 +617,7 @@ test("actual production artifact rollback retains frozen team requests, dependen
     active.getByText("2 queued changes on this device", { exact: false }),
   ).toBeVisible();
   const upgraded = await recovery(active);
-  active = await changeArtifact(active, "one");
+  active = await changeArtifact(active, context, request, "one");
   expect(
     await active
       .locator('meta[name="pwa-test-revision"]')
@@ -665,4 +671,130 @@ test("actual production artifact rollback retains frozen team requests, dependen
     contentType: "application/json",
   });
   await context.setOffline(false);
+});
+
+test("actual production artifact rollback preserves v9 deletion intent until the current app recovers it", async ({
+  page,
+  context,
+  request,
+}, testInfo) => {
+  test.skip(
+    !process.env.REPAIRRELAY_ROLLBACK_REF,
+    "Requires a reviewed previous PWA source revision.",
+  );
+  test.setTimeout(60000);
+  const accountId = "10000000-0000-4000-8000-000000000001",
+    eventId = "20000000-0000-4000-8000-000000000003";
+  await page.goto("/events");
+  await openDevice(page);
+  await page.reload();
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true);
+  await page.evaluate((id) => {
+    const token = `${btoa(JSON.stringify({ alg: "HS256" }))}.${btoa(JSON.stringify({ sub: id, exp: Math.floor(Date.now() / 1000) + 3600 }))}.synthetic`;
+    localStorage.setItem(
+      "repairrelay-auth:127.0.0.1:4175",
+      JSON.stringify({
+        access_token: token,
+        refresh_token: "synthetic",
+        token_type: "bearer",
+        expires_in: 3600,
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: { id, aud: "authenticated", role: "authenticated" },
+      }),
+    );
+  }, accountId);
+  await page.getByRole("button", { name: "Confirm existing sign-in" }).click();
+  await page.getByLabel("Event ID", { exact: true }).fill(eventId);
+  await page
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Saved repair bench", exact: true }),
+  ).toBeVisible();
+  let active = await changeArtifact(page, context, request, "two");
+  const panel = () => active.locator(".event-retention");
+  await panel().locator("summary").click();
+  await panel()
+    .getByRole("button", { name: "Refresh deletion checklist" })
+    .click();
+  await expect(
+    panel().getByText("Closed event refreshed online.", { exact: false }),
+  ).toBeVisible();
+  await panel().getByLabel("I checked any summary", { exact: false }).check();
+  await panel().getByLabel("I agreed retention", { exact: false }).check();
+  await panel().getByLabel("Type DELETE", { exact: false }).fill("DELETE");
+  await panel()
+    .getByRole("button", { name: "Save permanent deletion request" })
+    .click();
+  await expect(
+    panel().getByRole("heading", {
+      name: "Deletion awaiting server confirmation",
+    }),
+  ).toBeVisible();
+  const stored = () =>
+    active.evaluate(
+      async ({ accountId, eventId }) => {
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          const request = indexedDB.open("repairrelay-team-cache-v1");
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        try {
+          const tx = db.transaction(["events", "deletions"]);
+          const read = <T>(req: IDBRequest<T>) =>
+            new Promise<T>((resolve, reject) => {
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            });
+          const [event, rows] = await Promise.all([
+            read(tx.objectStore("events").get([accountId, eventId])),
+            read(tx.objectStore("deletions").getAll()),
+          ]);
+          return {
+            version: db.version,
+            event,
+            rows: rows.filter(
+              (row) => row.accountId === accountId && row.eventId === eventId,
+            ),
+          };
+        } finally {
+          db.close();
+        }
+      },
+      { accountId, eventId },
+    );
+  const before = await stored();
+  expect(before.rows).toHaveLength(1);
+  expect(before.rows[0].result).toBeNull();
+  active = await changeArtifact(active, context, request, "one");
+  expect(await stored()).toEqual(before);
+  await expect(active.locator(".event-retention")).toHaveCount(0);
+  active = await changeArtifact(active, context, request, "two");
+  expect(await stored()).toEqual(before);
+  await panel().locator("summary").click();
+  await expect(
+    panel().getByRole("heading", {
+      name: "Deletion awaiting server confirmation",
+    }),
+  ).toBeVisible();
+  await active.setViewportSize({ width: 360, height: 900 });
+  await panel().screenshot({
+    path: testInfo.outputPath("deletion-after-v8-v9-rollback.png"),
+  });
+  await panel()
+    .getByRole("button", { name: "Retry saved deletion request" })
+    .click();
+  await expect(
+    active.getByText(
+      "Server deletion confirmed. This account’s event copy was cleared",
+      { exact: false },
+    ),
+  ).toBeVisible();
+  const after = await stored();
+  expect(after.event).toBeUndefined();
+  expect(after.rows).toHaveLength(1);
+  expect(after.rows[0].result.status).toBe("deleted");
+  expect(after.rows[0].commandId).toBe(before.rows[0].commandId);
 });
