@@ -1,3 +1,4 @@
+import { parseEventDeletion } from "./team-event-retention";
 import { teamSchemaVersion } from "../api/team-protocol";
 import { requireActive, teamCache, type Session } from "./team-cache";
 import { readMembership, parseMembershipReview } from "./team-membership";
@@ -19,6 +20,7 @@ export async function exportTeamRecovery(session: Session) {
       teamCache.memberships,
       teamCache.membershipReviews,
       teamCache.closures,
+      teamCache.deletions,
     ],
     async () => {
       await requireActive(session);
@@ -62,6 +64,12 @@ export async function exportTeamRecovery(session: Session) {
         exportedAt: new Date().toISOString(),
         workspaces,
         memberships,
+        eventDeletions: (
+          await teamCache.deletions
+            .where("accountId")
+            .equals(session.accountId)
+            .toArray()
+        ).map(parseEventDeletion),
         eventClosures: (
           await teamCache.closures
             .where("accountId")

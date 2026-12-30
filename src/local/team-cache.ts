@@ -12,10 +12,11 @@ import {
 
 import type { TeamMembership, MembershipReview } from "./team-membership";
 import type { TeamEventCreation } from "./team-event-creation";
+import type { TeamEventDeletion } from "./team-event-retention";
 import type { TeamEventClosure } from "./team-event-close";
 
 export type Session = { accountId: string; generation: string };
-type ActiveAccount = { id: "active"; session: Session | null };
+type ActiveAccount = { id: "active"; session: Session | null; notice?: string };
 export const teamConfirmationSchema = z.object({
   membershipCheckedAt: z.iso.datetime().nullable().default(null),
   queueReceivedAt: z.iso.datetime().nullable().default(null),
@@ -32,6 +33,7 @@ type CachedEvent = {
 // Auth wiring must call activateTeamAccount on every identity transition, including logout.
 // This guard prevents stale work across tabs; it is not authentication or encryption.
 export const teamCache = new Dexie("repairrelay-team-cache-v1") as Dexie & {
+  deletions: Table<TeamEventDeletion, [string, string, string]>;
   closures: Table<TeamEventClosure, [string, string, string]>;
   memberships: Table<TeamMembership, [string, string]>;
   membershipReviews: Table<MembershipReview, [string, string, string]>;
@@ -70,6 +72,10 @@ teamCache.version(7).stores({
 });
 teamCache.version(8).stores({
   closures: "[accountId+eventId+commandId], [accountId+eventId], accountId",
+});
+
+teamCache.version(9).stores({
+  deletions: "[accountId+eventId+commandId], [accountId+eventId], accountId",
 });
 
 export async function activateTeamAccount(
@@ -125,14 +131,16 @@ export async function listCachedTeamEvents(session: Session) {
 }
 
 export async function requireActive(session: Session) {
-  const current = (await teamCache.control.get("active"))?.session;
+  const active = await teamCache.control.get("active");
+  const current = active?.session;
   if (
     !current ||
     current.accountId !== session.accountId ||
     current.generation !== session.generation
   )
     throw new Error(
-      "Team account changed. Reopen this event with the current account.",
+      active?.notice ??
+        "Account or device storage changed. Confirm your sign-in again. Work is retained.",
     );
 }
 

@@ -6,7 +6,7 @@ import {
   type TeamMemberTransport,
 } from "../api/team-members";
 import { requireActive, teamCache, type Session } from "./team-cache";
-import { requireNoPendingClosure } from "./team-event-close";
+import { requireNoPendingEventChange } from "./team-event-retention";
 
 const membershipSchema = z
   .object({
@@ -60,6 +60,7 @@ export async function queueMembership(
     teamCache.control,
     teamCache.memberships,
     teamCache.closures,
+    teamCache.deletions,
     async () => {
       const previous = await readMembership(session, value.eventId);
       if (previous?.commandId === commandId) {
@@ -73,7 +74,7 @@ export async function queueMembership(
         throw new Error(
           "Resolve the saved membership request before another edit.",
         );
-      await requireNoPendingClosure(session, value.eventId);
+      await requireNoPendingEventChange(session, value.eventId);
       const row = {
         accountId: session.accountId,
         eventId: value.eventId,

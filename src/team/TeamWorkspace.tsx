@@ -23,6 +23,7 @@ import {
 import { TeamMembers } from "./TeamMembers";
 
 import { TeamEvents } from "./TeamEvents";
+import { TeamEventRetention } from "./TeamEventRetention";
 import { TeamEventClose } from "./TeamEventClose";
 import { TeamSavedEvents } from "./TeamSavedEvents";
 
@@ -316,6 +317,13 @@ export function TeamWorkspace({
           />
           <TeamEventClose
             key={`close-${opened}`}
+            owner={owner}
+            session={session}
+            eventId={opened}
+            disabled={busy}
+          />
+          <TeamEventRetention
+            key={`retention-${opened}`}
             owner={owner}
             session={session}
             eventId={opened}

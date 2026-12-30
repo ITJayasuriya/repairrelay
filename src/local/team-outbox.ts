@@ -6,7 +6,7 @@ import {
   teamConfirmationSchema,
   type Session,
 } from "./team-cache";
-import { requireNoPendingClosure } from "./team-event-close";
+import { requireNoPendingEventChange } from "./team-event-retention";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 export const teamIntentSchema = z.discriminatedUnion("kind", [
@@ -128,11 +128,14 @@ export async function queueTeamIntent(
   const intent = teamIntentSchema.parse(input);
   return teamCache.transaction(
     "rw",
-    teamCache.control,
-    teamCache.events,
-    teamCache.commands,
-    teamCache.deliveries,
-    teamCache.closures,
+    [
+      teamCache.control,
+      teamCache.events,
+      teamCache.commands,
+      teamCache.deliveries,
+      teamCache.closures,
+      teamCache.deletions,
+    ],
     async () => {
       const { snapshot, pending } = await readTeamWorkspace(session, eventId);
       const delivered = await teamCache.deliveries.get([
@@ -152,7 +155,7 @@ export async function queueTeamIntent(
           );
         return previous;
       }
-      await requireNoPendingClosure(session, eventId);
+      await requireNoPendingEventChange(session, eventId);
       if (snapshot.event.status !== "open")
         throw new Error(
           "Event is closed. Pending work is retained for review.",

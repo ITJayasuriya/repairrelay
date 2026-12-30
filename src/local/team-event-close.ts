@@ -46,20 +46,6 @@ export async function readEventClosures(session: Session, eventId: string) {
   );
 }
 
-export async function requireNoPendingClosure(
-  session: Session,
-  eventId: string,
-) {
-  if (
-    (await readEventClosures(session, eventId)).some(
-      (row) => row.result === null,
-    )
-  )
-    throw new Error(
-      "Resolve the saved event close request before saving more work for this event.",
-    );
-}
-
 export async function readEventCloseReview(session: Session, eventId: string) {
   return teamCache.transaction(
     "r",

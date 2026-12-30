@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  deleteEventSchema,
+  parseEventDeleteReceipt,
+  type TeamEventDeleteTransport,
+} from "./team-event-delete";
 import type { TeamTransport } from "../sync/team-sync";
 import { teamEventSchema } from "./team-contract";
 import {
@@ -70,6 +75,7 @@ export async function createTeamTransport(
               ([
                 "/rest/v1/rpc/apply_repair_command",
                 "/rest/v1/rpc/close_repair_event",
+                "/rest/v1/rpc/delete_repair_event",
                 "/rest/v1/rpc/set_event_member",
               ].includes(path) &&
                 failure.data.code === "55000"))
@@ -101,8 +107,22 @@ export async function createTeamTransport(
     TeamEventTransport &
     TeamMemberTransport & {
       bootstrap: (eventId: string) => Promise<unknown>;
-    } & TeamEventCloseTransport = {
+    } & TeamEventCloseTransport &
+    TeamEventDeleteTransport = {
     accountId: user.id,
+    deleteEvent: async (input) => {
+      const value = deleteEventSchema.parse(input);
+      return parseEventDeleteReceipt(
+        await request("/rest/v1/rpc/delete_repair_event", {
+          p_event_id: value.eventId,
+          p_command_id: value.commandId,
+          p_expected_change_seq: value.expectedChangeSeq,
+          p_expected_membership_version: value.expectedMembershipVersion,
+        }),
+        value,
+        user.id,
+      );
+    },
     closeEvent: async (input) => {
       const value = closeEventSchema.parse(input);
       return parseEventCloseReceipt(

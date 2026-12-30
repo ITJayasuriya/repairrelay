@@ -8,3 +8,5 @@ for test_file in supabase/tests/*.sql; do
 done
 node scripts/test-membership-race.mjs
 node scripts/test-command-races.mjs
+
+node scripts/test-event-deletion-races.mjs

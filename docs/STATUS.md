@@ -3,7 +3,7 @@
 Latest — 29 December: durable role/queue receipt times and explicit protocol
 update/recovery shipped locally; fresh isolated database migration/SQL suites and
 actual previous/current PWA artifact upgrade/rollback verified. Target3; three
-coherent implementation units locally accepted. Final check/69unit/build,118Chromium-WebKit,
+meaningful commits: b4a7092, a9006a2, ecb041f. Final check/69unit/build,118Chromium-WebKit,
 12normalPWA and2separateactualrollback cases pass. SQL/RLS+6races and32realDBbrowser
 groups pass. Prior14unpublished commits preserved. Publication remains blocked by
 the earlier automatic approval rejection; no push/PR/LinuxCI/hosted write/deploy.
@@ -1709,3 +1709,51 @@ branch, open one mainPR, perform whole-branch review and require its exact-head
 normal LinuxCI before merge and checked hosted migration/deployment. Final PR
 triage is unchanged: optional dependency updates only, PR45stillfailed, none ready
 and necessary. No new automation, subagent, package, paid service or hosted write.
+
+December29 final at 2026-12-29T15:48:48.739931+00:00: source commits
+b4a70929f6e85ff8d45fcf4e738f90fa43a2b9aa,
+a9006a290524574bbf0f074224cd98bbdeef57fe,
+ecb041f0136510d64722ddadab4acf23d5c6c91b. Exact finalecb041f check/69unit/build pass.
+Browser/realDB tests used the identical application source; release-harness tests
+passed before the final documentation/evidence commit. Three meaningful commits
+match target3;17totalunpublished above origin/main569853b. Final checkpoint/status
+remain intentionally modified with this post-commit evidence. Preserve them.
+Stateblocked_other, not completed_day: public integration and mandatory v1 gates
+remain. Own writer lock is released after saving automation memory on exit.
+
+30 December — owner-only event retention in progress. Checkpoint and absent writer
+lock were checked first; daily target two selected once. All 17 prior local
+commits and final records are preserved on build/member-controls. Open PR47 is a
+new minimatch/tooling patch with green CI52785157610, but its three package changes
+and reported prepare-script change still require package-content review; it was
+not merged. PR45 remains a separate optional upgrade bundle. No publication retry.
+
+The new local migration deletes only a closed event at the owner's exact reviewed
+cursor/member version. All live content and old receipt payloads are removed in
+one transaction. A private content-free tombstone supports exact hashed retry,
+owner-only absence confirmation and prevents create retries resurrecting the ID.
+SQL tests verify permission/isolation/preconditions/content removal/rollback;
+concurrent deletion/create retries pass. Only disposable local Supabase was used.
+
+IndexedDBv9 adds immutable deletion requests and minimal receipts. Reservation
+checks case/member/setup/closure work transactionally. Removal clears only the
+current account/event and invalidates the account's device session in the same
+transaction; old tabs/responses cannot restore the removed copy. Other events,
+accounts and devices are retained. Lost responses/save/ack failures and late
+account switches are covered; affected storage26Chromium/WebKit cases passed.
+The native rendered checklist6cases passed with Chromiumaxe and360/1280screenshots
+inspected. Its offline fixture originally fulfilled mocked requests despite the
+browser offline flag; explicit network abort corrected the test. Full realDB run
+passed the new deletion journeys but failed an old exact account-error-copy
+expectation; the ordinary copy has been restored before the required rerun.
+Next: freeze source, complete full suites and realDB rerun, then actualv8/v9 artifact
+rollback and fresh migration evidence. No current-headLinuxCI or deployment yet.
+
+30 December frozen source acceptance: npm run check,71unit tests and production
+build passed. Full128Chromium/WebKit product cases passed(1.3m); all35real local
+Supabase browser groups passed after restoring the existing account-error copy.
+SQL/RLS8suites and7racegroups passed, including purge rollback and concurrent
+create/delete retries. Source stayed frozen during these final browser runs.
+No LinuxCI/localFirefox/hostedOAuth/device pass is implied. Strict review039 has
+no unresolved structural blocker in today's feature. The next commit will add
+actualv8/v9 rollback/fresh migration evidence and the retention operating guide.

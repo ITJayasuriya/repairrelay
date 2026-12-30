@@ -42,9 +42,11 @@ export function TeamApp({
   useEffect(() => {
     if (!session) return;
     const subscription = liveQuery(() => requireActive(session)).subscribe({
-      error: () => {
+      error: (cause) => {
         setError(
-          "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+          cause instanceof Error
+            ? cause.message
+            : "Account or device storage changed. Confirm your sign-in again. Work is retained.",
         );
         setConnection(null);
         setReview(null);
@@ -130,6 +132,9 @@ export function TeamApp({
                         ) +
                           data.memberships.filter((row) => row?.result === null)
                             .length +
+                          data.eventDeletions.filter(
+                            (row) => row.result === null,
+                          ).length +
                           data.eventClosures.filter(
                             (row) => row.result === null,
                           ).length +

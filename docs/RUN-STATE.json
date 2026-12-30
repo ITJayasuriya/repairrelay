@@ -1,35 +1,31 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-29",
-  "state": "blocked_other",
-  "planned_daily_goal": "Durable truthful confirmation times, explicit protocol update/recovery, fresh migration setup and actual compatible artifact rollback",
-  "commit_target": 3,
+  "local_date": "2026-12-30",
+  "state": "in_progress",
+  "planned_daily_goal": "Owner-only closed-event deletion, pending-safe device clearing, explicit retention and recovery evidence",
+  "commit_target": 2,
   "completed_unit_ids": [
-    "durable-membership-and-queue-receipt-times",
-    "atomic-time-rollback-legacy-and-cold-offline-regressions",
-    "authenticated-protocol-capability-boundary",
-    "explicit-update-required-and-raw-future-record-recovery",
-    "separate-fresh-local-stack-all-migrations-and-SQL-RLS",
-    "actual-previous-current-production-artifact-upgrade-rollback",
-    "existing-production-demo-journey"
+    "owner-only-content-free-event-deletion",
+    "pending-safe-device-purge-and-session-fence"
   ],
-  "actual_commit_shas": ["b4a7092", "a9006a2"],
+  "actual_commit_shas": [],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "a9006a2",
+  "last_tested_sha": null,
   "actual_test_results": [
-    "Final working tree check/69unit/build pass; complete118Chromium/WebKitproductcases pass1.1m",
-    "NormalproductionPWA12pass42.9s/2explicitrollbackskips withoutref; actual b4a7092->a9006a2->b4a7092 rollback2cases pass12.2s separately",
-    "Frozen applicationa9006a2:32real localSupabasebrowsergroups plusSQL/RLS+6races pass, including11dependent writes/expiredcredentials/reconnect/lostresponse/revocation/accountswitch",
-    "Fresh isolated local stack:7migrations/7SQLRLSsuites pass; emptyrepairdatabase, migrationhistoryhashes recorded, owncontainers/volumes/tempfiles removed; originalstackpreserved",
-    "Persistenttimes legacyunknown/abort/localwrites/coldreload; protocol overlapping versions/unsupported bootstrap/nooverwrite/rawfuturerecovery/frozenbytes/keyboard/Chromiumaxe/nooverflow3601280 and screenshots inspected",
-    "Existing liveHTTP200revision1507fff intake/claim/offlinenote/ONLINEreload persistence verified, Pagesonly; nodeploy",
-    "No currentLinuxCI/localFirefox/hostedmigrationGoogleOAuth/physicalphones/humanAT/constrainedWAN/pilot verification"
+    "Frozen working tree: check/71unit/build pass; complete128ChromiumWebKit product cases pass1.3m; all35real localSupabase browser groups pass.",
+    "8SQL/RLS suites and7racegroups pass, including deletion authorization/isolation/rollback and create/deletion concurrency.",
+    "Chromiumaxe and360/1280screenshots inspected. Initial mocked-offline fixture and ordinary account-error-copy assertion corrected before final passes.",
+    "No currentLinuxCI/localFirefox/hostedGoogleOAuth/phones/humanAT/pilot pass."
   ],
-  "next_action": "Commit third coherent release-verification unit. Owner must explicitly authorize publishing build/member-controls to public ITJayasuriya/repairrelay; then push all17preservedcommits/openonePR/fullbranchreview/exactheadLinuxCI/normalmerge/checked hostedmigration+teamOAuth+deployment. No retry or alternate route before approval. Independent next: authorised event deletion/retention with local pending-work/other-devicecopy checks, device/AT/WAN/pilot/release gates.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit tested event-retention vertical feature. Then verify actual ecb041f(v8) -> new(v9) -> old artifact rollback, including retained deletion requests, fresh8migration SQL suites and document limits.",
+  "dirty_files": [
+    "retention source, migration and regression tests",
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md"
+  ],
   "blocker": "Prior automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass this run; current-headLinuxCI/deployment blocked.",
-  "updated_at": "2026-12-29T15:42:08.408479+00:00",
+  "updated_at": "2026-12-30T16:40:54.500684+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
@@ -47,7 +43,7 @@
   },
   "ci": {
     "tested_sha": null,
-    "result": "No current-headLinuxCI: prior public-publication approval rejection remains. Clean checkout893028a passes all local checks/browsers/SQL/realDB; audit commit changes only documentation/checkpoint."
+    "result": "No current-headLinuxCI/publication after prior automatic approval rejection. Finalecb041f local check69unit/build pass; identical application full118product/12PWA/2realartifactrollback and32realDB/SQLRLS6races pass. Fresh7migration7SQL/RLS pass. LocalFirefox/hostedOAuth/devices/AT/pilot remain unrun."
   },
   "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
   "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
@@ -60,35 +56,29 @@
     "this_run_deployed": false,
     "verified_revision": "1507fff"
   },
-  "delivery_notes": "December29 target3retained. Two commits b4a7092/a9006a2 plus third release-verification unit awaiting commit. Prior14unpublished preserved. Durabletimes/protocolrecovery/freshDB/actualartifactrollback delivered locally; no publication/deployment/hostedmutation/quota/dependency/newautomation/subagent. Day35pace:7days aftertoday throughJan5, deadlineatrisk; integrationblocksinceDec25;fullv1incomplete.",
+  "delivery_notes": "December29 target3retained/actual3meaningfulcommits b4a7092,a9006a2,ecb041f. Prior14unpublished preserved;17totalabove originmain569853b. Durabletimes/protocolrecovery/freshDB/actualartifactrollback delivered locally; no publication/deployment/hostedmutation/quota/dependency/newautomation/subagent. Day35pace:7days aftertoday throughJan5, deadlineatrisk; integrationblocksinceDec25;fullv1incomplete.",
   "recovery_security": {
     "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
     "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
     "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
   },
   "previous_day": {
-    "local_date": "2026-12-28",
-    "commit_target": 5,
+    "local_date": "2026-12-29",
+    "planned_daily_goal": "Durable truthful confirmation times, explicit protocol update/recovery, fresh migration setup and actual compatible artifact rollback",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "11fb4542349878a7dcd456bbc0b9982d9e6f7f71",
-      "dce5d7dbbd7e6eed5049d5842294dc19f40c612d",
-      "465a9e364ea262aa7a5923a3d4b86cff6567e0f7",
-      "893028a04747e35e5d7b51755bbb6d1ba2b78c54",
-      "ffe4f2a48f530e47edbb3a8dca0af43fa485a873"
+      "b4a70929f6e85ff8d45fcf4e738f90fa43a2b9aa",
+      "a9006a290524574bbf0f074224cd98bbdeef57fe",
+      "ecb041f0136510d64722ddadab4acf23d5c6c91b"
     ],
-    "planned_daily_goal": "Cold offline same-account team recovery, bounded confirmed queue, measured event envelope and clean-checkout release evidence",
     "completed_unit_ids": [
-      "cold-offline-device-entry",
-      "same-account-refresh-fence",
-      "production-offline-expired-credential-regression",
-      "realDB-production-cold-reload-reconnect",
-      "realDB-offline-revocation-signout-isolation",
-      "offline-contributor-guide",
-      "measured-event-envelope-storage-and-sync",
-      "confirmed-team-assignment-status-filtering",
-      "bounded-ticket-pages-and-form-text-protection",
-      "clean-checkout-source-dependencies-and-full-tests",
-      "weekly-maintainability-accessibility-release-audit"
+      "durable-membership-and-queue-receipt-times",
+      "atomic-time-rollback-legacy-and-cold-offline-regressions",
+      "authenticated-protocol-capability-boundary",
+      "explicit-update-required-and-raw-future-record-recovery",
+      "separate-fresh-local-stack-all-migrations-and-SQL-RLS",
+      "actual-previous-current-production-artifact-upgrade-rollback",
+      "existing-production-demo-journey"
     ]
   },
   "post_merge_ci": {
