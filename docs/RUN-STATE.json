@@ -6,9 +6,13 @@
   "commit_target": 4,
   "completed_unit_ids": [
     "contiguous-receipt-feed-correctness",
-    "atomic-receipt-snapshot-outbox-ack"
+    "atomic-receipt-snapshot-outbox-ack",
+    "first-open-event-review-live-queries"
   ],
-  "actual_commit_shas": ["4e4968272cd603412d8fbe622f8ef4c488b902e7"],
+  "actual_commit_shas": [
+    "4e4968272cd603412d8fbe622f8ef4c488b902e7",
+    "e132eb9ac143e588a6d51eed2cbeaaa9c05bdac6"
+  ],
   "branch": "build/member-controls",
   "open_pr": null,
   "last_tested_sha": "4e4968272cd603412d8fbe622f8ef4c488b902e7",
@@ -25,12 +29,21 @@
     "January1 check rerun passed;134Chromium/WebKit product cases passed1.7m; productionPWA12passed44.5s/4explicit actual-artifact skips.",
     "Exact4e49682 productionUI: constrained note ack p95227.1ms/sync10086.627s; localhost ack75.1ms/sync19.896s; integrity/cleanup pass. Both constrained targets still missed. Raw workspace-ui-2026-12-31T19-54-34.814Z.json.",
     "Atomic regression failed both engines before fix;14affected delivery/cache/lease cases passed9.6s afterward. All37realDBgroups/check/71unit/build passed after atomic change.",
-    "Disclosure regression before next fix failed both engines:expected0snapshot reads,actual2while panels collapsed."
+    "Disclosure regression before next fix failed both engines:expected0snapshot reads,actual2while panels collapsed.",
+    "First-open review fix: new2browser cases plus14existing checklist cases passed30.3s; check/71unit/build passed. Original2snapshot-read regression failed both engines before fix.",
+    "Reusable live-demo script passed Chromium/WebKit at deployed1507fff: intake/claim/offline note/outcome/online reload/backup/3601280reflow, onlyPagesrequests; screenshots need recapture/inspection after browser suites.",
+    "Final application:136Chromium/WebKit product cases passed1.8m; productionPWA12passed1.0m/4explicit actual-artifact skips. Check/71unit/build pass."
   ],
-  "next_action": "Commit atomic receipt acknowledgment unit. Then fix reproduced2unrequested snapshot reads via first-open closure/retention subscriptions, verify live safety/account fences and full product suites.",
-  "dirty_files": ["docs/RUN-STATE.json", "scripts/verify-live-demo.mjs"],
+  "next_action": "Commit third reviewed first-open checklist unit, then isolated final productionUI benchmark on that committed source and final live screenshot/evidence verification.",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "src/team/TeamEventClose.tsx",
+    "src/team/TeamEventRetention.tsx",
+    "tests/team-review-disclosures.spec.ts",
+    "scripts/verify-live-demo.mjs"
+  ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2026-12-31T19:57:23.449587+00:00",
+  "updated_at": "2026-12-31T20:00:48.475939+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

@@ -19,6 +19,17 @@ defer unused closure/retention subscriptions, then rerun full suites/benchmark.
 The new disclosure regression fails both engines as expected:2snapshot reads
 before any panel opens. Its fix is the next unit, not part of this acceptance.
 
+Disclosure fix acceptance in progress: both checklist owners now start their
+existing live query on first native opening and retain it thereafter. New tests
+verify0initialsnapshot reads, keyboard/reopen/live pending counts and account
+fences; all16affected Chromium/WebKit cases pass30.3s. Check/71unit/build pass.
+Full136product cases pass(1.8m); productionPWA12pass(1.0m) with4explicit
+artifact rollback skips on frozen application source.
+Review045 preserves the existing interface/typography and has no structural
+blocker. The reusable live-demo script already passed both engines at deployed
+revision1507fff:synthetic intake/claim/offline note/outcome/online reload/backup,
+360/1280reflow andPages-only requests. Live screenshots still require inspection.
+
 PR47 exactfcfbb8a remains greenCI52785157610; PR45 exact6b6fcb0 remains failed
 CI52103491863. Open PRs are optional dependency/tooling updates; no necessary
 reviewed-ready merge. No publication retry, merge, hosted mutation or deployment.

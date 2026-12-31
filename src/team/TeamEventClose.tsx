@@ -30,6 +30,7 @@ export function TeamEventClose({
   disabled: boolean;
 }) {
   const [review, setReview] = useState<Review | null>(null);
+  const [requested, setRequested] = useState(false);
   const [fresh, setFresh] = useState("");
   const [epoch, setEpoch] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -39,6 +40,7 @@ export function TeamEventClose({
   const operation = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
+    if (!requested) return;
     alive.current = true;
     const subscription = liveQuery(() =>
       readEventCloseReview(session, eventId),
@@ -56,7 +58,7 @@ export function TeamEventClose({
       alive.current = false;
       subscription.unsubscribe();
     };
-  }, [session, eventId]);
+  }, [session, eventId, requested]);
   const pending = review?.requests.find((row) => row.result === null);
   const closed = review?.snapshot.event.status === "closed";
   useEffect(() => {
@@ -102,7 +104,12 @@ export function TeamEventClose({
   const canPrepare =
     review && !pending && !closed && review.snapshot.role !== "repairer";
   return (
-    <details className="team-events event-close">
+    <details
+      className="team-events event-close"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setRequested(true);
+      }}
+    >
       <summary>Close this repair event</summary>
       <section aria-labelledby="event-close-heading">
         <h3 id="event-close-heading" ref={heading} tabIndex={-1}>

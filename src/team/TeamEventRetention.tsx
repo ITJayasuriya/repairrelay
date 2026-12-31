@@ -29,6 +29,7 @@ export function TeamEventRetention({
   disabled: boolean;
 }) {
   const [review, setReview] = useState<Review | null>(null);
+  const [requested, setRequested] = useState(false);
   const [fresh, setFresh] = useState("");
   const [epoch, setEpoch] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -38,6 +39,7 @@ export function TeamEventRetention({
     operation = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
+    if (!requested) return;
     active.current = true;
     const subscription = liveQuery(() =>
       readEventRetentionReview(session, eventId),
@@ -52,7 +54,7 @@ export function TeamEventRetention({
       active.current = false;
       subscription.unsubscribe();
     };
-  }, [session, eventId]);
+  }, [session, eventId, requested]);
   const pending = review?.requests.find((row) => row.result === null);
   useEffect(() => {
     if (pending) heading.current?.focus();
@@ -100,7 +102,12 @@ export function TeamEventRetention({
     review?.snapshot.role === "owner" &&
     review.snapshot.event.status === "closed";
   return (
-    <details className="team-events event-retention">
+    <details
+      className="team-events event-retention"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setRequested(true);
+      }}
+    >
       <summary>Event deletion and device copies</summary>
       <section aria-labelledby="event-retention-heading">
         <h3 id="event-retention-heading" ref={heading} tabIndex={-1}>
