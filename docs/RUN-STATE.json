@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "local_date": "2027-01-01",
-  "state": "in_progress",
   "planned_daily_goal": "Resume interrupted contiguous receipt feed optimization; verify crash/gap correctness and constrained production UI performance",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -11,75 +10,33 @@
   ],
   "actual_commit_shas": [
     "4e4968272cd603412d8fbe622f8ef4c488b902e7",
-    "e132eb9ac143e588a6d51eed2cbeaaa9c05bdac6"
+    "e132eb9ac143e588a6d51eed2cbeaaa9c05bdac6",
+    "13dbbc8872802e27dc673b800e9e7ba557dd555f"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "4e4968272cd603412d8fbe622f8ef4c488b902e7",
+  "state": "in_progress",
+  "last_tested_sha": "13dbbc8872802e27dc673b800e9e7ba557dd555f",
   "actual_test_results": [
-    "check passed; 71 unit tests passed; production build passed",
-    "Full134 Chromium/WebKit product cases passed55.5s; three intended regression failures before fixes",
-    "Inspected320/640/1280team pending/error and doubled1280roottext; Chromium forced-colour/reduced-motion/axe pass",
-    "Native Safari200%confirmed/300%intake+claim reflow on8df39fc; actual400%/humanAT/physicalphones unverified",
-    "Exact1d99b71 production UI: baseline note ack p95 68ms/cachedopen max71.7ms/sync10019.281s; constrained150msRTT1.6Mbps4xCPU note ack p95223.3ms/cachedopen max118.6ms/sync100104.457s. Two constrained performance targets missed; all data integrity and own fixture cleanup pass. Rawreportworkspace-ui-2026-12-30T20-00-58.962Z.json.",
-    "All35 original real-localDB browser groups pass plus optional UI benchmark; productionPWA12pass15.8s/4explicit rollback skips",
-    "January1 baseline regression on unchanged HEAD sender failed expected pull count: actual[5,5,6], expected[6]; gap/tombstone integrity assertions passed.",
-    "January1 candidate: all37 real-localDB browser groups passed (35existing+2receipt continuity/cache-crash groups); SQL/RLS8suites+7races passed.",
-    "January1 unit71 and build pass; initial check failed only checkpoint formatting, rerun required.",
-    "January1 check rerun passed;134Chromium/WebKit product cases passed1.7m; productionPWA12passed44.5s/4explicit actual-artifact skips.",
-    "Exact4e49682 productionUI: constrained note ack p95227.1ms/sync10086.627s; localhost ack75.1ms/sync19.896s; integrity/cleanup pass. Both constrained targets still missed. Raw workspace-ui-2026-12-31T19-54-34.814Z.json.",
-    "Atomic regression failed both engines before fix;14affected delivery/cache/lease cases passed9.6s afterward. All37realDBgroups/check/71unit/build passed after atomic change.",
-    "Disclosure regression before next fix failed both engines:expected0snapshot reads,actual2while panels collapsed.",
-    "First-open review fix: new2browser cases plus14existing checklist cases passed30.3s; check/71unit/build passed. Original2snapshot-read regression failed both engines before fix.",
-    "Reusable live-demo script passed Chromium/WebKit at deployed1507fff: intake/claim/offline note/outcome/online reload/backup/3601280reflow, onlyPagesrequests; screenshots need recapture/inspection after browser suites.",
-    "Final application:136Chromium/WebKit product cases passed1.8m; productionPWA12passed1.0m/4explicit actual-artifact skips. Check/71unit/build pass."
+    "check/71unit/build pass;136Chromium/WebKit product pass1.8m;12productionPWA pass1.0m/4explicit rollback skips",
+    "37real-localDB browser groups pass on13dbbc8;8SQL/RLS+7races pass on unchanged schema",
+    "New receipt/crash/gap and zero-initial-review-read regressions fail before fixes, pass afterward; account/lost-response/dependency fences retained",
+    "Clean13dbbc8 productionUI: constrained ackp95132.7ms/cachedopenmax136.3ms/sync10056.975s; localack65.1ms/sync12.930s; all100receipts/5100notes/cursor100/pending0 and cleanup pass",
+    "Live1507fff Chromium/WebKit: HTTP200/revision/intake/claim/offline note/outcome/online reload/backup/fresh-profile restore/3601280reflow; Pages-only; screenshots inspected"
   ],
-  "next_action": "Commit third reviewed first-open checklist unit, then isolated final productionUI benchmark on that committed source and final live screenshot/evidence verification.",
+  "next_action": "Finish quality/evidence commit, then profile remaining constrained100-command sync56.975s against30s target. Publication needs explicit owner authorization; do not retry rejected push via another route.",
   "dirty_files": [
-    "docs/RUN-STATE.json",
-    "src/team/TeamEventClose.tsx",
-    "src/team/TeamEventRetention.tsx",
-    "tests/team-review-disclosures.spec.ts",
-    "scripts/verify-live-demo.mjs"
+    " M docs/OPERATIONS.md",
+    " M docs/RUN-STATE.json",
+    " M docs/STATUS.md",
+    " M docs/architecture.md",
+    " M docs/performance.md",
+    " M scripts/measure-workspace-ui.mjs",
+    "?? docs/evidence/workspace-ui-2026-12-31T20-04-00.103Z.json",
+    "?? scripts/verify-live-demo.mjs"
   ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2026-12-31T20:00:48.475939+00:00",
-  "previous_delivery": {
-    "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
-    "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
-    "deployment": {
-      "url": "https://isuru-repairrelay.pages.dev/demo",
-      "immutable_url": "https://45a2bc07.isuru-repairrelay.pages.dev",
-      "sha": "b630b2258de541296eaa977b91bff43b6d486b42",
-      "status": "deployed once during recovery; production revision and synthetic journey verified"
-    },
-    "ci": {
-      "url": "https://github.com/ITJayasuriya/repairrelay/actions/runs/45887384294",
-      "tested_sha": "f77354e83d375b6820ae1da1aa74d1a1def97c06",
-      "result": "quality passed; 9 domain and 36 Chromium/Firefox/WebKit tests"
-    }
-  },
-  "ci": {
-    "tested_sha": null,
-    "result": "No current-head LinuxCI/publication after prior automatic approval rejection. Exact final8df39fc local check71unit/build pass; identical applicationd4841eb passed128product/12PWA/4actualrollback/35realDB/8SQLRLS7races/fresh8migration8SQL. LocalFirefox/hostedOAuth/phones/humanAT/pilot remain unverified."
-  },
-  "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/46",
-  "merged_sha": "569853b2a0f01b9df014b08a4ad6725a7cb30872",
-  "deployment": {
-    "url": "https://isuru-repairrelay.pages.dev/demo",
-    "immutable_url": "https://23f59485.isuru-repairrelay.pages.dev",
-    "sha": "1507fff73c92beac1965016905c1e5cb35126b3d",
-    "status": "deployed once; production revision and conflict/offline/backup/fresh-profile recovery verified",
-    "last_verified_at": "2026-12-30T16:55:12.354557+00:00",
-    "this_run_deployed": false,
-    "verified_revision": "1507fff"
-  },
-  "delivery_notes": "December30 target2 retained/actual2 meaningful commits d4841eb and8df39fc. Prior17preserved;19totalunpublished above origin/main569853b. Owner deletion/device retention and actual v8-v9 recovery/fresh8migration evidence delivered locally. Day36:6days aftertoday throughJan5; integration blocked sinceDec25;fullv1 incomplete/deadline at risk. No quota/dependency/newautomation/subagent/paidservice/hostedmutation/deployment.",
-  "recovery_security": {
-    "pr": "https://github.com/ITJayasuriya/repairrelay/pull/33",
-    "reviewed_head": "a4e1f0f5e6cfdfb2fb24430059fc39d37efbebd9",
-    "review": "Refreshed diff remains lockfile only11.0.9->11.0.10; official tarball SHA512 verified, Node24 supported, no install hooks; source null-prototype copy reviewed; cache-poison regression and ordinary nocase pass. Original green103ba08 normal merge blocked by strict up-to-date rule; updated via expected-head GitHub operation. Fresh CI required, no merge."
-  },
+  "updated_at": "2026-12-31T20:06:17.425473+00:00",
   "previous_day": {
     "local_date": "2026-12-31",
     "planned_daily_goal": "Close desktop accessibility/reflow and constrained-network UI release gaps with real browser evidence and necessary fixes",
@@ -100,39 +57,32 @@
     "state": "in_progress",
     "next_action": "Reproduce excess pull requests with real DB sender; implement contiguous-receipt feed application only after regression fails; preserve pull-through gaps/tombstones and test crash/lost response/account fences."
   },
-  "post_merge_ci": {
-    "sha": "55d17f270a5675e735da09509f4db105e12e8660",
-    "run_id": 49315722016,
-    "status": "success"
-  },
-  "merge_authorization": "Owner chat December4: you have owner approval in this scheduled task. Previous automatic approval blocker resolved; normal merge succeeded.",
-  "dependency_pr": {
-    "url": "https://github.com/ITJayasuriya/repairrelay/pull/43",
-    "head": "dada4dac9bf6fe3a0951f9b40ccdb5a6a35ea3f4",
-    "merge_sha": "2eef37b1f12c231b61c80829bbe2150103019134",
-    "status": "merged externally December25; verified December26"
-  },
-  "integration_reconciliation": "PR43/44/46 merged externally December25; main569853b CI51732847661success. Prior unpublished2commits replayed on main without source changes; original branch/stash/docs backup retained. No publication retry.",
-  "preserved_prior_commits": {
-    "original": [
-      "a130fa8bcc4bc6975e57625af0afabeb9a256495",
-      "1d6a482f5051a56cf5183df7fe74ac674cab679b"
-    ],
-    "on_integrated_main": ["2c47a86", "cd039ff"],
-    "daily_counted": false
-  },
   "pr_triage": {
-    "at": "2026-12-30T16:55:12.354560+00:00",
+    "at": "2026-12-31T20:06:17.425473+00:00",
     "pr47": {
       "head": "fcfbb8a98208afc28004177550a142b30d849bb4",
       "ci_run": 52785157610,
-      "result": "success; optional3-package minimatch/tooling change; package contents/prepare changes not yet approved, no merge"
+      "result": "success; optional tooling patch, contents/prepare changes not fully reviewed; no merge"
     },
     "pr45": {
       "head": "6b6fcb0c2f62d253f0be17d0c1ce514a518dc5c1",
       "ci_run": 52103491863,
-      "result": "failure; optional bundled upgrades, no merge"
+      "result": "failure; optional bundle; no merge"
     },
     "necessary_reviewed_ready_pr": null
-  }
+  },
+  "deployment": {
+    "url": "https://isuru-repairrelay.pages.dev/demo",
+    "verified_revision": "1507fff",
+    "this_run_deployed": false,
+    "last_verified_at": "2026-12-31T20:06:17.425473+00:00"
+  },
+  "performance": {
+    "application_sha": "13dbbc8872802e27dc673b800e9e7ba557dd555f",
+    "report": "docs/evidence/workspace-ui-2026-12-31T20-04-00.103Z.json",
+    "constrained_note_ack_p95_ms": 132.7,
+    "constrained_sync100_ms": 56975.3,
+    "remaining_miss": "100-command sync target30000ms"
+  },
+  "delivery_notes": "January1 four coherent units planned; final verification commit pending. Publication blocked sinceDecember25; January5 deadline unchanged/at risk. V1 incomplete; exact-headLinuxCI/hostedOAuth/devices/humanAT/pilot/stable release outstanding. No quota/dependency/schema/hostedmutation/newautomation/subagent/paidservice/deployment."
 }

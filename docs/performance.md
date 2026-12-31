@@ -41,7 +41,7 @@ revision, dirty-source flag, hardware/browser/network, raw samples and target
 comparisons. Tokens and repair payloads never enter the report. Timing targets
 are reported, not brittle CI assertions. Integrity assertions are mandatory.
 
-Remaining performance gates: rendered500case queue with filters/paging, actual
+At this API baseline, remaining gates were rendered500case filters/paging, actual
 input-to-save acknowledgment, real Android/iOS hardware, constrained WAN/CPU,
 production boot and repeat-run distributions. The local team queue now renders ten tickets at a time with confirmed assignment/
 status filters. A500case/5000note browser fixture asserts fewer than1200DOMnodes
@@ -93,3 +93,39 @@ counts, cursor and no pending work. Mobile pending and desktop confirmed
 screenshots are saved under ignored test-results. The initial screenshots were
 inspected. Further performance work must retain these baseline misses and rerun
 the same production UI measurement; the earlier API-only baseline cannot close them.
+
+## Receipt and review-query follow-through — 1 January
+
+The original misses above remain retained. These two further runs use the same
+production UI fixture, network/CPU profiles and timing intervals. The final
+harness adds only metadata making the existing unopened closure/retention-panel
+flow explicit; each report records the actual harness hash and environment.
+
+| Clean application                                               | Local-save p95, localhost / constrained | Sync100, localhost / constrained | Result                                                  |
+| --------------------------------------------------------------- | --------------------------------------- | -------------------------------- | ------------------------------------------------------- |
+| `4e49682` adjacent receipt feed                                 | 75.1 / 227.1ms                          | 19.896 / 86.627s                 | Both constrained targets still missed                   |
+| `13dbbc8` atomic receipt acknowledgment plus first-open reviews | 65.1 / 132.7ms                          | 12.930 / 56.975s                 | Local-save target met; constrained sync still misses30s |
+
+[Intermediate raw samples](evidence/workspace-ui-2026-12-31T19-54-34.814Z.json)
+and [final raw samples](evidence/workspace-ui-2026-12-31T20-04-00.103Z.json) include
+all100save timings per profile. Final cached event-open max is136.3ms, below2s.
+Both profiles verify100receipts,5100server notes,cursor100 and zero pending work;
+fixture events/rows and the outer Auth users are removed. All37ordinary realDB
+browser groups also pass on the final application. No hosted data was changed.
+
+The sender uses an adjacent validated receipt as the next contiguous feed entry;
+gaps still pull unseen changes/tombstones and a final pull checks later work.
+Snapshot/cursor/receipt/outbox acknowledgment now commit together, avoiding a
+second change notification. The existing closure/deletion live queries begin
+only after first opening their disclosures and stay live thereafter. The tested
+intake/sync flow leaves those disclosures unopened; this is not a guarantee for
+every combination of open panels or workload. No validation or permission check
+was removed to obtain the timings. See decisions043–045 for regression/review.
+
+Each sync value is still a single batch, not a stable throughput distribution or
+phone/WAN claim. No other test job ran during the final measurement. The150ms
+latency,1.6Mbps download and4xdesktop CPU profile remains emulation on an M1.
+The56.975-second constrained result is an **open release performance finding**.
+Next: profile repeated snapshot/outbox validation, live-query/hidden device-work
+rendering and IndexedDB transaction costs before choosing another optimization;
+retain dependency order, atomic receipt recovery and account/tombstone fences.

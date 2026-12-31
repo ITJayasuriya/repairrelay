@@ -344,6 +344,8 @@ export async function measureWorkspaceUI(
       initial_notes: 5000,
       visible_tickets: 10,
       notes_saved_through_UI_per_profile: 100,
+      review_disclosures:
+        "Closure and retention remain collapsed and unopened during intake/sync",
       cleanup:
         "Each measurement event and all its rows removed before report; outer runner removes disposable Auth users",
     },

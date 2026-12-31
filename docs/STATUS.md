@@ -1,43 +1,60 @@
 # Status
 
-Latest — 1 January: resumed the interrupted receipt/feed performance fix on
-build/member-controls after verifying the prior lock PID was absent. Preserved
-both December31 commits and all unfinished files. January1 target four was drawn
-once; December31's target two and actual two remain historical, not recounted.
+Latest — 1 January 2027: resumed the interrupted receipt/feed optimization on
+build/member-controls after verifying the previous writer PID was absent.
+December31 commits and unfinished files were preserved. January1 target four
+was selected once. Implementation commits:4e49682,e132eb9,13dbbc8; the fourth unit
+is the repeatable live verification script plus final raw performance evidence.
 
-The adjacent validated receipt now reuses the canonical contiguous-page writer;
-gaps still pull real server changes/tombstones and a final pull checks later work.
-New realDB regression failed the original sender's request count before the fix.
-All37real-localDB browser groups and8SQL/RLS+7race groups pass on the candidate;
-unit71/build/check pass; all134Chromium/WebKit product cases pass(1.7m),
-productionPWA12pass(44.5s) with4explicit artifact rollback skips. Review043 has no
-unresolved structural finding for this change. First commit4e49682 is recorded. Its production UI rerun retains integrity but
-constrained sync10086.627s and noteackp95227.1ms still miss targets. Atomic receipt
-cache/ack is now verified:14affected browser cases,all37realDBgroups and check/71unit/
-build pass; review044 resolves the avoidable second commit/notification. Next:
-defer unused closure/retention subscriptions, then rerun full suites/benchmark.
-The new disclosure regression fails both engines as expected:2snapshot reads
-before any panel opens. Its fix is the next unit, not part of this acceptance.
+Delivered: adjacent validated server receipts reuse the contiguous feed writer;
+snapshot/cursor/receipt/outbox acknowledgment and dependency release now commit
+atomically. Gaps still pull unseen notes/tombstones, old receipt retries cannot
+rewind the cache, and final pulls check later work. Closure/deletion live queries
+start on first native opening and remain current afterward. Reviews043–045 resolve
+redundant requests, split commits/notifications and unrequested snapshot reads;
+no structural finding remains in today's changes. Full unpublished-branch release
+review remains required. No dependency/schema changes or hosted mutation.
 
-Disclosure fix acceptance in progress: both checklist owners now start their
-existing live query on first native opening and retain it thereafter. New tests
-verify0initialsnapshot reads, keyboard/reopen/live pending counts and account
-fences; all16affected Chromium/WebKit cases pass30.3s. Check/71unit/build pass.
-Full136product cases pass(1.8m); productionPWA12pass(1.0m) with4explicit
-artifact rollback skips on frozen application source.
-Review045 preserves the existing interface/typography and has no structural
-blocker. The reusable live-demo script already passed both engines at deployed
-revision1507fff:synthetic intake/claim/offline note/outcome/online reload/backup,
-360/1280reflow andPages-only requests. Live screenshots still require inspection.
+Final application13dbbc8: check,71unit tests and build pass. Full136Chromium/WebKit
+product cases pass(1.8m), productionPWA12pass(1.0m)/4explicit actual-artifact skips.
+All37real-localDB browser groups pass after final changes; SQL/RLS8suites+7races
+passed earlier with unchanged schema. The expected regressions failed before each
+fix. Native keyboard/reopen, pending guards, lost responses, account fences,
+Chromiumaxe and inspected360/1280checklist screenshots pass. LocalFirefox,
+current-headLinuxCI, hostedGoogleOAuth, physicalphones and humanAT are unverified.
 
-PR47 exactfcfbb8a remains greenCI52785157610; PR45 exact6b6fcb0 remains failed
-CI52103491863. Open PRs are optional dependency/tooling updates; no necessary
-reviewed-ready merge. No publication retry, merge, hosted mutation or deployment.
-The prior automatic approval rejection still blocks public source/docs push;
-exact-head LinuxCI/whole-branch review/hostedOAuth/normal integration/deployment,
-physicalphones/humanAT/actual400%zoom/pilot and stable release/tag remain gates.
-Fullv1 is incomplete. Four calendar days remain after today through5January;
-integration has been blocked since25December and the deadline is at risk.
+Identical production500case/5000note UI fixture: constrained note acknowledgment
+p95132.7ms now meets150ms; saved event-open max136.3ms meets2s. Constrained sync100
+56.975s still misses30s (original104.457s, intermediate86.627s). Localhost ackp95
+65.1ms/sync12.930s. Both profiles retain100receipts/cursor100/5100notes/no pending
+work and clean up only their own fixtures. No other test job ran during the final
+measurement. Raw reports, exact environment/harness hashes, single-batch limits and
+unopened-review flow are in performance.md. This is desktop emulation, not phones,
+realWAN or fieldWebVitals. The constrained sync target remains an open finding.
+
+Live1507fff HTTP200/revision and synthetic intake/claim/offline note/outcome/online
+reload/backup/fresh-profile restore pass Chromium/WebKit. Mobile/desktop screenshots
+were inspected; no overflow and onlyPagesrequests. scripts/verify-live-demo.mjs
+makes that repeatable. Worker blocking is explicit: this is no cold-offline-shell
+or hosted team/OAuth claim. No deployment occurred.
+
+PR47 exactfcfbb8a retains greenCI52785157610; PR45 exact6b6fcb0 retains failed
+CI52103491863. Open PRs are optional dependency/tooling updates; none necessary and
+reviewed-ready. No publication retry, merge or new PR. The prior automatic approval
+review rejected public source/docs publication for missing trusted authorization.
+Owner action: explicitly authorize publishing build/member-controls to public
+ITJayasuriya/repairrelay; then push the preserved branch/open one PR, complete full
+branch review/exact-headLinuxCI and normal protected integration/hosted rollout.
+No alternate publishing route or protection bypass was attempted.
+
+Next independent action: profile repeated snapshot/outbox validation, live-query/
+hidden device-work rendering and IndexedDB transaction costs at the same envelope;
+fix the measured sync bottleneck without weakening ordering/recovery/account fences.
+Remaining v1 gates: constrained sync target, public integration/current-headCI,
+hosted additive migrations/actualGoogleOAuth/team journey, actual400%zoom,
+physicaldevices/humanAT, missing organiser/volunteer/pilot evidence and stable
+release/tag. Fullv1 is incomplete. Four calendar days remain after today through
+5January; integration has been blocked since25December and the deadline is at risk.
 
 Latest — 31 December recovery: resumed the interrupted desktop accessibility and
 production UI audit on build/member-controls. Today's target remains two;

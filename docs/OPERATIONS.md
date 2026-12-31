@@ -2,7 +2,30 @@
 
 Live demo URL: https://isuru-repairrelay.pages.dev/demo
 
-Last verified30December2026: HTTP200, revision1507fff, mobile intake/claim/offline note/online reload persistence. Later local member, export, closure and deletion work is not deployed; read docs/STATUS.md for the publication blocker and exact tested revisions.
+## Repeatable public demo verification
+
+After a checked deployment, pass its expected revision marker:
+
+```sh
+node scripts/verify-live-demo.mjs 1507fff
+```
+
+Replace the example with the deployed commit's first seven characters (a full
+SHA is also accepted; the page exposes seven). This checks the fixed existing
+Pages site in fresh Chromium and WebKit profiles: HTTP200/revision, synthetic
+intake/claim, offline note/outcome, online reload, backup and restore into another
+empty profile, plus360/1280reflow. Unexpected off-origin requests are blocked and
+fail the run. It uses only disposable browser storage and a synthetic JSON backup;
+it neither signs into team mode nor writes hosted repair data. Screenshots go to
+ignored test-results. Required dependencies/browser binaries must be installed.
+
+Service workers are blocked for this network audit, so it does not establish
+cold offline shell installation, actual phone behavior or Google consent. Use
+the separate productionPWA/rollback and real-localDB suites for their gates.
+Check STATUS for the most recent actual result; the command itself is not
+evidence that an unpublished revision has been deployed.
+
+Last verified1January2027: HTTP200, revision1507fff, Chromium/WebKit intake/claim/offline note/outcome/online reload/backup/fresh-profile restore and inspected360/1280screenshots; Pages-only requests. Later local member, export, closure and deletion work is not deployed; read docs/STATUS.md for the publication blocker and exact tested revisions.
 
 Build with npm run build. Deploy the checked revision using npm run deploy -- --project-name isuru-repairrelay --branch main. Wrangler uses the owner-approved limited Pages OAuth sign-in in the Mac keychain. This local sign-in is not available to GitHub-hosted CI. No cloud token is committed.
 
