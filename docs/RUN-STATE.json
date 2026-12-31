@@ -7,34 +7,35 @@
   "completed_unit_ids": [
     "keyboard-continuity-and-native-filter-sizing",
     "134-local-product-browser-regressions",
-    "desktop-reflow-and-browser-preference-evidence"
+    "desktop-reflow-and-browser-preference-evidence",
+    "production500case5000note-UI-benchmark-and-integrity",
+    "35-real-localDB-browser-groups",
+    "12-productionPWA-cases"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["1d99b71e6de685fbbec49b8016d2fe5f2d904ad9"],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "8df39fc plus reviewed accessibility worktree; exact feature SHA recorded after commit",
+  "last_tested_sha": "1d99b71e6de685fbbec49b8016d2fe5f2d904ad9",
   "actual_test_results": [
     "check passed; 71 unit tests passed; production build passed",
     "Full134 Chromium/WebKit product cases passed55.5s; three intended regression failures before fixes",
     "Inspected320/640/1280team pending/error and doubled1280roottext; Chromium forced-colour/reduced-motion/axe pass",
-    "Native Safari200%confirmed/300%intake+claim reflow on8df39fc; actual400%/humanAT/physicalphones unverified"
+    "Native Safari200%confirmed/300%intake+claim reflow on8df39fc; actual400%/humanAT/physicalphones unverified",
+    "Exact1d99b71 production UI: baseline note ack p95 68ms/cachedopen max71.7ms/sync10019.281s; constrained150msRTT1.6Mbps4xCPU note ack p95223.3ms/cachedopen max118.6ms/sync100104.457s. Two constrained performance targets missed; all data integrity and own fixture cleanup pass. Rawreportworkspace-ui-2026-12-30T20-00-58.962Z.json.",
+    "All35 original real-localDB browser groups pass plus optional UI benchmark; productionPWA12pass15.8s/4explicit rollback skips"
   ],
-  "next_action": "Commit reviewed accessibility increment only, then execute opt-in production500case/5000note real-local-DB UI timing harness under baseline and150msRTT/1.6Mbps/4xCPU profiles. No publication retry.",
+  "next_action": "Commit reviewed production UI benchmark and explicit baseline misses; then evaluate contiguous-receipt feed application without skipping gaps, with real database regressions and same benchmark.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
-    "docs/accessibility.md",
-    "docs/decisions/041-accessibility-release-audit.md",
-    "src/features/cases/CaseDetail.tsx",
-    "src/team/TeamApp.tsx",
-    "src/style.css",
-    "tests/accessibility.spec.ts",
-    "tests/team-entry.spec.ts",
+    "docs/performance.md",
+    "docs/decisions/042-production-ui-benchmark.md",
+    "docs/evidence/workspace-ui-2026-12-30T20-00-58.962Z.json",
     "scripts/measure-workspace-ui.mjs",
     "scripts/test-workspace-offline.mjs"
   ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2026-12-30T19:56:37.846778+00:00",
+  "updated_at": "2026-12-31T13:52:49.272255+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",

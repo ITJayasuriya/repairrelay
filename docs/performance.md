@@ -47,3 +47,49 @@ production boot and repeat-run distributions. The local team queue now renders t
 status filters. A500case/5000note browser fixture asserts fewer than1200DOMnodes
 in that region and preserves pending authority/form text. This is a DOM bound,
 not a wall-clock rendering measurement; the UI timing gates above remain open.
+
+## Production UI and constrained network — 31 December
+
+Application revision `1d99b71e6de685fbbec49b8016d2fe5f2d904ad9`, clean application
+source. [Every raw sample and environment](evidence/workspace-ui-2026-12-30T20-00-58.962Z.json)
+is retained, including misses. The production Vite artifact uses real local
+Auth/REST/Postgres and ordinary forms; it never imports development modules.
+The fixture has 500 cases, 5,000 notes and ten visible tickets. Each profile saves
+100 notes through the UI, then syncs those notes through the real sender.
+
+| Rendered UI measurement                                          | Localhost     | Constrained desktop emulation   |
+| ---------------------------------------------------------------- | ------------- | ------------------------------- |
+| Cold team shell, five samples, p50 / max                         | 56.3 / 93.3ms | 1,635.0 / 1,737.8ms             |
+| Saved event open, five samples, max                              | 71.7ms        | 118.6ms                         |
+| Note submit to rendered durable acknowledgment, 100 samples, p95 | 68.0ms        | 223.3ms — misses 150ms target   |
+| Manual sync of 100 notes to rendered finish, one batch           | 19,280.9ms    | 104,457.2ms — misses 30s target |
+
+The constrained profile applies 150ms CDP latency, 200,000 bytes/s download,
+93,750 bytes/s upload and 4x CPU slowdown on the same M1 desktop. This is a lab
+simulation, not a measured phone, real Wi-Fi trial or field Web Vitals. The
+remote initial event download is reported separately in the raw file. Boot
+excludes identity confirmation; cached event-open excludes shell/auth setup.
+Service workers are blocked only for this benchmark to isolate HTTP/CPU costs;
+actual worker/offline/rollback behavior has separate acceptance coverage.
+
+Timing starts in the browser's action event and ends after the matching status
+DOM update plus two animation frames. Typing, automation setup and actionability
+waits are excluded. Local-save acknowledgment follows the IndexedDB transaction;
+no timing pass substitutes for data integrity. Both profiles finish with zero
+pending commands, 100 receipts, cursor 100 and 5,100 server notes. Each synthetic
+event and its rows are removed in finally cleanup; the parent runner removes its
+Auth fixture accounts. No tokens, account IDs or repair text enter the report.
+
+Reproduce against the disposable local stack:
+
+```sh
+REPAIRRELAY_MEASURE_UI=1 npm run test:db:browser
+```
+
+This runs the normal real-database browser groups plus the optional benchmark.
+Timing targets are reported as booleans, never converted into passing assertions.
+The runner asserts rendered pagination/DOM bounds, no horizontal overflow, server
+counts, cursor and no pending work. Mobile pending and desktop confirmed
+screenshots are saved under ignored test-results. The initial screenshots were
+inspected. Further performance work must retain these baseline misses and rerun
+the same production UI measurement; the earlier API-only baseline cannot close them.

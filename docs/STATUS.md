@@ -1,31 +1,34 @@
 # Status
 
-Latest — 30 December: owner-only deletion of closed events and safe clearing of
-an account's device copy are implemented locally. Two meaningful commits match
-today's target of two: d4841eb (feature) and 8df39fc (actual artifact recovery,
-fresh database evidence and retention guide). The previous 17 local commits are
-preserved; 19 commits remain unpublished above origin/main.
+Latest — 31 December recovery: resumed the interrupted desktop accessibility and
+production UI audit on build/member-controls. Today's target remains two;
+1d99b71 is the first meaningful commit. Prior work and uncommitted benchmark
+files were preserved. The stale lock's recorded PID was absent before replacement.
 
-Exact final 8df39fc passed check, 71 unit tests and build. Its application/schema
-source is identical to d4841eb, which passed 128 Chromium/WebKit product cases,
-35 real local Supabase browser groups, eight SQL/RLS suites and seven race groups.
-Standard production PWA tests: 12 passed. Actual previous v8/current v9 artifact
-rollback: four passed, including preserved deletion intent and current-app recovery.
-A fresh disposable stack passed all eight migrations and eight SQL/RLS suites,
-then was removed. Review findings in decisions 039/040 are resolved.
+The production UI baseline at exact 1d99b71 verifies 500 cases / 5,000 notes,
+rendered filters/pages, 100 actual note submissions and server integrity in both
+localhost and constrained network/CPU profiles. Cached open max118.6ms passes;
+constrained durable note acknowledgment p95223.3ms and sync100104.457s miss targets.
+These are explicit unresolved performance findings, not a green release gate.
+The opt-in benchmark, raw samples and reproduction/limitations are documented in
+performance.md. Earlier 31December local evidence remains check/71unit/build,
+134Chromium/WebKit cases,35realDBbrowser groups and12productionPWA cases; this
+recovery's fresh checks are recorded below as they finish.
 
-The existing live demo still serves 1507fff and passed mobile intake, claim,
-offline note and online reload persistence. No deployment, hosted mutation or
-publication retry occurred. Automatic approval review previously rejected the
-public source/docs push for missing trusted publication authorization. The owner
-must explicitly authorize publishing build/member-controls to ITJayasuriya/repairrelay.
-Then require whole-branch review, exact-head Linux CI, normal merge and checked
-hosted migrations/Google OAuth/team verification before deployment.
+PR47 headfcfbb8a retains green quality52785157610; PR45 head6b6fcb0 retains failed
+quality52103491863. Both are optional dependency changes, neither is a necessary
+reviewed-ready implementation PR. No publication retry, merge, hosted mutation
+or deployment occurred. Existing live revision1507fff still requires today's
+verification. Automatic approval review previously rejected the public source/
+docs push for missing trusted publication authorization. Publishing
+build/member-controls to public ITJayasuriya/repairrelay remains the owner action
+before exact-head LinuxCI/whole-branch review/normal integration/hostedOAuth/deploy.
 
-Six calendar days remain after today through 5 January. Full v1 is incomplete
-and the deadline is at risk. Physical devices, human assistive technology,
-constrained-network UI measurements and external organiser/volunteer/pilot
-validation remain open. See event-retention.md and release-verification.md.
+Five calendar days remain after today through5January. Fullv1 is incomplete and
+the deadline remains at risk after the integration delay since25December.
+Physicalphones/humanAT/actual400%zoom/realWAN/externalpilot and stable release/tag
+remain open. Next: fix measured performance where a small safe change suffices,
+verify existing live demo, then finish the review/evidence commit. No target reroll.
 
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.

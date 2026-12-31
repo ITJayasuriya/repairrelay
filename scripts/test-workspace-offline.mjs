@@ -1,3 +1,4 @@
+import { measureWorkspaceUI } from "./measure-workspace-ui.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -62,6 +63,8 @@ export async function verifyOfflineWorkspace(
       preview: { host: "127.0.0.1", port: 0, open: false },
     });
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+    if (process.env.REPAIRRELAY_MEASURE_UI === "1")
+      await measureWorkspaceUI(browser, origin, local, actors, password, sql);
     context = await browser.newContext();
     const page = await context.newPage();
     await page.goto(`${origin}/events`);
