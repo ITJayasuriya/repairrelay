@@ -86,7 +86,22 @@ export async function syncTeamEvent(
         continue;
       }
       await guard();
-      await pull(receipt.seq);
+      const { snapshot } = await readTeamWorkspace(session, eventId);
+      // An adjacent receipt covers exactly the next committed feed entry.
+      // Any gap still requires the feed, including intervening tombstones.
+      if (receipt.seq === snapshot.cursor + 1)
+        await cacheTeamPage(session, eventId, snapshot.cursor, {
+          cursor: receipt.seq,
+          changes: [
+            {
+              seq: receipt.seq,
+              case_id: envelope.p_case_id,
+              kind: envelope.p_kind,
+              data: receipt,
+            },
+          ],
+        });
+      else await pull(receipt.seq);
       await acknowledgeTeamDelivery(session, envelope, receipt);
     }
     if (conflict) throw conflict;

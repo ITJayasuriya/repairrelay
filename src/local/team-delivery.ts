@@ -116,7 +116,7 @@ export class TeamConflictError extends Error {
   }
 }
 
-// Receipt never advances the feed. Pull through its sequence before acknowledging.
+// Validate receipt identity; the sender must cache a contiguous feed through its sequence.
 export function parseTeamReceipt(
   session: Session,
   envelope: TeamEnvelope,

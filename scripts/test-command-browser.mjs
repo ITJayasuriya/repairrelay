@@ -1,3 +1,4 @@
+import { verifyReceiptFeed } from "./test-receipt-feed.mjs";
 import { verifyWorkspaceDeletion } from "./test-workspace-deletion.mjs";
 import { measureEventEnvelope } from "./measure-event-envelope.mjs";
 import { verifyOfflineWorkspace } from "./test-workspace-offline.mjs";
@@ -71,6 +72,7 @@ const closureEvent = randomUUID();
 const offlineEvent = randomUUID();
 const envelopeEvent = randomUUID();
 const senderEvent = randomUUID();
+const receiptEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
 // Fail before starting a server or creating fixtures if local prerequisites are missing.
@@ -139,6 +141,14 @@ try {
         args,
       },
     );
+  await verifyReceiptFeed(
+    pages[0],
+    local,
+    actors[0],
+    token(actors[0]),
+    rpc,
+    receiptEvent,
+  );
   await verifyEventDiscovery(pages, local, actors, token, discoveryEvent);
   const applied = (result) => {
     assert.equal(result.http, 200);
@@ -495,13 +505,20 @@ try {
           await import("/src/api/team-transport.ts");
         let failed = false;
         let reason;
+        let pullRequests = 0;
         try {
           const transport = await createTeamTransport(
             { url, publishableKey: key },
             session.accountId,
             access,
           );
-          await syncTeamEvent(session, event, transport);
+          await syncTeamEvent(session, event, {
+            ...transport,
+            pull: (...args) => {
+              pullRequests++;
+              return transport.pull(...args);
+            },
+          });
         } catch (error) {
           failed = true;
           reason = error.reason;
@@ -509,6 +526,7 @@ try {
         return {
           failed,
           reason,
+          pullRequests,
           workspace: await readTeamWorkspace(session, event),
         };
       },
@@ -589,6 +607,11 @@ try {
   await pages[0].reload();
   const done = await send();
   assert.equal(done.failed, false);
+  assert.equal(
+    done.pullRequests,
+    1,
+    "Contiguous receipts need only the final feed check",
+  );
   assert.equal(done.workspace.pending.length, 0);
   assert.equal(done.workspace.snapshot.notes.length, 2);
   assert.equal(done.workspace.snapshot.cursor, 3);
@@ -968,6 +991,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from private.deleted_events where event_id='${closureEvent}';delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from private.deleted_events where event_id='${closureEvent}';delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }

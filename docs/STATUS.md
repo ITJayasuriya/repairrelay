@@ -1,5 +1,29 @@
 # Status
 
+Latest — 1 January: resumed the interrupted receipt/feed performance fix on
+build/member-controls after verifying the prior lock PID was absent. Preserved
+both December31 commits and all unfinished files. January1 target four was drawn
+once; December31's target two and actual two remain historical, not recounted.
+
+The adjacent validated receipt now reuses the canonical contiguous-page writer;
+gaps still pull real server changes/tombstones and a final pull checks later work.
+New realDB regression failed the original sender's request count before the fix.
+All37real-localDB browser groups and8SQL/RLS+7race groups pass on the candidate;
+unit71/build/check pass; all134Chromium/WebKit product cases pass(1.7m),
+productionPWA12pass(44.5s) with4explicit artifact rollback skips. Review043 has no
+unresolved structural finding for this change. Next: commit tested sender fix,
+rerun the identical production UI benchmark, then address remaining measured
+performance only where a safe small change is justified.
+
+PR47 exactfcfbb8a remains greenCI52785157610; PR45 exact6b6fcb0 remains failed
+CI52103491863. Open PRs are optional dependency/tooling updates; no necessary
+reviewed-ready merge. No publication retry, merge, hosted mutation or deployment.
+The prior automatic approval rejection still blocks public source/docs push;
+exact-head LinuxCI/whole-branch review/hostedOAuth/normal integration/deployment,
+physicalphones/humanAT/actual400%zoom/pilot and stable release/tag remain gates.
+Fullv1 is incomplete. Four calendar days remain after today through5January;
+integration has been blocked since25December and the deadline is at risk.
+
 Latest — 31 December recovery: resumed the interrupted desktop accessibility and
 production UI audit on build/member-controls. Today's target remains two;
 1d99b71 is the first meaningful commit. Prior work and uncommitted benchmark
