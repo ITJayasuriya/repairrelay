@@ -1,7 +1,12 @@
 import { requireTeamVersion, teamSchemaVersion } from "../api/team-protocol";
 import { z } from "zod";
 import { teamAppliedSchema, teamCaseSchema } from "../api/team-contract";
-import { requireActive, teamCache, type Session } from "./team-cache";
+import {
+  cacheTeamPage,
+  requireActive,
+  teamCache,
+  type Session,
+} from "./team-cache";
 import {
   pendingTeamCommandSchema,
   readTeamWorkspace,
@@ -116,7 +121,7 @@ export class TeamConflictError extends Error {
   }
 }
 
-// Validate receipt identity; the sender must cache a contiguous feed through its sequence.
+// Validate identity before any receipt can affect the durable cache or outbox.
 export function parseTeamReceipt(
   session: Session,
   envelope: TeamEnvelope,
@@ -251,8 +256,20 @@ export async function acknowledgeTeamDelivery(
         session,
         envelope.p_event_id,
       );
+      // The canonical page writer rejects gaps; an adjacent receipt and its
+      // acknowledgment share this transaction, including dependency release.
       if (snapshot.cursor < result.seq)
-        throw new Error("Pull the confirmed change before acknowledging.");
+        await cacheTeamPage(session, envelope.p_event_id, snapshot.cursor, {
+          cursor: result.seq,
+          changes: [
+            {
+              seq: result.seq,
+              case_id: envelope.p_case_id,
+              kind: envelope.p_kind,
+              data: result,
+            },
+          ],
+        });
       const command = pending.find(
         (c) => c.commandId === envelope.p_command_id,
       );

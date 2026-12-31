@@ -73,7 +73,6 @@ test("frozen team deliveries guard accounts, roll back acknowledgment and releas
         syncUrl = "/src/sync/team-sync.ts";
       const {
         teamCache,
-        cacheTeamPage,
         activateTeamAccount,
       }: typeof import("../src/local/team-cache") = await import(cacheUrl);
       const {
@@ -112,18 +111,9 @@ test("frozen team deliveries guard accounts, roll back acknowledgment and releas
           archived_at: null,
         },
       };
-      await reject(() => acknowledgeTeamDelivery(session, envelope!, receipt)); // Must pull first.
-      await cacheTeamPage(session, eventId, 0, {
-        cursor: 1,
-        changes: [
-          {
-            seq: 1,
-            case_id: envelope!.p_case_id,
-            kind: "create",
-            data: receipt,
-          },
-        ],
-      });
+      await reject(() =>
+        acknowledgeTeamDelivery(session, envelope!, { ...receipt, seq: 3 }),
+      ); // A gap must still pull first.
       await reject(() =>
         acknowledgeTeamDelivery(session, envelope!, {
           ...receipt,
@@ -208,8 +198,12 @@ test("frozen team deliveries guard accounts, roll back acknowledgment and releas
     { ...fixture, envelope: frozen[0] },
   );
   expect(result.failures).toEqual([true, true, true, true, true]);
+  expect(result.rolledBack.snapshot.cursor).toBe(0);
+  expect(result.rolledBack.snapshot.cases).toHaveLength(0);
   expect(result.rolledBack.pending).toHaveLength(2);
   expect(result.retry).toEqual(frozen[0]);
+  expect(result.acknowledged.snapshot.cursor).toBe(1);
+  expect(result.acknowledged.snapshot.cases).toHaveLength(1);
   expect(result.acknowledged.pending).toHaveLength(1);
   expect(result.acknowledged.pending[0]!.dependsOn).toBeNull();
   expect(result.next!.p_base_version).toBe(1);

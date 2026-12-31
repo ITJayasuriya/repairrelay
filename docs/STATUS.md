@@ -11,9 +11,13 @@ New realDB regression failed the original sender's request count before the fix.
 All37real-localDB browser groups and8SQL/RLS+7race groups pass on the candidate;
 unit71/build/check pass; all134Chromium/WebKit product cases pass(1.7m),
 productionPWA12pass(44.5s) with4explicit artifact rollback skips. Review043 has no
-unresolved structural finding for this change. Next: commit tested sender fix,
-rerun the identical production UI benchmark, then address remaining measured
-performance only where a safe small change is justified.
+unresolved structural finding for this change. First commit4e49682 is recorded. Its production UI rerun retains integrity but
+constrained sync10086.627s and noteackp95227.1ms still miss targets. Atomic receipt
+cache/ack is now verified:14affected browser cases,all37realDBgroups and check/71unit/
+build pass; review044 resolves the avoidable second commit/notification. Next:
+defer unused closure/retention subscriptions, then rerun full suites/benchmark.
+The new disclosure regression fails both engines as expected:2snapshot reads
+before any panel opens. Its fix is the next unit, not part of this acceptance.
 
 PR47 exactfcfbb8a remains greenCI52785157610; PR45 exact6b6fcb0 remains failed
 CI52103491863. Open PRs are optional dependency/tooling updates; no necessary

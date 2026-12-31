@@ -44,10 +44,10 @@ dependencies; confirmed ticket numbers and owners remain server fields.
 
 `team-delivery.ts` freezes envelopes before sending and retains receipts. The
 bounded foreground sender caches through a returned receipt sequence before
-acknowledgment. An exactly adjacent validated receipt is applied through the same
-contiguous-page transaction; any gap pulls the real feed, preserving intervening
-changes and tombstones. A final pull checks for later changes. Storing receipt,
-removing command and releasing dependency is atomic.
+acknowledgment. An exactly adjacent validated receipt uses the canonical page
+writer inside the acknowledgment transaction; snapshot, cursor, receipt, command
+removal and dependency release commit together. Any gap pulls the real feed,
+preserving intervening changes and tombstones. A final pull checks later changes.
 There is no Background Sync requirement or polling loop. An expiring local lease
 and account generation fence competing tabs; server idempotency remains the final
 safety net. A bounded foreground retry scheduler uses online/visibility hints and

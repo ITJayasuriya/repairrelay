@@ -4,11 +4,14 @@
   "state": "in_progress",
   "planned_daily_goal": "Resume interrupted contiguous receipt feed optimization; verify crash/gap correctness and constrained production UI performance",
   "commit_target": 4,
-  "completed_unit_ids": ["contiguous-receipt-feed-correctness"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "contiguous-receipt-feed-correctness",
+    "atomic-receipt-snapshot-outbox-ack"
+  ],
+  "actual_commit_shas": ["4e4968272cd603412d8fbe622f8ef4c488b902e7"],
   "branch": "build/member-controls",
   "open_pr": null,
-  "last_tested_sha": "1d99b71e6de685fbbec49b8016d2fe5f2d904ad9",
+  "last_tested_sha": "4e4968272cd603412d8fbe622f8ef4c488b902e7",
   "actual_test_results": [
     "check passed; 71 unit tests passed; production build passed",
     "Full134 Chromium/WebKit product cases passed55.5s; three intended regression failures before fixes",
@@ -19,21 +22,15 @@
     "January1 baseline regression on unchanged HEAD sender failed expected pull count: actual[5,5,6], expected[6]; gap/tombstone integrity assertions passed.",
     "January1 candidate: all37 real-localDB browser groups passed (35existing+2receipt continuity/cache-crash groups); SQL/RLS8suites+7races passed.",
     "January1 unit71 and build pass; initial check failed only checkpoint formatting, rerun required.",
-    "January1 check rerun passed;134Chromium/WebKit product cases passed1.7m; productionPWA12passed44.5s/4explicit actual-artifact skips."
+    "January1 check rerun passed;134Chromium/WebKit product cases passed1.7m; productionPWA12passed44.5s/4explicit actual-artifact skips.",
+    "Exact4e49682 productionUI: constrained note ack p95227.1ms/sync10086.627s; localhost ack75.1ms/sync19.896s; integrity/cleanup pass. Both constrained targets still missed. Raw workspace-ui-2026-12-31T19-54-34.814Z.json.",
+    "Atomic regression failed both engines before fix;14affected delivery/cache/lease cases passed9.6s afterward. All37realDBgroups/check/71unit/build passed after atomic change.",
+    "Disclosure regression before next fix failed both engines:expected0snapshot reads,actual2while panels collapsed."
   ],
-  "next_action": "Commit reviewed contiguous-receipt sender fix and37realDB regression groups, then rerun unchanged production UI benchmark at committed revision.",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/architecture.md",
-    "scripts/test-command-browser.mjs",
-    "src/local/team-delivery.ts",
-    "src/sync/team-sync.ts",
-    "scripts/test-receipt-feed.mjs",
-    "docs/decisions/043-contiguous-receipts.md"
-  ],
+  "next_action": "Commit atomic receipt acknowledgment unit. Then fix reproduced2unrequested snapshot reads via first-open closure/retention subscriptions, verify live safety/account fences and full product suites.",
+  "dirty_files": ["docs/RUN-STATE.json", "scripts/verify-live-demo.mjs"],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2026-12-31T19:50:40.833429+00:00",
+  "updated_at": "2026-12-31T19:57:23.449587+00:00",
   "previous_delivery": {
     "merged_pr": "https://github.com/ITJayasuriya/repairrelay/pull/15",
     "merged_sha": "b630b2258de541296eaa977b91bff43b6d486b42",
