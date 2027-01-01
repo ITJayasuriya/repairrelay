@@ -25,7 +25,7 @@ the separate productionPWA/rollback and real-localDB suites for their gates.
 Check STATUS for the most recent actual result; the command itself is not
 evidence that an unpublished revision has been deployed.
 
-Last verified1January2027: HTTP200, revision1507fff, Chromium/WebKit intake/claim/offline note/outcome/online reload/backup/fresh-profile restore and inspected360/1280screenshots; Pages-only requests. Later local member, export, closure and deletion work is not deployed; read docs/STATUS.md for the publication blocker and exact tested revisions.
+Last verified2January2027: HTTP200, revision1507fff, Chromium/WebKit intake/claim/offline note/outcome/online reload/backup/fresh-profile restore and inspected360/1280screenshots; Pages-only requests. Later local member, export, closure and deletion work is not deployed; read docs/STATUS.md for the publication blocker and exact tested revisions.
 
 Build with npm run build. Deploy the checked revision using npm run deploy -- --project-name isuru-repairrelay --branch main. Wrangler uses the owner-approved limited Pages OAuth sign-in in the Mac keychain. This local sign-in is not available to GitHub-hosted CI. No cloud token is committed.
 

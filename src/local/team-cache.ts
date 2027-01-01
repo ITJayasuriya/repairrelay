@@ -6,6 +6,7 @@ import type { TeamDelivery } from "./team-delivery";
 import type { PendingTeamCommand } from "./team-outbox";
 import {
   parseTeamBootstrap,
+  parseTeamEventHeader,
   applyTeamPage,
   type TeamSnapshot,
 } from "../api/team-contract";
@@ -125,7 +126,7 @@ export async function listCachedTeamEvents(session: Session) {
           .where("accountId")
           .equals(session.accountId)
           .toArray()
-      ).map((row) => parseTeamBootstrap(row.snapshot, row.eventId).event);
+      ).map((row) => parseTeamEventHeader(row.snapshot, row.eventId));
     },
   );
 }

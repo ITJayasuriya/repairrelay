@@ -55,6 +55,24 @@ export const teamBootstrapSchema = z.object({
   notes: z.array(teamNoteSchema),
 });
 export type TeamSnapshot = z.infer<typeof teamBootstrapSchema>;
+const teamEventHeaderSchema = teamBootstrapSchema.pick({
+  schema_version: true,
+  event: true,
+  cursor: true,
+});
+
+// Event listings do not read ticket/note contents or confer server authority.
+export function parseTeamEventHeader(input: unknown, eventId: string) {
+  const header = z.object({ schema_version: z.unknown() }).parse(input);
+  requireTeamVersion(header.schema_version);
+  const snapshot = teamEventHeaderSchema.parse(input);
+  if (
+    snapshot.event.id !== eventId ||
+    snapshot.cursor !== snapshot.event.change_seq
+  )
+    throw new Error("Inconsistent team event header.");
+  return snapshot.event;
+}
 
 export const teamAppliedSchema = z.object({
   status: z.literal("applied"),
@@ -101,7 +119,12 @@ export function parseTeamBootstrap(
 ): TeamSnapshot {
   const header = z.object({ schema_version: z.unknown() }).parse(input);
   requireTeamVersion(header.schema_version);
-  const snapshot = teamBootstrapSchema.parse(input);
+  return validateTeamSnapshot(teamBootstrapSchema.parse(input), eventId);
+}
+
+// Fields are already parsed; merging pages still needs every cross-record check.
+function validateTeamSnapshot(snapshot: TeamSnapshot, eventId: string) {
+  counter.positive().parse(snapshot.event.next_ticket_no);
   const ids = new Set(snapshot.cases.map((c) => c.id));
   if (
     snapshot.event.id !== eventId ||
@@ -193,7 +216,7 @@ export function applyTeamPage(
       );
     }
   }
-  return parseTeamBootstrap(
+  return validateTeamSnapshot(
     {
       ...snapshot,
       cursor: page.cursor,

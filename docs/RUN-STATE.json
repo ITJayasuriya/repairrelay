@@ -3,22 +3,41 @@
   "local_date": "2027-01-02",
   "planned_daily_goal": "Reduce measured receipt validation/storage costs without weakening atomic outbox, canonical cursor, or account fencing; retain release blockers honestly",
   "commit_target": 3,
-  "completed_unit_ids": ["single-validated-workspace-receipt-application"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "single-validated-workspace-receipt-application",
+    "boundary-owned-field-validation"
+  ],
+  "actual_commit_shas": ["3109a901b16444611e2134b4a7887091f7fde79b"],
   "branch": "build/member-controls",
   "open_pr": null,
   "state": "in_progress",
-  "last_tested_sha": "62b61e5df6f819c4bb0e550baf62c327aa089fe1",
+  "last_tested_sha": "3109a901b16444611e2134b4a7887091f7fde79b",
   "actual_test_results": [
     "72 unit tests pass; build passes.",
     "138 Chromium/WebKit product tests pass in39.1s.",
     "38 real-localDB browser groups pass; expected single-read regression failed before fix.",
-    "Initial check failed documentation formatting only; formatting corrected before rerun."
+    "Initial check failed documentation formatting only; formatting corrected before rerun.",
+    "Check passes after documentation formatting.",
+    "3109a90 runtime with test-only dirty source: ordinary constrainedUI sync41.8445s/ackp95112.4ms/cachedopenmax88.5ms; localhostsync7.4308s.38realDBgroups/integrity/cleanup pass.",
+    "Expected regressions fail before second fix: saved-event list reads notes in both engines; reducer reparses an existing note body.",
+    "Second fix:75unit tests and12affectedChromium/WebKit storage/delivery/protocol cases pass.",
+    "Final second-unit check/build/75unit pass;138Chromium/WebKit product cases pass37.1s.",
+    "38real-localDB browser groups,8SQL/RLS suites and7race groups pass. ProductionPWA12pass13.0s/4explicit artifactrollback skips; no rollback rerun.",
+    "Initial second-unit type check caught test hook get-overload annotation; fixed using canonical TeamSnapshot type; final check passes."
   ],
-  "next_action": "Run check after final documentation formatting; commit reviewed canonical reducer reuse; run unchanged ordinary production UI benchmark on clean application source.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit reviewed boundary-owned validation with intermediate evidence; measure unchanged productionUI at the clean committed runtime/harness without concurrent test jobs.",
+  "dirty_files": [
+    "docs/OPERATIONS.md",
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "src/api/team-contract.ts",
+    "src/api/team-contract.test.ts",
+    "src/local/team-cache.ts",
+    "tests/team-cache.spec.ts",
+    "docs/evidence/workspace-ui-2027-01-01T19-54-30.411Z.json"
+  ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2027-01-01T19:51:40.707348+00:00",
+  "updated_at": "2027-01-01T19:58:43.513652+00:00",
   "previous_day": {
     "local_date": "2027-01-01",
     "state": "blocked_other",
@@ -59,7 +78,8 @@
     "remaining_miss": "100-command sync target30000ms",
     "profiler_report": "docs/evidence/workspace-ui-2027-01-01T13-57-07.243Z.json",
     "profiled_event_gets": 407,
-    "profiled_delivery_gets": 299
+    "profiled_delivery_gets": 299,
+    "intermediate_report": "docs/evidence/workspace-ui-2027-01-01T19-54-30.411Z.json"
   },
   "delivery_notes": "January1 target4 retained/actual6 meaningful commits across primary and recovery; this continuation212f8a7+62b61e5.27unpublished above verified remote main569853b. Constrainedsync47.841s still misses30s. Publication blocked sinceDec25; Jan5 unchanged/at risk. V1 incomplete: performance/CI/fullbranchreview/hostedOAuth/devices/humanAT/pilot/stable release gates. No quota/dependency/schema/hostedmutation/newautomation/subagent/paidservice/deployment.",
   "ci": {

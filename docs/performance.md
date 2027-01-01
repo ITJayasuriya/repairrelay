@@ -200,3 +200,21 @@ order, crash rollback, account invalidation and unseen note/tombstone gaps. Do
 not replace durable boundaries with a long-lived in-memory snapshot cache merely
 to meet a lab number. The 30s finding remains open, along with release gates in
 STATUS. The final delivery date remains 5 January 2027.
+
+## Reusing the validated receipt workspace — 2 January
+
+Intermediate runtime `3109a901b16444611e2134b4a7887091f7fde79b`:
+[raw samples](evidence/workspace-ui-2027-01-01T19-54-30.411Z.json).
+The unchanged production UI harness reports constrained sync100 **41,844.5ms**,
+local note acknowledgment p95 **112.4ms**, cached open max **88.5ms**. Localhost
+sync100 is **7,430.8ms**, acknowledgment p95 **65.4ms**. The30s constrained sync
+finding remains open; integrity and fixture cleanup pass in both profiles.
+
+The report's `application_source_dirty` flag is true because the next unit's
+regression test was prepared in `src/api/team-contract.test.ts` during this run.
+Runtime source and benchmark harness matched3109a90; the test is not bundled.
+This is an intermediate measurement, not the final clean-source release baseline.
+No other test job ran during its measurement intervals. All previous environment,
+500case/5000note/100dependent-note workload, timing definitions and single-batch
+limits remain.38real-localDB browser groups pass with that runtime. The next
+ordinary measurement follows the committed validation-boundary changes.

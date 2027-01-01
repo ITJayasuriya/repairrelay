@@ -1,5 +1,29 @@
 # Status
 
+2 January second unit — field parsing stays at its actual trust boundary. The
+saved-event list validates schema version, event identity/metadata and cursor;
+opening work still parses the full snapshot/outbox. The page reducer combines
+already parsed fields and reruns every cross-record invariant, including explicit
+checking of arithmetic ticket-counter overflow. No cached validation flags,
+new storage schema or weakened network/storage read validation were introduced.
+Both measured regressions fail before the change.75unit tests and12affected
+Chromium/WebKit cases pass. Final check/build/75unit pass; all138Chromium/WebKit product cases pass37.1s.
+All38realDB browser groups,8SQL/RLS suites and7race groups pass. ProductionPWA
+12pass13.0s/4explicit artifactrollback skips; no rollback rerun. Initial type check
+caught a test-hook annotation issue; corrected with canonical TeamSnapshot before
+the passing check. Reviews047/048 have no unresolved structural finding in these
+increments; full-branch release review remains outstanding. Next: clean committed
+productionUI measurement with no other test job running.
+
+Intermediate productionUI3109a90: constrainedsync41.8445s still misses30s, local
+ackp95112.4ms/cachedopenmax88.5ms pass; localhostsync7.4308s.38realDBgroups and
+server/local integrity/cleanup pass. Raw source-dirty flag is true solely because
+the next regression test was being prepared under src; runtime source/harness
+matched3109a90. The final baseline will use a clean committed application tree.
+Existing live1507fff was verified in Chromium/WebKit on2January: intake/claim,
+offline note/outcome, online reload, backup/fresh-profile restore and inspected
+360/1280screenshots; Pages-only requests. No deployment or hosted team write.
+
 2 January in progress — the receipt acknowledgment now reuses its already
 validated transaction snapshot in the canonical page reducer. Snapshot, cursor,
 confirmation time, receipt and dependent-command release still commit together.

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import type { TeamSnapshot } from "../src/api/team-contract";
 
 test("team cache commits feed/cursor together, preserves tombstones and isolates account generations", async ({
   page,
@@ -267,6 +268,8 @@ test("saved team entry retains only the existing same-account fence and lists on
       retainTeamAccount,
       listCachedTeamEvents,
       cacheTeamBootstrap,
+      readTeamEvent,
+      teamCache,
     }: typeof import("../src/local/team-cache") = await import(url);
     const a = crypto.randomUUID(),
       b = crypto.randomUUID();
@@ -298,7 +301,27 @@ test("saved team entry retains only the existing same-account fence and lists on
     const current = await readActiveTeamAccount();
     await retainTeamAccount(a);
     const retained = await readActiveTeamAccount();
-    const listed = await listCachedTeamEvents(retained!);
+    let contentReads = 0;
+    const countContent = (row: { snapshot: TeamSnapshot }) => {
+      const notes = row.snapshot.notes;
+      Object.defineProperty(row.snapshot, "notes", {
+        get: () => {
+          contentReads++;
+          return notes;
+        },
+      });
+      return row;
+    };
+    teamCache.events.hook("reading", countContent);
+    let listed, listContentReads, openContentReads;
+    try {
+      listed = await listCachedTeamEvents(retained!);
+      listContentReads = contentReads;
+      await readTeamEvent(retained!, listed[0]!.id);
+      openContentReads = contentReads - listContentReads;
+    } finally {
+      teamCache.events.hook("reading").unsubscribe(countContent);
+    }
     await retainTeamAccount(b);
     let staleRejected = false;
     try {
@@ -313,6 +336,8 @@ test("saved team entry retains only the existing same-account fence and lists on
       current,
       retained,
       titles: listed.map((e) => e.title),
+      listContentReads,
+      openContentReads,
       switched,
       staleRejected,
       afterLogout: await readActiveTeamAccount(),
@@ -320,6 +345,8 @@ test("saved team entry retains only the existing same-account fence and lists on
   });
   expect(result.retained).toEqual(result.current);
   expect(result.titles).toEqual(["Saved hinge bench"]);
+  expect(result.listContentReads).toBe(0);
+  expect(result.openContentReads).toBeGreaterThan(0);
   expect(result.switched).toBeNull();
   expect(result.staleRejected).toBe(true);
   expect(result.afterLogout).toBeNull();

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   applyTeamPage,
   parseTeamBootstrap,
+  parseTeamEventHeader,
   parseTeamPage,
 } from "./team-contract";
 
@@ -218,4 +219,106 @@ describe("canonical page application", () => {
     expect(archived.notes).toEqual([]);
     expect(result.notes).toEqual([note]);
   });
+});
+
+it("checks merged relationships without reparsing fields from its validated snapshot", () => {
+  const note = {
+    id: eventId,
+    event_id: eventId,
+    case_id: caseId,
+    author_id: eventId,
+    body: "Validated handoff",
+    created_at: event.created_at,
+  };
+  const snapshot = parseTeamBootstrap({ ...bootstrap, notes: [note] }, eventId);
+  let bodyReads = 0;
+  Object.defineProperty(snapshot.notes[0]!, "body", {
+    get: () => {
+      bodyReads++;
+      return note.body;
+    },
+  });
+  const result = applyTeamPage(snapshot, {
+    cursor: 2,
+    changes: [
+      {
+        ...entry,
+        seq: 2,
+        kind: "claim",
+        data: { ...entry.data, seq: 2, case: { ...repair, version: 2 } },
+      },
+    ],
+  });
+  expect(result.cursor).toBe(2);
+  expect(bodyReads).toBe(0);
+  expect(() =>
+    applyTeamPage(snapshot, {
+      cursor: 2,
+      changes: [
+        {
+          ...entry,
+          seq: 2,
+          kind: "note",
+          data: {
+            ...entry.data,
+            seq: 2,
+            case: { ...repair, version: 2 },
+            note: { ...note, body: "" },
+          },
+        },
+      ],
+    }),
+  ).toThrow();
+});
+
+it("validates event listing headers and future versions independently of repair contents", () => {
+  const input = {
+    ...bootstrap,
+    get cases() {
+      throw new Error("No case listing requested");
+    },
+    get notes() {
+      throw new Error("No note listing requested");
+    },
+  };
+  expect(parseTeamEventHeader(input, eventId)).toEqual(event);
+  for (const patch of [
+    { schema_version: 2 },
+    { schema_version: undefined },
+    { cursor: 0 },
+    { event: { ...event, title: "" } },
+    { event: { ...event, change_seq: Number.MAX_SAFE_INTEGER + 1 } },
+  ]) {
+    expect(() =>
+      parseTeamEventHeader({ ...bootstrap, ...patch }, eventId),
+    ).toThrow();
+  }
+  expect(() => parseTeamEventHeader(bootstrap, caseId)).toThrow();
+  expect(() => parseTeamBootstrap(input, eventId)).toThrow();
+});
+
+it("rejects ticket-counter overflow after merging fully parsed fields", () => {
+  const snapshot = parseTeamBootstrap(bootstrap, eventId);
+  expect(() =>
+    applyTeamPage(snapshot, {
+      cursor: 2,
+      changes: [
+        {
+          ...entry,
+          seq: 2,
+          case_id: eventId,
+          data: {
+            ...entry.data,
+            seq: 2,
+            case: {
+              ...repair,
+              id: eventId,
+              ticket_no: Number.MAX_SAFE_INTEGER,
+            },
+          },
+        },
+      ],
+    }),
+  ).toThrow();
+  expect(snapshot.event.next_ticket_no).toBe(2);
 });
