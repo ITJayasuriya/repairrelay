@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseTeamBootstrap, parseTeamPage } from "./team-contract";
+import {
+  applyTeamPage,
+  parseTeamBootstrap,
+  parseTeamPage,
+} from "./team-contract";
 
 const eventId = "10000000-0000-4000-8000-000000000001";
 const caseId = "20000000-0000-4000-8000-000000000001";
@@ -132,5 +136,86 @@ describe("team wire boundaries", () => {
         2,
       ),
     ).toThrow();
+  });
+});
+
+describe("canonical page application", () => {
+  it("keeps the validated input intact and rejects broken post-page relationships", () => {
+    const snapshot = parseTeamBootstrap(bootstrap, eventId);
+    const original = structuredClone(snapshot);
+    const note = {
+      id: eventId,
+      event_id: eventId,
+      case_id: caseId,
+      author_id: eventId,
+      body: "Synthetic handoff",
+      created_at: event.created_at,
+    };
+    const noteChange = {
+      ...entry,
+      seq: 2,
+      kind: "note",
+      data: { ...entry.data, seq: 2, case: { ...repair, version: 2 }, note },
+    };
+    const result = applyTeamPage(snapshot, {
+      cursor: 2,
+      changes: [noteChange],
+    });
+    expect(snapshot).toEqual(original);
+    expect(result.notes).toEqual([note]);
+    expect(result.cursor).toBe(2);
+    expect(result.event.change_seq).toBe(2);
+    expect(() =>
+      applyTeamPage(result, {
+        cursor: 3,
+        changes: [
+          {
+            ...noteChange,
+            seq: 3,
+            data: {
+              ...noteChange.data,
+              seq: 3,
+              case: { ...repair, version: 3 },
+            },
+          },
+        ],
+      }),
+    ).toThrow("Reused note identity");
+    expect(() =>
+      applyTeamPage(snapshot, {
+        cursor: 2,
+        changes: [
+          {
+            ...entry,
+            seq: 2,
+            case_id: eventId,
+            data: { ...entry.data, seq: 2, case: { ...repair, id: eventId } },
+          },
+        ],
+      }),
+    ).toThrow("Inconsistent team bootstrap");
+    expect(() =>
+      applyTeamPage(snapshot, {
+        cursor: 2,
+        changes: [
+          { ...noteChange, data: { ...noteChange.data, case: repair } },
+        ],
+      }),
+    ).toThrow("Nonadvancing case version");
+    expect(snapshot).toEqual(original);
+    const archived = applyTeamPage(result, {
+      cursor: 3,
+      changes: [
+        {
+          seq: 3,
+          case_id: caseId,
+          kind: "archive",
+          data: { id: caseId, version: 3, tombstone: true },
+        },
+      ],
+    });
+    expect(archived.cases).toEqual([]);
+    expect(archived.notes).toEqual([]);
+    expect(result.notes).toEqual([note]);
   });
 });

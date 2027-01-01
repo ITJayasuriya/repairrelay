@@ -1,5 +1,21 @@
 # Status
 
+2 January in progress — the receipt acknowledgment now reuses its already
+validated transaction snapshot in the canonical page reducer. Snapshot, cursor,
+confirmation time, receipt and dependent-command release still commit together.
+The new real-Postgres one-read regression failed before the fix; all 38 realDB
+browser groups now pass. All 72 unit tests pass, including immutable reducer
+application, duplicate-note/ticket rejection and tombstone cleanup. All138 Chromium/WebKit product tests pass in39.1s and build passes. Initial
+check failed documentation formatting only; the formatted result is rerun before
+commit. Thermo-Nuclear review047 resolved the nested repeated storage read;
+no unresolved structural finding remains in this increment. Today’s random target is three.
+
+Public publication remains blocked by the earlier automatic approval rejection.
+No push/retry/alternate publication, hosted mutation or deployment occurred.
+PR47 has unchanged green CI and PR45 unchanged failed CI; both are optional
+dependency updates, with no necessary reviewed-ready PR to merge. Next: finish
+verification, review/commit and rerun the same production UI benchmark.
+
 1 January recovery — application `212f8a7` removes a full sender snapshot read
 per receipt and mounts device-work evidence only on first native opening. Draft
 text and live conflict evidence survive collapse/reopen. The New Year exposed
@@ -48,6 +64,14 @@ human AT, missing organiser/volunteer/pilot validation and stable release/tag.
 Four calendar days remain after today through 5 January. Integration has been
 blocked since 25 December; this lost integration time keeps the deadline at risk.
 Full v1 is incomplete. No quota failure or completed delivery day is claimed.
+
+Recovery evidence commit `62b61e5df6f819c4bb0e550baf62c327aa089fe1`; implementation `212f8a70ee0de9594ba36a884d5e3db78a4820ac`.
+January1 target four retained, actual six meaningful commits across both runs;
+27 unpublished commits above verified remote main569853b. Application, schema,
+dependencies and browser harness match fully tested212f8a7 exactly. Final exact head
+check/71 unit/build pass. Checkpoint/status retain that post-commit evidence;
+these two documentation files intentionally remain modified. Own lock is released
+on exit. State stays blocked_other, not completed_day.
 
 Latest — 1 January 2027: resumed the interrupted receipt/feed optimization on
 build/member-controls after verifying the previous writer PID was absent.

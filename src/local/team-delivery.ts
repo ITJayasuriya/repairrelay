@@ -1,12 +1,11 @@
 import { requireTeamVersion, teamSchemaVersion } from "../api/team-protocol";
 import { z } from "zod";
-import { teamAppliedSchema, teamCaseSchema } from "../api/team-contract";
 import {
-  cacheTeamPage,
-  requireActive,
-  teamCache,
-  type Session,
-} from "./team-cache";
+  applyTeamPage,
+  teamAppliedSchema,
+  teamCaseSchema,
+} from "../api/team-contract";
+import { requireActive, teamCache, type Session } from "./team-cache";
 import {
   pendingTeamCommandSchema,
   readTeamWorkspace,
@@ -258,7 +257,7 @@ export async function acknowledgeTeamDelivery(
           throw new Error("Changed team receipt.");
         return;
       }
-      const { snapshot, pending } = await readTeamWorkspace(
+      const { snapshot, pending, confirmation } = await readTeamWorkspace(
         session,
         envelope.p_event_id,
       );
@@ -267,16 +266,24 @@ export async function acknowledgeTeamDelivery(
       // The canonical page writer rejects gaps; an adjacent receipt and its
       // acknowledgment share this transaction, including dependency release.
       if (snapshot.cursor < result.seq)
-        await cacheTeamPage(session, envelope.p_event_id, snapshot.cursor, {
-          cursor: result.seq,
-          changes: [
-            {
-              seq: result.seq,
-              case_id: envelope.p_case_id,
-              kind: envelope.p_kind,
-              data: result,
-            },
-          ],
+        await teamCache.events.put({
+          accountId: session.accountId,
+          eventId: envelope.p_event_id,
+          snapshot: applyTeamPage(snapshot, {
+            cursor: result.seq,
+            changes: [
+              {
+                seq: result.seq,
+                case_id: envelope.p_case_id,
+                kind: envelope.p_kind,
+                data: result,
+              },
+            ],
+          }),
+          confirmation: {
+            ...confirmation,
+            queueReceivedAt: new Date().toISOString(),
+          },
         });
       const command = pending.find(
         (c) => c.commandId === envelope.p_command_id,

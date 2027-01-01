@@ -6,7 +6,7 @@ import type { TeamDelivery } from "./team-delivery";
 import type { PendingTeamCommand } from "./team-outbox";
 import {
   parseTeamBootstrap,
-  parseTeamPage,
+  applyTeamPage,
   type TeamSnapshot,
 } from "../api/team-contract";
 
@@ -198,7 +198,6 @@ export async function cacheTeamPage(
   after: number,
   input: unknown,
 ) {
-  const page = parseTeamPage(input, eventId, after);
   return teamCache.transaction(
     "rw",
     teamCache.control,
@@ -209,45 +208,9 @@ export async function cacheTeamPage(
       if (!row || row.snapshot.cursor !== after)
         throw new Error("Team cursor changed. Pull again.");
       const snapshot = parseTeamBootstrap(row.snapshot, eventId);
-      const cases = new Map(snapshot.cases.map((c) => [c.id, c]));
-      const notes = new Map(snapshot.notes.map((n) => [n.id, n]));
-      for (const entry of page.changes) {
-        if (entry.kind === "archive") {
-          const previous = cases.get(entry.case_id);
-          if (!previous || previous.version >= entry.data.version)
-            throw new Error("Invalid tombstone version.");
-          cases.delete(entry.case_id);
-          for (const [id, note] of notes)
-            if (note.case_id === entry.case_id) notes.delete(id);
-        } else if (entry.kind === "event-close") {
-          snapshot.event = entry.data.event;
-        } else {
-          const repair = entry.data.case;
-          const previous = cases.get(repair.id);
-          if (previous && previous.version >= repair.version)
-            throw new Error("Nonadvancing case version.");
-          if (!previous && entry.kind !== "create")
-            throw new Error("Missing team case. Bootstrap again.");
-          cases.set(repair.id, repair);
-          if (entry.data.note) {
-            if (notes.has(entry.data.note.id))
-              throw new Error("Reused note identity.");
-            notes.set(entry.data.note.id, entry.data.note);
-          }
-          // A create allocates a ticket; the feed does not repeat event metadata.
-          snapshot.event.next_ticket_no = Math.max(
-            snapshot.event.next_ticket_no,
-            repair.ticket_no + 1,
-          );
-        }
-      }
-      snapshot.cursor = page.cursor;
-      snapshot.event.change_seq = page.cursor;
-      snapshot.cases = [...cases.values()];
-      snapshot.notes = [...notes.values()];
       await teamCache.events.put({
         ...row,
-        snapshot: parseTeamBootstrap(snapshot, eventId),
+        snapshot: applyTeamPage(snapshot, input),
         confirmation: {
           ...teamConfirmationSchema.parse(row.confirmation ?? {}),
           queueReceivedAt: new Date().toISOString(),

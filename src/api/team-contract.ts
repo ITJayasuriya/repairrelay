@@ -153,3 +153,54 @@ export function parseTeamPage(input: unknown, eventId: string, after: number) {
     throw new Error("Wrong team cursor.");
   return page;
 }
+
+// Both callers supply a snapshot validated inside their current storage transaction.
+export function applyTeamPage(
+  snapshot: TeamSnapshot,
+  input: unknown,
+): TeamSnapshot {
+  const page = parseTeamPage(input, snapshot.event.id, snapshot.cursor);
+  let event = { ...snapshot.event };
+  const cases = new Map(snapshot.cases.map((c) => [c.id, c]));
+  const notes = new Map(snapshot.notes.map((n) => [n.id, n]));
+  for (const entry of page.changes) {
+    if (entry.kind === "archive") {
+      const previous = cases.get(entry.case_id);
+      if (!previous || previous.version >= entry.data.version)
+        throw new Error("Invalid tombstone version.");
+      cases.delete(entry.case_id);
+      for (const [id, note] of notes)
+        if (note.case_id === entry.case_id) notes.delete(id);
+    } else if (entry.kind === "event-close") {
+      event = entry.data.event;
+    } else {
+      const repair = entry.data.case;
+      const previous = cases.get(repair.id);
+      if (previous && previous.version >= repair.version)
+        throw new Error("Nonadvancing case version.");
+      if (!previous && entry.kind !== "create")
+        throw new Error("Missing team case. Bootstrap again.");
+      cases.set(repair.id, repair);
+      if (entry.data.note) {
+        if (notes.has(entry.data.note.id))
+          throw new Error("Reused note identity.");
+        notes.set(entry.data.note.id, entry.data.note);
+      }
+      // A create allocates a ticket; the feed does not repeat event metadata.
+      event.next_ticket_no = Math.max(
+        event.next_ticket_no,
+        repair.ticket_no + 1,
+      );
+    }
+  }
+  return parseTeamBootstrap(
+    {
+      ...snapshot,
+      cursor: page.cursor,
+      event: { ...event, change_seq: page.cursor },
+      cases: [...cases.values()],
+      notes: [...notes.values()],
+    },
+    snapshot.event.id,
+  );
+}

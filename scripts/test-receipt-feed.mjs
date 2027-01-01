@@ -195,9 +195,9 @@ export async function verifyReceiptFeed(
   assert.equal(result.recoveredCommand, true);
   assert.equal(result.resultSeq, 6);
   assert.equal(result.readsBeforeCommit.length, 2);
-  assert.ok(result.readsBeforeCommit.every((reads) => reads <= 2));
+  assert.ok(result.readsBeforeCommit.every((reads) => reads === 1));
   console.log(
-    "PASS: adjacent receipts decide cursor gaps inside acknowledgment without a separate sender snapshot read",
+    "PASS: adjacent receipts reuse the one transaction-validated workspace for canonical cache and outbox acknowledgment",
   );
   const server = await rpc(0, "bootstrap_repair_event", { p_event_id: event });
   assert.equal(server.http, 200);
