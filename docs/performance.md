@@ -132,29 +132,71 @@ retain dependency order, atomic receipt recovery and account/tombstone fences.
 
 ## Measured read costs — 1 January recovery
 
-An exploratory profile at clean application`1094130` used the same production
-fixture with temporary CDP sampling (2,000microseconds) and selected
-IDBObjectStore request counters around constrained manual sync. It counted507
-`events.get` and499`deliveries.get` requests for100notes. The55.1s profiler interval
-included18.2s in its idle node; generated schema checks and IndexedDB callbacks
+An exploratory profile at clean application `1094130` used the same production
+fixture with temporary CDP sampling (2,000 microseconds) and selected
+IDBObjectStore request counters around constrained manual sync. It counted 507
+`events.get` and 499`deliveries.get` requests for 100 notes. The 55.1s profiler interval
+included 18.2s in its idle node; generated schema checks and IndexedDB callbacks
 were prominent self-time samples. Counts exclude index/cursor iteration. These
 are diagnostic observations, not a complete CPU breakdown or a phone/WAN result.
 [Original raw UI samples](evidence/workspace-ui-2027-01-01T13-45-46.879Z.json) retain
-that temporary harness hash; constrained sync53.809s includes profiling overhead.
+that temporary harness hash; constrained sync 53.809s includes profiling overhead.
 No throughput comparison is inferred from that diagnostic run.
 
 The committed harness now offers the same probe and saves its request counts,
-30hottest sample nodes, interval and limits with the raw UI results:
+30 hottest sample nodes, interval and limits with the raw UI results:
 
 ```sh
 REPAIRRELAY_MEASURE_UI=1 REPAIRRELAY_PROFILE_UI=1 npm run test:db:browser
 ```
 
-It also saves the complete CPU profile in ignored`test-results/sync100.cpuprofile`.
+It also saves the complete CPU profile in ignored `test-results/sync100.cpuprofile`.
 This opt-in instruments only a disposable browser context, captures no request
 bodies/tokens/repair content, and adds overhead. Use the ordinary measurement
-command without`REPAIRRELAY_PROFILE_UI` for release timing comparisons. It still
+command without `REPAIRRELAY_PROFILE_UI` for release timing comparisons. It still
 runs integrity assertions, removes only its own fixtures and records the exact
 application/harness revision. Device-work review, closure and retention remain
 unopened in the benchmark; requested panels retain their live costs. See
 [review046](decisions/046-measured-sync-reads.md) for the measured fixes and limits.
+
+The committed profiler at clean application `212f8a7` was exercised in a separate
+run. [Profile, request counters and UI samples](evidence/workspace-ui-2027-01-01T13-57-07.243Z.json)
+record 407 snapshot gets and 299 delivery gets, respectively 100 and 200 fewer
+than the exploratory probe. Profiled constrained sync took 48.260s, with 18.2s
+in the idle sample node. Both profiles retain 100 receipts, 5,100 notes, cursor
+100 and zero pending work, and remove their fixtures. This verifies the committed
+profiler itself and the read reduction; it does not close the 30s timing finding.
+
+## Ordinary production comparison — 1 January recovery
+
+The final **uninstrumented** run uses clean application
+`212f8a70ee0de9594ba36a884d5e3db78a4820ac`.
+[Every raw sample and environment](evidence/workspace-ui-2027-01-01T14-00-11.785Z.json)
+records the same 500-case/5,000-note fixture, forms, 150ms network latency,
+1.6Mbps download and 4x M1 desktop CPU profile. No other test job ran during it.
+
+| Measurement                                   | Localhost | Constrained desktop emulation   |
+| --------------------------------------------- | --------- | ------------------------------- |
+| Cached event open, five samples, max          | 50.1ms    | 137.9ms                         |
+| Durable note acknowledgment, 100 samples, p95 | 65.1ms    | 117.4ms                         |
+| Manual sync, one 100-note batch               | 8.780s    | **47.841s — misses 30s target** |
+
+The preceding clean `13dbbc8` ordinary run measured constrained sync 56.975s.
+The new result improves that measured batch while retaining the miss. Neither
+one batch nor profiler self-times establish a stable tail distribution. Local
+save remains below the 150ms target, and cached open remains below two seconds.
+Both profiles verify 100 receipts, 5,100 server notes, cursor 100, zero pending
+commands and cleanup. All 38 ordinary realDB browser groups pass in this run.
+The pending-mobile and confirmed-desktop full-page screenshots were inspected;
+readable conflict/draft detail has separate focused screenshots in the product
+regression. No field Web Vitals, physical phone, real WAN or hosted team claim is
+implied. The existing public demo remains revision `1507fff`.
+
+The remaining measured cost includes repeated full-row cloning/validation in
+atomic acknowledgment, the canonical page writer and saved-event subscriptions.
+Next inspect those boundaries for reuse of one validated row within the existing
+transaction; preserve malformed-storage rejection, frozen envelopes, dependency
+order, crash rollback, account invalidation and unseen note/tombstone gaps. Do
+not replace durable boundaries with a long-lived in-memory snapshot cache merely
+to meet a lab number. The 30s finding remains open, along with release gates in
+STATUS. The final delivery date remains 5 January 2027.

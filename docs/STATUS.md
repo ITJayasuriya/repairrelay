@@ -1,28 +1,53 @@
 # Status
 
-1 January recovery: preserved today’s target four/earlier four commits and all
-25unpublished commits. Profiling identified repeated snapshot reads and unopened
-device-work subscriptions. The sender now discovers feed gaps inside atomic
-acknowledgment, and device-work content starts at first native opening while
-retaining drafts/live evidence on collapse. Review046 resolves both findings
-without weakening validators/account/lease/ordering/receipt boundaries. The
-existing confirmation-time test now checks the real receipt interval across
-calendar years instead of requiring2026.
+1 January recovery — application `212f8a7` removes a full sender snapshot read
+per receipt and mounts device-work evidence only on first native opening. Draft
+text and live conflict evidence survive collapse/reopen. The New Year exposed
+an existing test requiring 2026; it now verifies the actual receipt-time interval.
+Ponytail/Thermo-Nuclear review 046 resolves those findings without changing the
+canonical validators, account/lease guards, frozen requests or atomic dependency
+acknowledgment. Interface Design/Better Typography retain the existing repair
+bench direction, keyboard behavior and 16px controls. No dependency/schema change.
 
-Working-source validation: check/71unit/build, all138Chromium/WebKit product cases
-(44.6s),38real-localDBbrowser groups,8SQL/RLS suites and7race groups pass.
-ProductionPWA12cases pass(13.9s);4actual-artifact rollback cases are explicitly
-skipped without a previous-ref setting and were not rerun in this continuation.
-Chromium360/WebKit1280screenshots, keyboard and Chromiumaxe inspected/passed.
-LiveHTTP200revision1507fff intake/claim/offline note/outcome/online reload/backup/
-fresh-profile restore/reflow pass both engines; mobile/desktop screenshots
-inspected and onlyPagesrequests. No deployment or hosted team mutation.
+Check, 71 unit tests, all 138 Chromium/WebKit product cases (44.6s),38 real-localDB
+browser groups, 8 SQL/RLS suites and 7 race groups pass. Production PWA 12 cases pass
+(13.9s), with 4 explicit actual-artifact rollback skips; no rollback rerun in this
+continuation. Expected new regressions failed before fixes. Focus, draft retention,
+latest conflict values, account invalidation, Chromium axe and inspected 360/1280
+screenshots pass. The full suite was rerun after the calendar-year fixture fix.
 
-Next: commit this reviewed unit and run clean-revision ordinary production UI
-measurement separately from the reproducible opt-in profiler. Performance success
-is not yet claimed. No publication retry/PR merge. Existing approval blocker and
-remaining v1 gates below are retained; this is not completed_day. No dependency,
-schema, paid-service, automation or subagent changes.
+Clean application `212f8a7`, ordinary production UI: constrained sync100 47.841s
+improves the earlier 56.975s but still misses 30s. Local-save p95 117.4ms and cached
+open max 137.9ms meet their 150ms/2s targets. Localhost sync 8.780s / ack p95 65.1ms.
+A separate instrumented run confirms 407 event-row gets / 299 delivery gets, down
+100/200 respectively. Both runs retain 100 receipts / 5100 notes / cursor100 / pending0
+and remove their own fixtures; all 38 realDB browser groups pass. Raw samples,
+profiler, single-batch/desktop-emulation/unopened-panel limits: performance.md.
+No other test job ran during the final measurements. No phone/WAN/field claim.
+
+Existing live `1507fff` HTTP200/revision/intake/claim/offline note/outcome/online
+reload/backup/fresh-profile restore/reflow pass both engines. Mobile/desktop
+screenshots inspected; only Pages requests. No deployment or hosted team write.
+Today’s target four was retained; earlier four commits are preserved plus this
+continuation’s implementation `212f8a7` and the final evidence commit recorded below.
+No padding, target reroll, automation, subagent, paid resource or new package.
+
+State remains blocked_other, not completed_day. Prior automatic approval review
+rejected the public branch push because trusted authorization to publish exact
+source/docs was missing. No retry or alternate publishing route was attempted.
+Owner action: explicitly authorize publishing build/member-controls to public
+ITJayasuriya/repairrelay; then one PR, full-branch review, exact-head Linux CI and
+normal protected integration before checked hosted migrations/OAuth/deployment.
+
+Next independent action: profile reuse of the validated event row inside atomic
+acknowledgment/canonical feed writes and saved-event subscriptions, retaining
+malformed-storage, crash/gap/tombstone, lost-response/account and ordering tests.
+Remaining v1: constrained 30s finding; public integration/current-head Linux CI;
+hosted migrations/actual Google OAuth/team journey; actual 400% zoom, physical phones,
+human AT, missing organiser/volunteer/pilot validation and stable release/tag.
+Four calendar days remain after today through 5 January. Integration has been
+blocked since 25 December; this lost integration time keeps the deadline at risk.
+Full v1 is incomplete. No quota failure or completed delivery day is claimed.
 
 Latest — 1 January 2027: resumed the interrupted receipt/feed optimization on
 build/member-controls after verifying the previous writer PID was absent.

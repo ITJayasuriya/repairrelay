@@ -1,0 +1,443 @@
+{
+  "measured_at": "2027-01-01T13:57:07.243Z",
+  "revision": "212f8a70ee0de9594ba36a884d5e3db78a4820ac",
+  "application_source_dirty": false,
+  "harness_sha256": "821beb40e564f199fe5aea422ad4a97d0bb465b1911190481ed99ae0e5f9b661",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "cpu_count": 8,
+    "ram_bytes": 17179869184,
+    "node": "v24.21.0",
+    "browser": "159.0.8154.6",
+    "viewport": "360x800; confirmed screenshot1280x900",
+    "build": "Production Vite artifact, actual SDK/Auth/REST/Postgres; service workers blocked for network/CPU isolation",
+    "network": "CDP emulation over localhost, rates in bytes/second, latency in ms; CPU slowdown relative to this desktop, not a phone",
+    "fixture_login": "Real disposable local Auth session established outside timings"
+  },
+  "fixture": {
+    "cases": 500,
+    "initial_notes": 5000,
+    "visible_tickets": 10,
+    "notes_saved_through_UI_per_profile": 100,
+    "review_disclosures": "Closure, retention and device-work review remain collapsed and unopened during intake/sync",
+    "cleanup": "Each measurement event and all its rows removed before report; outer runner removes disposable Auth users"
+  },
+  "profiles": [
+    {
+      "profile": {
+        "name": "localhost",
+        "cpu": 1,
+        "latency": 0,
+        "download": -1,
+        "upload": -1
+      },
+      "samples": {
+        "cold_team_shell_ms": [
+          90.40000000596046, 56.099999994039536, 72.3999999910593,
+          72.29999999701977, 55.79999999701977
+        ],
+        "remote_download_and_render_ms": 280,
+        "cached_open_and_render_ms": [
+          49.8999999910593, 49.900000005960464, 48.400000005960464,
+          48.900000005960464, 48.29999999701977
+        ],
+        "filter_and_render_ms": [
+          22.799999997019768, 30.599999994039536, 31.299999997019768,
+          31.599999994039536, 31.099999994039536
+        ],
+        "note_submit_to_rendered_ack_ms": [
+          48.79999999701977, 64.70000000298023, 47.3999999910593,
+          48.29999999701977, 64.69999998807907, 47.79999999701977,
+          47.70000000298023, 49, 48.099999994039536, 47.8999999910593, 48.5,
+          48.400000005960464, 48.3999999910593, 48.400000005960464,
+          65.29999999701977, 48.20000000298023, 48.70000000298023, 65.5, 48.5,
+          48.099999994039536, 48.599999994039536, 64.59999999403954,
+          48.29999999701977, 48.3999999910593, 65.40000000596046,
+          48.20000000298023, 48.599999994039536, 64.5, 48.5, 48.5,
+          64.90000000596046, 48, 47.79999999701977, 48.3999999910593,
+          64.29999999701977, 49.20000000298023, 47.400000005960464, 65,
+          64.40000000596046, 47.79999999701977, 64.69999998807907,
+          49.30000001192093, 65.40000000596046, 65.20000000298023,
+          47.6000000089407, 47.70000000298023, 49.3999999910593,
+          65.1000000089407, 48.099999994039536, 49.20000000298023,
+          48.29999999701977, 48.400000005960464, 65.8999999910593,
+          64.90000000596046, 65.5, 64.8999999910593, 64.90000000596046,
+          48.29999999701977, 48.29999999701977, 47.70000000298023,
+          64.70000000298023, 47.599999994039536, 48.5, 65.5, 64.70000000298023,
+          64.79999999701977, 64.70000000298023, 48.900000005960464,
+          64.70000000298023, 65.59999999403954, 49, 48.3999999910593,
+          63.900000005960464, 64.59999999403954, 64.3999999910593, 65.5,
+          64.20000000298023, 65.69999998807907, 64.79999999701977,
+          48.3999999910593, 65.09999999403954, 64.69999998807907,
+          64.40000000596046, 64.70000000298023, 64.70000000298023,
+          64.6000000089407, 65.29999999701977, 64.70000000298023,
+          64.6000000089407, 64.79999999701977, 64.79999999701977,
+          48.29999999701977, 64.6000000089407, 64.80000001192093,
+          65.59999999403954, 63.70000000298023, 65.5, 64.79999999701977,
+          64.70000000298023, 64.29999999701977
+        ],
+        "manual_sync_100_to_rendered_finish_ms": 8981.09999999404
+      },
+      "statistics": {
+        "cold_team_shell": {
+          "count": 5,
+          "p50_ms": 72.29999999701977,
+          "p95_ms": 90.40000000596046,
+          "max_ms": 90.40000000596046
+        },
+        "cached_open": {
+          "count": 5,
+          "p50_ms": 48.900000005960464,
+          "p95_ms": 49.900000005960464,
+          "max_ms": 49.900000005960464
+        },
+        "filter": {
+          "count": 5,
+          "p50_ms": 31.099999994039536,
+          "p95_ms": 31.599999994039536,
+          "max_ms": 31.599999994039536
+        },
+        "local_save": {
+          "count": 100,
+          "p50_ms": 64.20000000298023,
+          "p95_ms": 65.5,
+          "max_ms": 65.8999999910593
+        }
+      },
+      "targets": {
+        "cached_open_max_below_2000ms": true,
+        "local_save_p95_below_150ms": true,
+        "manual_sync100_below_30000ms": true
+      }
+    },
+    {
+      "profile": {
+        "name": "constrained",
+        "cpu": 4,
+        "latency": 150,
+        "download": 200000,
+        "upload": 93750
+      },
+      "sync_profile": {
+        "sample_interval_us": 2000,
+        "elapsed_ms": 49044.458,
+        "object_store_requests": {
+          "control.get": 917,
+          "control.put": 1,
+          "events.get": 407,
+          "memberships.get": 1,
+          "creations.get": 1,
+          "leases.get": 305,
+          "leases.put": 304,
+          "deliveries.get": 299,
+          "deliveries.add": 100,
+          "events.put": 101,
+          "commands.get": 99,
+          "commands.put": 99,
+          "deliveries.put": 100,
+          "commands.delete": 100,
+          "leases.delete": 1
+        },
+        "hottest_sample_nodes": [
+          {
+            "function": "(idle)",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 18185.814
+          },
+          {
+            "function": "a.onsuccess",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 66,
+            "column": 47433,
+            "self_ms": 3300.727
+          },
+          {
+            "function": "t.pattern.check.n.check",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 8,
+            "column": 75509,
+            "self_ms": 2977.414
+          },
+          {
+            "function": "(program)",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 2647.574
+          },
+          {
+            "function": "t.pattern.check.n.check",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 8,
+            "column": 75509,
+            "self_ms": 1948.526
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 1608.122
+          },
+          {
+            "function": "zc",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 62,
+            "column": 30874,
+            "self_ms": 1442.547
+          },
+          {
+            "function": "IDBObjectStore.<computed>",
+            "asset": null,
+            "line": 11,
+            "column": 56,
+            "self_ms": 1369.966
+          },
+          {
+            "function": "e._zod.run",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 1057,
+            "self_ms": 1195.32
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 1099.652
+          },
+          {
+            "function": "(garbage collector)",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 1097.283
+          },
+          {
+            "function": "t.pattern.check.n.check",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 8,
+            "column": 75509,
+            "self_ms": 1000.911
+          },
+          {
+            "function": "y.onsuccess",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 66,
+            "column": 46542,
+            "self_ms": 899.947
+          },
+          {
+            "function": "e._zod.run",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 1057,
+            "self_ms": 880.142
+          },
+          {
+            "function": "zc",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 62,
+            "column": 30874,
+            "self_ms": 699.746
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 529.72
+          },
+          {
+            "function": "zc",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 62,
+            "column": 30874,
+            "self_ms": 443.95
+          },
+          {
+            "function": "e._zod.run",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 1057,
+            "self_ms": 404.615
+          },
+          {
+            "function": "",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 62,
+            "column": 31239,
+            "self_ms": 393.364
+          },
+          {
+            "function": "get result",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 331.478
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 318.897
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 227.594
+          },
+          {
+            "function": "",
+            "asset": null,
+            "line": 2,
+            "column": 16,
+            "self_ms": 181.691
+          },
+          {
+            "function": "e._zod.parse",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 7981,
+            "self_ms": 178.534
+          },
+          {
+            "function": "",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 62,
+            "column": 31239,
+            "self_ms": 176.881
+          },
+          {
+            "function": "e._zod.run",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 10,
+            "column": 1057,
+            "self_ms": 169.195
+          },
+          {
+            "function": "",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 66,
+            "column": 96230,
+            "self_ms": 165.84
+          },
+          {
+            "function": "",
+            "asset": "/assets/TeamApp-PvEpElja.js",
+            "line": 10,
+            "column": 85728,
+            "self_ms": 140.763
+          },
+          {
+            "function": "get result",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 136.163
+          },
+          {
+            "function": "t.pattern.check.n.check",
+            "asset": "/assets/index-CWHx5krE.js",
+            "line": 8,
+            "column": 75509,
+            "self_ms": 136.088
+          }
+        ],
+        "limits": "Sampling and request instrumentation add overhead. Counts exclude index/cursor iteration. Generated asset locations are zero-based; no repair payloads are captured. Raw CPU profile is ignored under test-results."
+      },
+      "samples": {
+        "cold_team_shell_ms": [
+          1715.5999999940395, 1633.2999999970198, 1634.5, 1636.5,
+          1630.7000000029802
+        ],
+        "remote_download_and_render_ms": 8718.40000000596,
+        "cached_open_and_render_ms": [
+          137.20000000298023, 91.3999999910593, 89.09999999403954,
+          88.40000000596046, 92.1000000089407
+        ],
+        "filter_and_render_ms": [
+          20.700000002980232, 18.899999991059303, 18.5, 20.599999994039536,
+          22.099999994039536
+        ],
+        "note_submit_to_rendered_ack_ms": [
+          134.70000000298023, 113.70000000298023, 107.29999999701977, 107,
+          114.09999999403954, 107, 105.3999999910593, 111.6000000089407,
+          105.80000001192093, 107.5, 105.79999999701977, 115.59999999403954,
+          106.90000000596046, 106.1000000089407, 114.30000001192093,
+          107.1000000089407, 108.20000000298023, 111.70000000298023, 107,
+          106.20000000298023, 113.30000001192093, 108.90000000596046, 107,
+          105.1000000089407, 115.79999999701977, 110.1000000089407,
+          107.70000000298023, 115.5, 109.40000000596046, 106.79999999701977,
+          112.90000000596046, 110.29999999701977, 108.20000000298023,
+          116.8999999910593, 110.79999999701977, 106.79999999701977, 106,
+          115.40000000596046, 107.90000000596046, 105.70000000298023,
+          115.70000000298023, 114.09999999403954, 105.6000000089407, 114.5,
+          108.09999999403954, 108.5, 116.20000000298023, 110.29999999701977,
+          106.29999999701977, 113.29999999701977, 114.30000001192093,
+          112.40000000596046, 116.5, 117, 109.29999999701977, 114,
+          114.09999999403954, 110.70000000298023, 110.8999999910593,
+          115.6000000089407, 110.09999999403954, 111.30000001192093,
+          109.29999999701977, 115.59999999403954, 106.8999999910593,
+          111.20000000298023, 118.09999999403954, 112.20000000298023,
+          110.29999999701977, 117.1000000089407, 113.29999999701977, 112, 119,
+          111.90000000596046, 112, 113.5, 116.70000000298023, 111,
+          110.69999998807907, 114.20000000298023, 110, 109.09999999403954,
+          117.90000000596046, 114.40000000596046, 111.79999999701977,
+          121.90000000596046, 115.19999998807907, 111.5, 114,
+          117.30000001192093, 112.40000000596046, 114.1000000089407,
+          117.1000000089407, 112.5, 113.59999999403954, 121.40000000596046,
+          107.59999999403954, 114.29999999701977, 118.80000001192093,
+          116.90000000596046
+        ],
+        "manual_sync_100_to_rendered_finish_ms": 48259.69999998808
+      },
+      "statistics": {
+        "cold_team_shell": {
+          "count": 5,
+          "p50_ms": 1634.5,
+          "p95_ms": 1715.5999999940395,
+          "max_ms": 1715.5999999940395
+        },
+        "cached_open": {
+          "count": 5,
+          "p50_ms": 91.3999999910593,
+          "p95_ms": 137.20000000298023,
+          "max_ms": 137.20000000298023
+        },
+        "filter": {
+          "count": 5,
+          "p50_ms": 20.599999994039536,
+          "p95_ms": 22.099999994039536,
+          "max_ms": 22.099999994039536
+        },
+        "local_save": {
+          "count": 100,
+          "p50_ms": 111.79999999701977,
+          "p95_ms": 118.09999999403954,
+          "max_ms": 134.70000000298023
+        }
+      },
+      "targets": {
+        "cached_open_max_below_2000ms": true,
+        "local_save_p95_below_150ms": true,
+        "manual_sync100_below_30000ms": false
+      }
+    }
+  ],
+  "limits": [
+    "One desktop lab session; emulation is not physical phone/WAN or field Web Vitals",
+    "Five boot/restore/filter samples and one sync batch per profile are exploratory distributions",
+    "Acknowledgment interval starts at submit-button click and ends after status DOM update plus two animation frames; excludes typing and automation setup",
+    "Cold shell ends at team connection render; SDK sign-in confirmation and initial event download are separate",
+    "Cached open excludes shell/login setup; actual worker cold-offline recovery is covered separately"
+  ]
+}

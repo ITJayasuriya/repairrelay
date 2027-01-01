@@ -7,30 +7,40 @@
     "contiguous-receipt-feed-correctness",
     "atomic-receipt-snapshot-outbox-ack",
     "first-open-event-review-live-queries",
-    "repeatable-live-backup-restore-and-final-UI-evidence"
+    "repeatable-live-backup-restore-and-final-UI-evidence",
+    "measured-atomic-gap-and-first-open-device-review"
   ],
   "actual_commit_shas": [
     "4e4968272cd603412d8fbe622f8ef4c488b902e7",
     "e132eb9ac143e588a6d51eed2cbeaaa9c05bdac6",
     "13dbbc8872802e27dc673b800e9e7ba557dd555f",
-    "10941307eaefdd67f7130f9e979f12f737c2b05e"
+    "10941307eaefdd67f7130f9e979f12f737c2b05e",
+    "212f8a70ee0de9594ba36a884d5e3db78a4820ac"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "state": "in_progress",
-  "last_tested_sha": "10941307eaefdd67f7130f9e979f12f737c2b05e",
+  "state": "blocked_other",
+  "last_tested_sha": "212f8a70ee0de9594ba36a884d5e3db78a4820ac",
   "actual_test_results": [
-    "Working-source check/71unit/build pass;138Chromium/WebKit product pass44.6s after replacing existing hardcoded2026 clock assertion.",
-    "38real-localDB browser groups pass;8SQL/RLS+7races pass.",
+    "check/71unit/build pass;138Chromium/WebKit product pass44.6s after removing hardcoded2026 clock assumption.",
+    "38real-localDB browser groups pass on212f8a7 in both final measurements;8SQL/RLS+7races pass.",
     "ProductionPWA12pass13.9s/4explicit artifactrollback skips; no rollback rerun in this continuation.",
-    "New device-work and adjacent-receipt-read regressions fail before fixes; current keyboard/draft/conflict/account cases and Chromiumaxe pass;360/1280screenshots inspected.",
-    "Live1507fff HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofile restore/reflow pass both engines; Pages-only; screenshots inspected.",
-    "Final clean-revision profiling and uninstrumented timings pending."
+    "New device-work/read-count regressions fail before fixes; keyboard/draft/liveconflict/account invalidation/Chromiumaxe and360/1280screenshots pass.",
+    "Clean212f8a7 ordinary productionUI: constrained ackp95117.4ms/cachedopenmax137.9ms/sync10047.841s; localhostack65.1ms/sync8.780s.100receipts/5100notes/cursor100/pending0 and cleanup pass.",
+    "Separate profiler212f8a7 verifies407events.get/299deliveries.get,100/200fewer than prior507/499; instrumented sync48.260s. No performance target pass fabricated.",
+    "Live1507fff HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofilerestore/reflow pass both engines; Pages-only; screenshots inspected."
   ],
-  "next_action": "Commit reviewed gap/disclosure/profiler changes; verify opt-in profiler and ordinary production UI separately at clean application revision. Retain January1target4/earlieractual4; public publication blocker unchanged.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Finalize evidence commit for clean212f8a7 (ordinary constrainedsync10047.841s remains over30s), then profile validated-row reuse within atomicack/feed and saved-event subscriptions. Owner must explicitly authorize exact public source/docs publication before push/onePR/fullbranchreview/exactheadLinuxCI/protectedmerge/hostedOAuth/deploy. Do not retry via alternate route.",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/performance.md",
+    "docs/decisions/046-measured-sync-reads.md",
+    "docs/evidence/workspace-ui-2027-01-01T13-57-07.243Z.json",
+    "docs/evidence/workspace-ui-2027-01-01T14-00-11.785Z.json"
+  ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2027-01-01T13:54:08.700503+00:00",
+  "updated_at": "2027-01-01T14:01:44.687792+00:00",
   "previous_day": {
     "local_date": "2026-12-31",
     "planned_daily_goal": "Close desktop accessibility/reflow and constrained-network UI release gaps with real browser evidence and necessary fixes",
@@ -52,7 +62,7 @@
     "next_action": "Reproduce excess pull requests with real DB sender; implement contiguous-receipt feed application only after regression fails; preserve pull-through gaps/tombstones and test crash/lost response/account fences."
   },
   "pr_triage": {
-    "at": "2026-12-31T20:07:11.482926+00:00",
+    "at": "2027-01-01T14:02:26.426882+00:00",
     "pr47": {
       "head": "fcfbb8a98208afc28004177550a142b30d849bb4",
       "ci_run": 52785157610,
@@ -69,16 +79,19 @@
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "verified_revision": "1507fff",
     "this_run_deployed": false,
-    "last_verified_at": "2026-12-31T20:06:17.425473+00:00"
+    "last_verified_at": "2027-01-01T14:02:26.426967+00:00"
   },
   "performance": {
-    "application_sha": "13dbbc8872802e27dc673b800e9e7ba557dd555f",
-    "report": "docs/evidence/workspace-ui-2026-12-31T20-04-00.103Z.json",
-    "constrained_note_ack_p95_ms": 132.7,
-    "constrained_sync100_ms": 56975.3,
-    "remaining_miss": "100-command sync target30000ms"
+    "application_sha": "212f8a70ee0de9594ba36a884d5e3db78a4820ac",
+    "report": "docs/evidence/workspace-ui-2027-01-01T14-00-11.785Z.json",
+    "constrained_note_ack_p95_ms": 117.4,
+    "constrained_sync100_ms": 47841.1,
+    "remaining_miss": "100-command sync target30000ms",
+    "profiler_report": "docs/evidence/workspace-ui-2027-01-01T13-57-07.243Z.json",
+    "profiled_event_gets": 407,
+    "profiled_delivery_gets": 299
   },
-  "delivery_notes": "January1 target4 retained/actual4meaningful commits;25totalunpublished above origin/main569853b. Existing21preserved. Publication blocked sinceDecember25; January5 unchanged/at risk. V1 incomplete; remaining sync/CI/hostedOAuth/devices/humanAT/pilot/stable release gates. No quota/dependency/schema/hostedmutation/newautomation/subagent/paidservice/deployment.",
+  "delivery_notes": "January1 target4 retained; earlier4 commits plus212f8a7 and pending final evidence commit.26unpublished above origin/main569853b before evidence commit. Sync47.841s still misses30s. Publication blocked sinceDec25; Jan5 unchanged/at risk. V1 incomplete: CI/fullbranchreview/hostedOAuth/devices/humanAT/pilot/stable release gates. No quota/dependency/schema/hostedmutation/newautomation/subagent/paidservice/deployment.",
   "ci": {
     "tested_sha": null,
     "result": "Current-head LinuxCI not run; public publication blocked. LocalFirefox remains documented unrun."
