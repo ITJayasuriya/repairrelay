@@ -218,3 +218,46 @@ No other test job ran during its measurement intervals. All previous environment
 500case/5000note/100dependent-note workload, timing definitions and single-batch
 limits remain.38real-localDB browser groups pass with that runtime. The next
 ordinary measurement follows the committed validation-boundary changes.
+
+## Boundary-owned validation — final ordinary run, 2 January
+
+Clean application `61cc14f3ef2f0b206f2c24e940093684a492fa3d`:
+[every raw sample and environment](evidence/workspace-ui-2027-01-01T20-01-01.335Z.json).
+No other test job ran during these measurements. Runtime source and the unchanged
+benchmark harness were committed; `application_source_dirty` is false. The harness
+hash is `821beb40e564f199fe5aea422ad4a97d0bb465b1911190481ed99ae0e5f9b661`.
+
+| Production UI measurement                   | Localhost | Constrained desktop emulation |
+| ------------------------------------------- | --------- | ----------------------------- |
+| Saved event open, five samples, maximum     | 66.9ms    | 133.9ms                       |
+| Local note acknowledgment, 100 samples, p95 | 65.8ms    | 110.5ms                       |
+| Manual sync100 dependent notes, one batch   | 6,063.6ms | 36,694.1ms — still misses30s  |
+
+Both profiles finish with100receipts,5100servernotes,cursor100 and no pending
+commands, then remove their own events; outer cleanup removes local fixture
+accounts. All38real-localDB browser groups also pass. The saved-open2s/local-save
+150ms gates pass in this lab. The constrained sync gate remains open, despite
+improvement from the retained47.841s previous-day result. A single batch per
+profile cannot establish tail performance or real-world reliability. AppleM1,
+Node24.21.0, Chromium159.0.8154.6 and the same150ms/200000Bps/93750Bps/4xCPU
+conditions remain; no phone, actualWAN or fieldWebVitals claim is made.
+
+Reviews047/048 explain the smaller transformation and field-boundary changes.
+Schema, dependency lock, worker and network workload are unchanged. A separate
+instrumented profile is collected afterward; its timing is not substituted for
+this ordinary result. Inspected pending360px/confirmed1280px overview screenshots
+retain the existing repair-bench layout without overflow. No UI/style changed.
+
+The separate [instrumented profile](evidence/workspace-ui-2027-01-01T20-03-45.624Z.json)
+uses that same clean61cc14f application/harness and preserves all integrity/cleanup
+checks and38realDB browser groups. It counts **307event-row gets**,100fewer than
+the previous407, and the unchanged299deliverygets. Selected native object-store
+counts exclude index/cursor iteration. Profiled sync100 is36,744.6ms and the sampled
+interval37,532.8ms; profiling adds overhead, so these do not replace the ordinary
+36,694.1ms result. The largest sampled self-time nodes include idle19,122.8ms,
+pattern validation2700.2ms and an IndexedDB success callback2310.5ms. Idle time is
+not a precise network attribution, nor are these node self-times a whole-pipeline
+breakdown. Future work should use this profile to distinguish required boundary
+validation/row cloning from avoidable repeated work before changing data layout.
+All account/lease/ordering guards and malformed-storage/crash/gap/tombstone/frozen
+request tests must remain. No further speculative refactor was made in this run.

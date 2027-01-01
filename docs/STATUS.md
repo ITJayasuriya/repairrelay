@@ -1,44 +1,63 @@
 # Status
 
-2 January second unit — field parsing stays at its actual trust boundary. The
-saved-event list validates schema version, event identity/metadata and cursor;
-opening work still parses the full snapshot/outbox. The page reducer combines
-already parsed fields and reruns every cross-record invariant, including explicit
-checking of arithmetic ticket-counter overflow. No cached validation flags,
-new storage schema or weakened network/storage read validation were introduced.
-Both measured regressions fail before the change.75unit tests and12affected
-Chromium/WebKit cases pass. Final check/build/75unit pass; all138Chromium/WebKit product cases pass37.1s.
-All38realDB browser groups,8SQL/RLS suites and7race groups pass. ProductionPWA
-12pass13.0s/4explicit artifactrollback skips; no rollback rerun. Initial type check
-caught a test-hook annotation issue; corrected with canonical TeamSnapshot before
-the passing check. Reviews047/048 have no unresolved structural finding in these
-increments; full-branch release review remains outstanding. Next: clean committed
-productionUI measurement with no other test job running.
+2 January — receipt synchronization now reuses its transaction-validated workspace,
+and saved-event listings parse the metadata they display. The canonical reducer
+validates each incoming page and all merged relationships without parsing existing
+note bodies again. Full storage/workspace/network boundaries, numeric overflow,
+account/lease fences, immutable requests, gaps/tombstones and atomic cursor/receipt/
+outbox/dependency commits remain enforced. Reviews047/048 resolved redundant
+nested storage reads, repeated field parsing and a test-hook type annotation;
+no unresolved structural finding remains in these increments. No schema,
+dependency, worker or UI/style change. Ponytail/Thermo-Nuclear applied.
 
-Intermediate productionUI3109a90: constrainedsync41.8445s still misses30s, local
-ackp95112.4ms/cachedopenmax88.5ms pass; localhostsync7.4308s.38realDBgroups and
-server/local integrity/cleanup pass. Raw source-dirty flag is true solely because
-the next regression test was being prepared under src; runtime source/harness
-matched3109a90. The final baseline will use a clean committed application tree.
-Existing live1507fff was verified in Chromium/WebKit on2January: intake/claim,
-offline note/outcome, online reload, backup/fresh-profile restore and inspected
-360/1280screenshots; Pages-only requests. No deployment or hosted team write.
+Today’s target three was selected once; implementation commits3109a90 and61cc14f
+are local on build/member-controls. The final evidence commit follows below.
+The pre-fix one-read realDB regression and both repeated-field-parse regressions
+failed as expected. Final check/build/75unit pass; all138Chromium/WebKit product
+cases pass37.1s.38real-localDB browser groups,8SQL/RLS suites and7race groups pass.
+ProductionPWA12pass13.0s/4explicit actual-artifact rollback skips; no rollback rerun.
+Initial documentation-format and test-hook type errors were corrected before
+passing checks. No failing attempt is presented as a passing run.
 
-2 January in progress — the receipt acknowledgment now reuses its already
-validated transaction snapshot in the canonical page reducer. Snapshot, cursor,
-confirmation time, receipt and dependent-command release still commit together.
-The new real-Postgres one-read regression failed before the fix; all 38 realDB
-browser groups now pass. All 72 unit tests pass, including immutable reducer
-application, duplicate-note/ticket rejection and tombstone cleanup. All138 Chromium/WebKit product tests pass in39.1s and build passes. Initial
-check failed documentation formatting only; the formatted result is rerun before
-commit. Thermo-Nuclear review047 resolved the nested repeated storage read;
-no unresolved structural finding remains in this increment. Today’s random target is three.
+Clean application61cc14f, unchanged ordinary productionUI workload: constrained
+sync100 **36.6941s**, improved from previous47.841s but still misses30s. Local-save
+p95110.5ms and cached-openmax133.9ms meet150ms/2s targets. Localhostsync6.0636s /
+ackp9565.8ms. Both profiles retain100receipts/5100notes/cursor100/pending0 and remove
+their own fixtures. Separate profiling counts307event-row gets versus407previous,
+unchanged299deliverygets; profiledsync36.7446s is labeled separately. Its largest
+self-time nodes include idle, pattern validation and IndexedDB callbacks; it does
+not isolate network or prove a capacity ceiling. Raw samples/environment/harness
+hashes and intermediate test-only-dirty flag are explained in performance.md.
+No other test job ran during final ordinary or instrumented measurement intervals.
+Inspected360/1280overview screenshots and reflow checks retain the existing UI.
+No phone/WAN/field measurement claim.
 
-Public publication remains blocked by the earlier automatic approval rejection.
-No push/retry/alternate publication, hosted mutation or deployment occurred.
-PR47 has unchanged green CI and PR45 unchanged failed CI; both are optional
-dependency updates, with no necessary reviewed-ready PR to merge. Next: finish
-verification, review/commit and rerun the same production UI benchmark.
+Existing live1507fff HTTP200/revision/intake/claim/offline note/outcome/online reload/
+backup/fresh-profile restore and360/1280reflow pass Chromium/WebKit on2January.
+Mobile/desktop screenshots inspected; Pages-only requests. No deployment or hosted
+team write. PR47 retains unchanged greenCI52785157610 atfcfbb8a; PR45 retains
+unchanged failedCI52103491863 at6b6fcb0. Both are optional dependency updates;
+no necessary reviewed-ready implementation PR exists. No push/retry/alternate
+publication, new PR, merge, package, automation, subagent or paid resource.
+
+Stateblocked_other, notcompleted_day. Earlier automatic approval review rejected
+public source/docs push because trusted authorization to publish the exact branch
+was missing. Owner action remains explicit authorization to publish
+build/member-controls to publicITJayasuriya/repairrelay, then onePR/full-branch
+review/exact-headLinuxCI/normal protected integration before checked hosted
+migrations/actualGoogleOAuth/team verification/deployment. No bypass attempted.
+
+Next independent action: use the new profile to separate remaining repeated full
+workspace field validation/row cloning from required guard work in delivery and
+live reads; reproduce a concrete defect/cost before another small change at the
+same500case/5000note/100dependent-note envelope. Retain malformed storage, frozen
+bytes, rollback, gaps/tombstones, account and dependency tests. Remaining v1 gates:
+30s constrained sync; public integration/current-headLinuxCI/fullbranchreview;
+hosted migrations/actualGoogleOAuth/team journey; actual400%zoom, physicalphones,
+humanAT, missing organiser/volunteer/pilot evidence and stable release/tag. Three
+calendar days remain after today through5January; blocked integration since
+25December is material lost delivery time. Fullv1 remains incomplete and the
+original deadline is at risk. No quota failure or completed delivery day claimed.
 
 1 January recovery — application `212f8a7` removes a full sender snapshot read
 per receipt and mounts device-work evidence only on first native opening. Draft

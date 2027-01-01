@@ -1,0 +1,439 @@
+{
+  "measured_at": "2027-01-01T20:03:45.624Z",
+  "revision": "61cc14f3ef2f0b206f2c24e940093684a492fa3d",
+  "application_source_dirty": false,
+  "harness_sha256": "821beb40e564f199fe5aea422ad4a97d0bb465b1911190481ed99ae0e5f9b661",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "cpu_count": 8,
+    "ram_bytes": 17179869184,
+    "node": "v24.21.0",
+    "browser": "159.0.8154.6",
+    "viewport": "360x800; confirmed screenshot1280x900",
+    "build": "Production Vite artifact, actual SDK/Auth/REST/Postgres; service workers blocked for network/CPU isolation",
+    "network": "CDP emulation over localhost, rates in bytes/second, latency in ms; CPU slowdown relative to this desktop, not a phone",
+    "fixture_login": "Real disposable local Auth session established outside timings"
+  },
+  "fixture": {
+    "cases": 500,
+    "initial_notes": 5000,
+    "visible_tickets": 10,
+    "notes_saved_through_UI_per_profile": 100,
+    "review_disclosures": "Closure, retention and device-work review remain collapsed and unopened during intake/sync",
+    "cleanup": "Each measurement event and all its rows removed before report; outer runner removes disposable Auth users"
+  },
+  "profiles": [
+    {
+      "profile": {
+        "name": "localhost",
+        "cpu": 1,
+        "latency": 0,
+        "download": -1,
+        "upload": -1
+      },
+      "samples": {
+        "cold_team_shell_ms": [
+          89, 56.70000000298023, 56.20000000298023, 54.30000001192093,
+          56.1000000089407
+        ],
+        "remote_download_and_render_ms": 204.79999999701977,
+        "cached_open_and_render_ms": [
+          48.20000000298023, 48.5, 64.29999999701977, 65.29999999701977,
+          50.6000000089407
+        ],
+        "filter_and_render_ms": [
+          24, 31.5, 32.20000000298023, 32.400000005960464, 30.80000001192093
+        ],
+        "note_submit_to_rendered_ack_ms": [
+          64.8999999910593, 49.599999994039536, 49.400000005960464, 65,
+          47.900000005960464, 49, 50.6000000089407, 49.79999999701977,
+          48.69999998807907, 48.599999994039536, 46.69999998807907, 50,
+          49.29999999701977, 65, 48.70000000298023, 48.70000000298023,
+          65.09999999403954, 48.400000005960464, 48.70000000298023,
+          48.80000001192093, 63.70000000298023, 48.29999999701977, 47.5, 49,
+          48.599999994039536, 48.79999999701977, 64.80000001192093,
+          46.6000000089407, 67, 66.70000000298023, 46.5, 67, 47.900000005960464,
+          64.90000000596046, 66.90000000596046, 48.599999994039536, 65,
+          48.70000000298023, 48.400000005960464, 65.3999999910593,
+          48.80000001192093, 67.1000000089407, 66, 46.29999999701977,
+          48.29999999701977, 49.599999994039536, 66, 48.6000000089407,
+          66.20000000298023, 67, 48.79999999701977, 65.19999998807907,
+          67.09999999403954, 49.20000000298023, 48.79999999701977,
+          63.099999994039536, 48.29999999701977, 48.79999999701977,
+          65.09999999403954, 65, 49.5, 67, 67, 47.30000001192093,
+          66.90000000596046, 66.90000000596046, 47.099999994039536, 67,
+          66.90000000596046, 48.3999999910593, 48.599999994039536,
+          63.20000000298023, 66.8999999910593, 65.90000000596046,
+          46.79999999701977, 65.59999999403954, 67.20000000298023, 65.5,
+          48.70000000298023, 48.8999999910593, 63.400000005960464,
+          66.79999999701977, 64.59999999403954, 67.09999999403954,
+          65.79999999701977, 49.5, 66.70000000298023, 66.70000000298023,
+          49.79999999701977, 66.8999999910593, 49.70000000298023,
+          63.20000000298023, 67.40000000596046, 65.90000000596046,
+          46.900000005960464, 66.6000000089407, 64.3999999910593,
+          48.3999999910593, 66.20000000298023, 66.79999999701977
+        ],
+        "manual_sync_100_to_rendered_finish_ms": 6029.79999999702
+      },
+      "statistics": {
+        "cold_team_shell": {
+          "count": 5,
+          "p50_ms": 56.20000000298023,
+          "p95_ms": 89,
+          "max_ms": 89
+        },
+        "cached_open": {
+          "count": 5,
+          "p50_ms": 50.6000000089407,
+          "p95_ms": 65.29999999701977,
+          "max_ms": 65.29999999701977
+        },
+        "filter": {
+          "count": 5,
+          "p50_ms": 31.5,
+          "p95_ms": 32.400000005960464,
+          "max_ms": 32.400000005960464
+        },
+        "local_save": {
+          "count": 100,
+          "p50_ms": 50.6000000089407,
+          "p95_ms": 67,
+          "max_ms": 67.40000000596046
+        }
+      },
+      "targets": {
+        "cached_open_max_below_2000ms": true,
+        "local_save_p95_below_150ms": true,
+        "manual_sync100_below_30000ms": true
+      }
+    },
+    {
+      "profile": {
+        "name": "constrained",
+        "cpu": 4,
+        "latency": 150,
+        "download": 200000,
+        "upload": 93750
+      },
+      "sync_profile": {
+        "sample_interval_us": 2000,
+        "elapsed_ms": 37532.831,
+        "object_store_requests": {
+          "control.get": 817,
+          "control.put": 1,
+          "events.get": 307,
+          "memberships.get": 1,
+          "creations.get": 1,
+          "leases.get": 305,
+          "leases.put": 304,
+          "deliveries.get": 299,
+          "deliveries.add": 100,
+          "events.put": 101,
+          "commands.get": 99,
+          "commands.put": 99,
+          "deliveries.put": 100,
+          "commands.delete": 100,
+          "leases.delete": 1
+        },
+        "hottest_sample_nodes": [
+          {
+            "function": "(idle)",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 19122.829
+          },
+          {
+            "function": "t.pattern.check.n.check",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 8,
+            "column": 75509,
+            "self_ms": 2700.214
+          },
+          {
+            "function": "a.onsuccess",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 66,
+            "column": 47433,
+            "self_ms": 2310.528
+          },
+          {
+            "function": "(program)",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 1990.423
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 1717.423
+          },
+          {
+            "function": "e._zod.run",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 10,
+            "column": 1057,
+            "self_ms": 1200.252
+          },
+          {
+            "function": "IDBObjectStore.<computed>",
+            "asset": null,
+            "line": 11,
+            "column": 56,
+            "self_ms": 1096.696
+          },
+          {
+            "function": "Hc",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 62,
+            "column": 31223,
+            "self_ms": 954.166
+          },
+          {
+            "function": "y.onsuccess",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 66,
+            "column": 46542,
+            "self_ms": 817.797
+          },
+          {
+            "function": "(garbage collector)",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 760.795
+          },
+          {
+            "function": "",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 62,
+            "column": 31564,
+            "self_ms": 381.984
+          },
+          {
+            "function": "t",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 10,
+            "column": 421,
+            "self_ms": 323.903
+          },
+          {
+            "function": "",
+            "asset": null,
+            "line": 2,
+            "column": 16,
+            "self_ms": 214.099
+          },
+          {
+            "function": "e._zod.run",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 10,
+            "column": 1057,
+            "self_ms": 163.891
+          },
+          {
+            "function": "e._zod.parse",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 10,
+            "column": 7981,
+            "self_ms": 149.967
+          },
+          {
+            "function": "get result",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 130.571
+          },
+          {
+            "function": "t.pattern.check.n.check",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 8,
+            "column": 75509,
+            "self_ms": 129.894
+          },
+          {
+            "function": "",
+            "asset": "/assets/TeamApp-mHDWrcP_.js",
+            "line": 10,
+            "column": 85850,
+            "self_ms": 123.145
+          },
+          {
+            "function": "Hc",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 62,
+            "column": 31223,
+            "self_ms": 104.57
+          },
+          {
+            "function": "Wc",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 62,
+            "column": 32363,
+            "self_ms": 96.065
+          },
+          {
+            "function": "IDBObjectStore.<computed>",
+            "asset": null,
+            "line": 11,
+            "column": 56,
+            "self_ms": 95.915
+          },
+          {
+            "function": "e._zod.parse",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 60,
+            "column": 157,
+            "self_ms": 95.176
+          },
+          {
+            "function": "get result",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 90.934
+          },
+          {
+            "function": "",
+            "asset": "/assets/TeamApp-mHDWrcP_.js",
+            "line": 10,
+            "column": 85850,
+            "self_ms": 83.431
+          },
+          {
+            "function": "fetch",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 78.906
+          },
+          {
+            "function": "IDBObjectStore.<computed>",
+            "asset": null,
+            "line": 11,
+            "column": 56,
+            "self_ms": 68.508
+          },
+          {
+            "function": "put",
+            "asset": null,
+            "line": -1,
+            "column": -1,
+            "self_ms": 56.731
+          },
+          {
+            "function": "",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 62,
+            "column": 31564,
+            "self_ms": 52.698
+          },
+          {
+            "function": "",
+            "asset": "/assets/TeamApp-mHDWrcP_.js",
+            "line": 10,
+            "column": 86707,
+            "self_ms": 51.657
+          },
+          {
+            "function": "e._zod.parse",
+            "asset": "/assets/index-B-RvVpao.js",
+            "line": 10,
+            "column": 1926,
+            "self_ms": 51.141
+          }
+        ],
+        "limits": "Sampling and request instrumentation add overhead. Counts exclude index/cursor iteration. Generated asset locations are zero-based; no repair payloads are captured. Raw CPU profile is ignored under test-results."
+      },
+      "samples": {
+        "cold_team_shell_ms": [
+          1735, 1632.2000000029802, 1643.0999999940395, 1635, 1641
+        ],
+        "remote_download_and_render_ms": 8667.79999999702,
+        "cached_open_and_render_ms": [
+          133.5, 88.19999998807907, 87.29999999701977, 86.3999999910593,
+          86.3999999910593
+        ],
+        "filter_and_render_ms": [
+          19.200000002980232, 30.80000001192093, 18.799999997019768,
+          30.299999997019768, 32.29999999701977
+        ],
+        "note_submit_to_rendered_ack_ms": [
+          116.79999999701977, 105.29999999701977, 102, 108.79999999701977,
+          102.1000000089407, 99.09999999403954, 104.09999999403954,
+          98.8999999910593, 101.79999999701977, 107.29999999701977,
+          100.6000000089407, 99.6000000089407, 100.1000000089407,
+          101.09999999403954, 109.79999999701977, 101.29999999701977,
+          100.20000000298023, 108.6000000089407, 102.09999999403954,
+          101.79999999701977, 105, 101.90000000596046, 101, 106.70000000298023,
+          103.29999999701977, 99.30000001192093, 100.8999999910593,
+          107.40000000596046, 100.6000000089407, 101.5, 107.20000000298023,
+          100.70000000298023, 101.5, 107, 112.40000000596046, 102,
+          104.3999999910593, 103.40000000596046, 102.20000000298023,
+          99.70000000298023, 106.09999999403954, 99.70000000298023,
+          103.90000000596046, 104.70000000298023, 101.09999999403954, 99.5,
+          107.1000000089407, 101.70000000298023, 101.40000000596046,
+          108.1000000089407, 104.29999999701977, 103.40000000596046,
+          104.29999999701977, 107.79999999701977, 103.59999999403954, 101,
+          108.5, 102.09999999403954, 103.20000000298023, 109.20000000298023,
+          102.30000001192093, 102.59999999403954, 108.6000000089407,
+          102.19999998807907, 104, 103, 108.6000000089407, 100.8999999910593,
+          102.70000000298023, 108.70000000298023, 104.5, 102.80000001192093,
+          107.6000000089407, 105, 104.90000000596046, 105.09999999403954, 103.5,
+          103.3999999910593, 103, 112.1000000089407, 104.70000000298023,
+          98.20000000298023, 108.80000001192093, 107.29999999701977,
+          105.6000000089407, 108, 104.29999999701977, 103.69999998807907,
+          109.40000000596046, 107.8999999910593, 105.59999999403954, 104.5,
+          111.90000000596046, 114.29999999701977, 103.59999999403954,
+          110.29999999701977, 104.90000000596046, 102.29999999701977,
+          108.90000000596046, 106.5
+        ],
+        "manual_sync_100_to_rendered_finish_ms": 36744.59999999404
+      },
+      "statistics": {
+        "cold_team_shell": {
+          "count": 5,
+          "p50_ms": 1641,
+          "p95_ms": 1735,
+          "max_ms": 1735
+        },
+        "cached_open": {
+          "count": 5,
+          "p50_ms": 87.29999999701977,
+          "p95_ms": 133.5,
+          "max_ms": 133.5
+        },
+        "filter": {
+          "count": 5,
+          "p50_ms": 30.299999997019768,
+          "p95_ms": 32.29999999701977,
+          "max_ms": 32.29999999701977
+        },
+        "local_save": {
+          "count": 100,
+          "p50_ms": 103.69999998807907,
+          "p95_ms": 110.29999999701977,
+          "max_ms": 116.79999999701977
+        }
+      },
+      "targets": {
+        "cached_open_max_below_2000ms": true,
+        "local_save_p95_below_150ms": true,
+        "manual_sync100_below_30000ms": false
+      }
+    }
+  ],
+  "limits": [
+    "One desktop lab session; emulation is not physical phone/WAN or field Web Vitals",
+    "Five boot/restore/filter samples and one sync batch per profile are exploratory distributions",
+    "Acknowledgment interval starts at submit-button click and ends after status DOM update plus two animation frames; excludes typing and automation setup",
+    "Cold shell ends at team connection render; SDK sign-in confirmation and initial event download are separate",
+    "Cached open excludes shell/login setup; actual worker cold-offline recovery is covered separately"
+  ]
+}
