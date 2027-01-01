@@ -1,10 +1,34 @@
 # Status
 
+1 January recovery: preserved today’s target four/earlier four commits and all
+25unpublished commits. Profiling identified repeated snapshot reads and unopened
+device-work subscriptions. The sender now discovers feed gaps inside atomic
+acknowledgment, and device-work content starts at first native opening while
+retaining drafts/live evidence on collapse. Review046 resolves both findings
+without weakening validators/account/lease/ordering/receipt boundaries. The
+existing confirmation-time test now checks the real receipt interval across
+calendar years instead of requiring2026.
+
+Working-source validation: check/71unit/build, all138Chromium/WebKit product cases
+(44.6s),38real-localDBbrowser groups,8SQL/RLS suites and7race groups pass.
+ProductionPWA12cases pass(13.9s);4actual-artifact rollback cases are explicitly
+skipped without a previous-ref setting and were not rerun in this continuation.
+Chromium360/WebKit1280screenshots, keyboard and Chromiumaxe inspected/passed.
+LiveHTTP200revision1507fff intake/claim/offline note/outcome/online reload/backup/
+fresh-profile restore/reflow pass both engines; mobile/desktop screenshots
+inspected and onlyPagesrequests. No deployment or hosted team mutation.
+
+Next: commit this reviewed unit and run clean-revision ordinary production UI
+measurement separately from the reproducible opt-in profiler. Performance success
+is not yet claimed. No publication retry/PR merge. Existing approval blocker and
+remaining v1 gates below are retained; this is not completed_day. No dependency,
+schema, paid-service, automation or subagent changes.
+
 Latest — 1 January 2027: resumed the interrupted receipt/feed optimization on
 build/member-controls after verifying the previous writer PID was absent.
 December31 commits and unfinished files were preserved. January1 target four
-was selected once. Implementation commits:4e49682,e132eb9,13dbbc8; the fourth unit
-is the repeatable live verification script plus final raw performance evidence.
+was selected once; actual four commits:4e49682,e132eb9,13dbbc8,1094130. The final
+unit adds repeatable live backup/restore verification and final raw UI evidence.
 
 Delivered: adjacent validated server receipts reuse the contiguous feed writer;
 snapshot/cursor/receipt/outbox acknowledgment and dependency release now commit
@@ -55,6 +79,14 @@ hosted additive migrations/actualGoogleOAuth/team journey, actual400%zoom,
 physicaldevices/humanAT, missing organiser/volunteer/pilot evidence and stable
 release/tag. Fullv1 is incomplete. Four calendar days remain after today through
 5January; integration has been blocked since25December and the deadline is at risk.
+
+Final record 2026-12-31T20:07:11.482926+00:00: all four commits are local on build/member-controls;
+25totalunpublished above origin/main569853b. Application/schema/dependency tree
+is identical to fully browser/DB-tested13dbbc8. Final exact1094130 check/71unit/
+build pass. Stateblocked_other, not completed_day: remaining
+sync performance and integration/release gates are explicit. Final checkpoint/status
+are intentionally modified after the evidence commit; preserve them. Writer lock
+will be released on exit.
 
 Latest — 31 December recovery: resumed the interrupted desktop accessibility and
 production UI audit on build/member-controls. Today's target remains two;

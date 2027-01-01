@@ -6,37 +6,31 @@
   "completed_unit_ids": [
     "contiguous-receipt-feed-correctness",
     "atomic-receipt-snapshot-outbox-ack",
-    "first-open-event-review-live-queries"
+    "first-open-event-review-live-queries",
+    "repeatable-live-backup-restore-and-final-UI-evidence"
   ],
   "actual_commit_shas": [
     "4e4968272cd603412d8fbe622f8ef4c488b902e7",
     "e132eb9ac143e588a6d51eed2cbeaaa9c05bdac6",
-    "13dbbc8872802e27dc673b800e9e7ba557dd555f"
+    "13dbbc8872802e27dc673b800e9e7ba557dd555f",
+    "10941307eaefdd67f7130f9e979f12f737c2b05e"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
   "state": "in_progress",
-  "last_tested_sha": "13dbbc8872802e27dc673b800e9e7ba557dd555f",
+  "last_tested_sha": "10941307eaefdd67f7130f9e979f12f737c2b05e",
   "actual_test_results": [
-    "check/71unit/build pass;136Chromium/WebKit product pass1.8m;12productionPWA pass1.0m/4explicit rollback skips",
-    "37real-localDB browser groups pass on13dbbc8;8SQL/RLS+7races pass on unchanged schema",
-    "New receipt/crash/gap and zero-initial-review-read regressions fail before fixes, pass afterward; account/lost-response/dependency fences retained",
-    "Clean13dbbc8 productionUI: constrained ackp95132.7ms/cachedopenmax136.3ms/sync10056.975s; localack65.1ms/sync12.930s; all100receipts/5100notes/cursor100/pending0 and cleanup pass",
-    "Live1507fff Chromium/WebKit: HTTP200/revision/intake/claim/offline note/outcome/online reload/backup/fresh-profile restore/3601280reflow; Pages-only; screenshots inspected"
+    "Working-source check/71unit/build pass;138Chromium/WebKit product pass44.6s after replacing existing hardcoded2026 clock assertion.",
+    "38real-localDB browser groups pass;8SQL/RLS+7races pass.",
+    "ProductionPWA12pass13.9s/4explicit artifactrollback skips; no rollback rerun in this continuation.",
+    "New device-work and adjacent-receipt-read regressions fail before fixes; current keyboard/draft/conflict/account cases and Chromiumaxe pass;360/1280screenshots inspected.",
+    "Live1507fff HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofile restore/reflow pass both engines; Pages-only; screenshots inspected.",
+    "Final clean-revision profiling and uninstrumented timings pending."
   ],
-  "next_action": "Finish quality/evidence commit, then profile remaining constrained100-command sync56.975s against30s target. Publication needs explicit owner authorization; do not retry rejected push via another route.",
-  "dirty_files": [
-    " M docs/OPERATIONS.md",
-    " M docs/RUN-STATE.json",
-    " M docs/STATUS.md",
-    " M docs/architecture.md",
-    " M docs/performance.md",
-    " M scripts/measure-workspace-ui.mjs",
-    "?? docs/evidence/workspace-ui-2026-12-31T20-04-00.103Z.json",
-    "?? scripts/verify-live-demo.mjs"
-  ],
+  "next_action": "Commit reviewed gap/disclosure/profiler changes; verify opt-in profiler and ordinary production UI separately at clean application revision. Retain January1target4/earlieractual4; public publication blocker unchanged.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2026-12-31T20:06:17.425473+00:00",
+  "updated_at": "2027-01-01T13:54:08.700503+00:00",
   "previous_day": {
     "local_date": "2026-12-31",
     "planned_daily_goal": "Close desktop accessibility/reflow and constrained-network UI release gaps with real browser evidence and necessary fixes",
@@ -58,7 +52,7 @@
     "next_action": "Reproduce excess pull requests with real DB sender; implement contiguous-receipt feed application only after regression fails; preserve pull-through gaps/tombstones and test crash/lost response/account fences."
   },
   "pr_triage": {
-    "at": "2026-12-31T20:06:17.425473+00:00",
+    "at": "2026-12-31T20:07:11.482926+00:00",
     "pr47": {
       "head": "fcfbb8a98208afc28004177550a142b30d849bb4",
       "ci_run": 52785157610,
@@ -84,5 +78,9 @@
     "constrained_sync100_ms": 56975.3,
     "remaining_miss": "100-command sync target30000ms"
   },
-  "delivery_notes": "January1 four coherent units planned; final verification commit pending. Publication blocked sinceDecember25; January5 deadline unchanged/at risk. V1 incomplete; exact-headLinuxCI/hostedOAuth/devices/humanAT/pilot/stable release outstanding. No quota/dependency/schema/hostedmutation/newautomation/subagent/paidservice/deployment."
+  "delivery_notes": "January1 target4 retained/actual4meaningful commits;25totalunpublished above origin/main569853b. Existing21preserved. Publication blocked sinceDecember25; January5 unchanged/at risk. V1 incomplete; remaining sync/CI/hostedOAuth/devices/humanAT/pilot/stable release gates. No quota/dependency/schema/hostedmutation/newautomation/subagent/paidservice/deployment.",
+  "ci": {
+    "tested_sha": null,
+    "result": "Current-head LinuxCI not run; public publication blocked. LocalFirefox remains documented unrun."
+  }
 }

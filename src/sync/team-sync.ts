@@ -7,6 +7,7 @@ import { cacheTeamPage, type Session } from "../local/team-cache";
 import { readTeamWorkspace } from "../local/team-outbox";
 import {
   TeamConflictError,
+  TeamFeedGapError,
   acknowledgeTeamDelivery,
   parseTeamReceipt,
   prepareTeamDelivery,
@@ -86,10 +87,14 @@ export async function syncTeamEvent(
         continue;
       }
       await guard();
-      const { snapshot } = await readTeamWorkspace(session, eventId);
-      // A gap still requires the feed, including intervening tombstones.
-      if (receipt.seq > snapshot.cursor + 1) await pull(receipt.seq);
-      await acknowledgeTeamDelivery(session, envelope, receipt);
+      try {
+        await acknowledgeTeamDelivery(session, envelope, receipt);
+      } catch (cause) {
+        if (!(cause instanceof TeamFeedGapError)) throw cause;
+        // The acknowledgment transaction found a gap before changing any data.
+        await pull(cause.through);
+        await acknowledgeTeamDelivery(session, envelope, receipt);
+      }
     }
     if (conflict) throw conflict;
   } finally {

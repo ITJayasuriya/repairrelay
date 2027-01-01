@@ -115,10 +115,43 @@ export async function verifyReceiptFeed(
         event,
         original.commandId,
       ]);
+      const recoveredPulls = [...after];
+      const readsBeforeCommit = [];
+      let receiptReturned = false,
+        snapshotReads = 0;
+      const countRead = (row) => {
+        if (receiptReturned) snapshotReads++;
+        return row;
+      };
+      const countCommit = () => {
+        if (receiptReturned) {
+          readsBeforeCommit.push(snapshotReads);
+          receiptReturned = false;
+        }
+      };
+      teamCache.events.hook("reading", countRead);
+      teamCache.events.hook("updating", countCommit);
+      try {
+        for (let index = 0; index < 2; index++)
+          await queueTeamIntent(session, event, note());
+        await syncTeamEvent(session, event, {
+          ...counted,
+          apply: async (envelope) => {
+            const result = await transport.apply(envelope);
+            snapshotReads = 0;
+            receiptReturned = true;
+            return result;
+          },
+        });
+      } finally {
+        teamCache.events.hook("reading").unsubscribe(countRead);
+        teamCache.events.hook("updating").unsubscribe(countCommit);
+      }
       return {
+        readsBeforeCommit,
         gap,
         gapPulls,
-        after,
+        after: recoveredPulls,
         injected,
         failed,
         retained,
@@ -161,10 +194,15 @@ export async function verifyReceiptFeed(
   assert.equal(result.sameEnvelope, true);
   assert.equal(result.recoveredCommand, true);
   assert.equal(result.resultSeq, 6);
+  assert.equal(result.readsBeforeCommit.length, 2);
+  assert.ok(result.readsBeforeCommit.every((reads) => reads <= 2));
+  console.log(
+    "PASS: adjacent receipts decide cursor gaps inside acknowledgment without a separate sender snapshot read",
+  );
   const server = await rpc(0, "bootstrap_repair_event", { p_event_id: event });
   assert.equal(server.http, 200);
-  assert.equal(server.data.cursor, 6);
-  assert.equal(server.data.notes.length, 3);
+  assert.equal(server.data.cursor, 8);
+  assert.equal(server.data.notes.length, 5);
   console.log(
     "PASS: failed adjacent-receipt IndexedDB cache commit retains frozen request; real server retry recovers once without another feed round trip",
   );

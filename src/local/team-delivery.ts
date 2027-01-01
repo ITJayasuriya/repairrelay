@@ -218,6 +218,12 @@ export async function recordTeamConflict(
   );
 }
 
+export class TeamFeedGapError extends Error {
+  constructor(readonly through: number) {
+    super("Receipt is ahead of the feed.");
+  }
+}
+
 export async function acknowledgeTeamDelivery(
   session: Session,
   envelope: TeamEnvelope,
@@ -256,6 +262,8 @@ export async function acknowledgeTeamDelivery(
         session,
         envelope.p_event_id,
       );
+      if (result.seq > snapshot.cursor + 1)
+        throw new TeamFeedGapError(result.seq);
       // The canonical page writer rejects gaps; an adjacent receipt and its
       // acknowledgment share this transaction, including dependency release.
       if (snapshot.cursor < result.seq)

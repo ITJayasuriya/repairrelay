@@ -248,12 +248,71 @@ export async function measureWorkspaceUI(
         name: "Sync queued changes",
         exact: true,
       });
+      const profiling =
+        process.env.REPAIRRELAY_PROFILE_UI === "1" &&
+        profile.name === "constrained";
+      if (profiling) {
+        await cdp.send("Profiler.enable");
+        await cdp.send("Profiler.setSamplingInterval", { interval: 2000 });
+        await cdp.send("Profiler.start");
+        await page.evaluate(() => {
+          window.__repairSyncStorageRequests = {};
+          for (const method of [
+            "get",
+            "getAll",
+            "put",
+            "add",
+            "delete",
+            "openCursor",
+          ]) {
+            const original = IDBObjectStore.prototype[method];
+            IDBObjectStore.prototype[method] = function (...args) {
+              const key = `${this.name}.${method}`;
+              const counts = window.__repairSyncStorageRequests;
+              counts[key] = (counts[key] ?? 0) + 1;
+              return original.apply(this, args);
+            };
+          }
+        });
+      }
       const sync100 = await measure(
         sync,
         "#workspace-heading ~ p[role=status]",
         "Sync pass finished",
         () => sync.click(),
       );
+      let syncProfile;
+      if (profiling) {
+        const { profile: cpu } = await cdp.send("Profiler.stop");
+        assert.equal(cpu.samples.length, cpu.timeDeltas.length);
+        const selfTime = new Map();
+        for (const [index, nodeId] of cpu.samples.entries())
+          selfTime.set(
+            nodeId,
+            (selfTime.get(nodeId) ?? 0) + cpu.timeDeltas[index],
+          );
+        syncProfile = {
+          sample_interval_us: 2000,
+          elapsed_ms: (cpu.endTime - cpu.startTime) / 1000,
+          object_store_requests: await page.evaluate(
+            () => window.__repairSyncStorageRequests,
+          ),
+          hottest_sample_nodes: cpu.nodes
+            .filter((node) => selfTime.has(node.id))
+            .sort((a, b) => selfTime.get(b.id) - selfTime.get(a.id))
+            .slice(0, 30)
+            .map(({ id, callFrame }) => ({
+              function: callFrame.functionName,
+              asset: callFrame.url ? new URL(callFrame.url).pathname : null,
+              line: callFrame.lineNumber,
+              column: callFrame.columnNumber,
+              self_ms: selfTime.get(id) / 1000,
+            })),
+          limits:
+            "Sampling and request instrumentation add overhead. Counts exclude index/cursor iteration. Generated asset locations are zero-based; no repair payloads are captured. Raw CPU profile is ignored under test-results.",
+        };
+        await writeFile("test-results/sync100.cpuprofile", JSON.stringify(cpu));
+      }
       await expect(
         page.getByText("0 queued changes on this device", { exact: false }),
       ).toBeVisible();
@@ -286,6 +345,7 @@ export async function measureWorkspaceUI(
       });
       results.push({
         profile,
+        syncProfile,
         samples: {
           cold_team_shell_ms: coldBoot,
           remote_download_and_render_ms: remoteOpen,
@@ -345,12 +405,13 @@ export async function measureWorkspaceUI(
       visible_tickets: 10,
       notes_saved_through_UI_per_profile: 100,
       review_disclosures:
-        "Closure and retention remain collapsed and unopened during intake/sync",
+        "Closure, retention and device-work review remain collapsed and unopened during intake/sync",
       cleanup:
         "Each measurement event and all its rows removed before report; outer runner removes disposable Auth users",
     },
-    profiles: results.map(({ profile, samples }) => ({
+    profiles: results.map(({ profile, samples, syncProfile }) => ({
       profile,
+      sync_profile: syncProfile,
       samples,
       statistics: {
         cold_team_shell: stats(samples.cold_team_shell_ms),

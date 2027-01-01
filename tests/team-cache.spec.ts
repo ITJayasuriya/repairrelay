@@ -370,7 +370,9 @@ test("confirmation times commit with snapshots, survive reopening and never adva
       snapshot,
     });
     const legacy = (await readTeamWorkspace(session, eventId)).confirmation;
+    const beforeDownload = Date.now();
     await cacheTeamBootstrap(session, eventId, snapshot);
+    const afterDownload = Date.now();
     const first = (await readTeamWorkspace(session, eventId)).confirmation;
     await queueTeamIntent(session, eventId, {
       commandId: crypto.randomUUID(),
@@ -414,6 +416,8 @@ test("confirmation times commit with snapshots, survive reopening and never adva
     await teamCache.open();
     const reopened = await readTeamWorkspace(session, eventId);
     return {
+      beforeDownload,
+      afterDownload,
       legacy,
       first,
       local,
@@ -431,7 +435,9 @@ test("confirmation times commit with snapshots, survive reopening and never adva
     membershipCheckedAt: null,
     queueReceivedAt: null,
   });
-  expect(result.first.membershipCheckedAt).toMatch(/^2026-/);
+  const checkedAt = Date.parse(result.first.membershipCheckedAt ?? "");
+  expect(checkedAt).toBeGreaterThanOrEqual(result.beforeDownload);
+  expect(checkedAt).toBeLessThanOrEqual(result.afterDownload);
   expect(result.first.queueReceivedAt).toBe(result.first.membershipCheckedAt);
   expect(result.local).toEqual(result.first);
   expect(result.aborted && result.malformed).toBe(true);

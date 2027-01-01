@@ -129,3 +129,32 @@ The56.975-second constrained result is an **open release performance finding**.
 Next: profile repeated snapshot/outbox validation, live-query/hidden device-work
 rendering and IndexedDB transaction costs before choosing another optimization;
 retain dependency order, atomic receipt recovery and account/tombstone fences.
+
+## Measured read costs — 1 January recovery
+
+An exploratory profile at clean application`1094130` used the same production
+fixture with temporary CDP sampling (2,000microseconds) and selected
+IDBObjectStore request counters around constrained manual sync. It counted507
+`events.get` and499`deliveries.get` requests for100notes. The55.1s profiler interval
+included18.2s in its idle node; generated schema checks and IndexedDB callbacks
+were prominent self-time samples. Counts exclude index/cursor iteration. These
+are diagnostic observations, not a complete CPU breakdown or a phone/WAN result.
+[Original raw UI samples](evidence/workspace-ui-2027-01-01T13-45-46.879Z.json) retain
+that temporary harness hash; constrained sync53.809s includes profiling overhead.
+No throughput comparison is inferred from that diagnostic run.
+
+The committed harness now offers the same probe and saves its request counts,
+30hottest sample nodes, interval and limits with the raw UI results:
+
+```sh
+REPAIRRELAY_MEASURE_UI=1 REPAIRRELAY_PROFILE_UI=1 npm run test:db:browser
+```
+
+It also saves the complete CPU profile in ignored`test-results/sync100.cpuprofile`.
+This opt-in instruments only a disposable browser context, captures no request
+bodies/tokens/repair content, and adds overhead. Use the ordinary measurement
+command without`REPAIRRELAY_PROFILE_UI` for release timing comparisons. It still
+runs integrity assertions, removes only its own fixtures and records the exact
+application/harness revision. Device-work review, closure and retention remain
+unopened in the benchmark; requested panels retain their live costs. See
+[review046](decisions/046-measured-sync-reads.md) for the measured fixes and limits.

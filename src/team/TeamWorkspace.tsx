@@ -41,6 +41,7 @@ export function TeamWorkspace({
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [busy, setBusy] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
+  const [deviceWorkRequested, setDeviceWorkRequested] = useState(false);
   const [error, setError] = useState("");
   const syncButton = useRef<HTMLButtonElement>(null);
   const generation = useRef(0);
@@ -149,6 +150,7 @@ export function TeamWorkspace({
     // leave a revoked role presented as current authority.
     setWorkspace(null);
     setOpened("");
+    setDeviceWorkRequested(false);
     try {
       z.uuid().parse(id);
       if (mode === "download") {
@@ -342,58 +344,64 @@ export function TeamWorkspace({
             }}
           />
           {workspace.pending.length > 0 && (
-            <details>
+            <details
+              onToggle={(event) => {
+                if (event.currentTarget.open) setDeviceWorkRequested(true);
+              }}
+            >
               <summary>Review device work awaiting confirmation</summary>
-              <ul className="team-tickets">
-                {workspace.pending.map((command) => (
-                  <li key={command.commandId}>
-                    <p>
-                      {command.intent.kind === "create"
-                        ? "Provisional intake · no ticket allocated"
-                        : command.intent.kind === "note"
-                          ? "Pending note · not confirmed"
-                          : `Pending ${command.intent.kind} · not confirmed`}
-                    </p>
-                    <p>
-                      {command.intent.kind === "create"
-                        ? command.intent.payload.fault
-                        : command.intent.kind === "note"
-                          ? command.intent.payload.body
-                          : command.intent.kind === "status"
-                            ? `Requested progress: ${command.intent.payload.status}`
-                            : command.intent.kind === "close"
-                              ? `Requested outcome: ${command.intent.payload.outcome}`
-                              : command.intent.kind === "reassign"
-                                ? `Requested owner: ${command.intent.payload.assigned_to ?? "Unassigned"} · not confirmed`
-                                : "Claim requested; ownership is not confirmed"}
-                    </p>
-                    <TeamConflictReview
-                      session={session}
-                      eventId={opened}
-                      command={command}
-                      pending={workspace.pending}
-                      snapshot={workspace.snapshot}
-                      disabled={busy}
-                      onResolved={() => {
-                        setSyncMessage(
-                          "Resolution saved on this device. Dependent notes are retained; sync to confirm queued work.",
-                        );
-                        syncButton.current?.focus();
-                      }}
-                    />
-                    {command.intent.kind === "create" &&
-                      workspace.snapshot.event.status === "open" &&
-                      workspace.snapshot.role !== "repairer" && (
-                        <TeamDraftForm
-                          session={session}
-                          eventId={opened}
-                          caseId={command.intent.caseId}
-                          disabled={busy}
-                        />
-                      )}
-                  </li>
-                ))}
-              </ul>
+              {deviceWorkRequested && (
+                <ul className="team-tickets">
+                  {workspace.pending.map((command) => (
+                    <li key={command.commandId}>
+                      <p>
+                        {command.intent.kind === "create"
+                          ? "Provisional intake · no ticket allocated"
+                          : command.intent.kind === "note"
+                            ? "Pending note · not confirmed"
+                            : `Pending ${command.intent.kind} · not confirmed`}
+                      </p>
+                      <p>
+                        {command.intent.kind === "create"
+                          ? command.intent.payload.fault
+                          : command.intent.kind === "note"
+                            ? command.intent.payload.body
+                            : command.intent.kind === "status"
+                              ? `Requested progress: ${command.intent.payload.status}`
+                              : command.intent.kind === "close"
+                                ? `Requested outcome: ${command.intent.payload.outcome}`
+                                : command.intent.kind === "reassign"
+                                  ? `Requested owner: ${command.intent.payload.assigned_to ?? "Unassigned"} · not confirmed`
+                                  : "Claim requested; ownership is not confirmed"}
+                      </p>
+                      <TeamConflictReview
+                        session={session}
+                        eventId={opened}
+                        command={command}
+                        pending={workspace.pending}
+                        snapshot={workspace.snapshot}
+                        disabled={busy}
+                        onResolved={() => {
+                          setSyncMessage(
+                            "Resolution saved on this device. Dependent notes are retained; sync to confirm queued work.",
+                          );
+                          syncButton.current?.focus();
+                        }}
+                      />
+                      {command.intent.kind === "create" &&
+                        workspace.snapshot.event.status === "open" &&
+                        workspace.snapshot.role !== "repairer" && (
+                          <TeamDraftForm
+                            session={session}
+                            eventId={opened}
+                            caseId={command.intent.caseId}
+                            disabled={busy}
+                          />
+                        )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </details>
           )}
         </>
