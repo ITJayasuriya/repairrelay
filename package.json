@@ -24,7 +24,7 @@
     "test:rollback:local": "playwright test --config playwright.pwa.config.ts --grep \"artifact rollback\" --project=chromium --project=webkit"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.119.2",
+    "@supabase/supabase-js": "2.121.0",
     "@tanstack/react-query": "5.108.2",
     "dexie": "4.4.7",
     "react": "19.3.1",
