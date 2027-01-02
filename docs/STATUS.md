@@ -1,5 +1,24 @@
 # Status
 
+2 January recovery guard follow-through in progress — first clean implementation
+c1120de ordinary constrained sync10032.9261s (previous36.6941s), localhost4.9477s;
+constrained savep95115.9ms/openmax139.1ms. The30s miss remains open. Separate clean
+profile33.4909s confirms208eventgets (99fewer),718controlgets/305leasegets. All38
+realDB groups pass in both runs;100receipts/5100notes/cursor100/pending0/cleanup
+pass. Reports15-56-03.362Z and15-58-44.859Z retained without payloads.
+
+Review049 follow-through removes the sender's preparation fallback and consecutive
+no-I/O lease renewals, and makes the transaction-owned validated workspace the
+single account guard before acknowledgment's reads/writes. Initial preparation,
+network/post-network/conflict boundaries retain their existing guards. A pre-fix
+realDB regression saw3accountreads versus2expected; the fixed38-group realDB suite passes. Final138Chromium/WebKit product cases
+pass56.8s; check/75unit/build and productionPWA12pass13.7s/4explicit artifact
+rollback skips pass. SQL/RLS8+7races passed earlier with unchanged schema.
+No artifact rollback rerun. The reviewed guard increment is ready to commit and
+measure cleanly; no unresolved structural finding remains in the increment.
+Check initially found formatting in the new rawJSON reports; formatting corrected.
+No schema/dependency/UI/worker change; public publication blocker retained.
+
 2 January recovery in progress — retained targetthree/earlierthree commits and
 both dirty post-run records. Real-localDB regression reproduced two snapshot reads
 between sends, expectedone. Acknowledgment now freezes the next eligible command

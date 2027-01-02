@@ -118,8 +118,12 @@ export async function verifyReceiptFeed(
       const recoveredPulls = [...after];
       const readsBeforeCommit = [];
       const readsBetweenSends = [];
+      const controlsBeforeCommit = [];
+      const leasesBetweenSends = [];
       let receiptReturned = false,
         snapshotReads = 0,
+        controlReads = 0,
+        leaseWrites = 0,
         sinceReceipt = false,
         transitionReads = 0;
       const countRead = (row) => {
@@ -127,24 +131,39 @@ export async function verifyReceiptFeed(
         if (sinceReceipt) transitionReads++;
         return row;
       };
+      const countControlRead = (row) => {
+        if (receiptReturned) controlReads++;
+        return row;
+      };
+      const countLeaseWrite = () => {
+        if (sinceReceipt) leaseWrites++;
+      };
       const countCommit = () => {
         if (receiptReturned) {
           readsBeforeCommit.push(snapshotReads);
+          controlsBeforeCommit.push(controlReads);
           receiptReturned = false;
         }
       };
       teamCache.events.hook("reading", countRead);
       teamCache.events.hook("updating", countCommit);
+      teamCache.control.hook("reading", countControlRead);
+      teamCache.leases.hook("updating", countLeaseWrite);
       try {
         for (let index = 0; index < 2; index++)
           await queueTeamIntent(session, event, note());
         await syncTeamEvent(session, event, {
           ...counted,
           apply: async (envelope) => {
-            if (sinceReceipt) readsBetweenSends.push(transitionReads);
+            if (sinceReceipt) {
+              readsBetweenSends.push(transitionReads);
+              leasesBetweenSends.push(leaseWrites);
+            }
             sinceReceipt = false;
             const result = await transport.apply(envelope);
             snapshotReads = 0;
+            controlReads = 0;
+            leaseWrites = 0;
             receiptReturned = true;
             transitionReads = 0;
             sinceReceipt = true;
@@ -154,10 +173,14 @@ export async function verifyReceiptFeed(
       } finally {
         teamCache.events.hook("reading").unsubscribe(countRead);
         teamCache.events.hook("updating").unsubscribe(countCommit);
+        teamCache.control.hook("reading").unsubscribe(countControlRead);
+        teamCache.leases.hook("updating").unsubscribe(countLeaseWrite);
       }
       return {
         readsBeforeCommit,
         readsBetweenSends,
+        controlsBeforeCommit,
+        leasesBetweenSends,
         gap,
         gapPulls,
         after: recoveredPulls,
@@ -206,6 +229,8 @@ export async function verifyReceiptFeed(
   assert.equal(result.readsBeforeCommit.length, 2);
   assert.ok(result.readsBeforeCommit.every((reads) => reads === 1));
   assert.deepEqual(result.readsBetweenSends, [1]);
+  assert.deepEqual(result.controlsBeforeCommit, [2, 2]);
+  assert.deepEqual(result.leasesBetweenSends, [2]);
   console.log(
     "PASS: adjacent receipts reuse the one transaction-validated workspace for canonical cache and outbox acknowledgment",
   );

@@ -248,7 +248,10 @@ export async function acknowledgeTeamDelivery(
     teamCache.commands,
     teamCache.deliveries,
     async () => {
-      await requireActive(session);
+      const { snapshot, pending, confirmation } = await readTeamWorkspace(
+        session,
+        envelope.p_event_id,
+      );
       const key: [string, string, string] = [
         session.accountId,
         envelope.p_event_id,
@@ -264,14 +267,12 @@ export async function acknowledgeTeamDelivery(
       )
         throw new Error("Unknown team delivery.");
       if (delivery.resolution) throw new Error("Team command was resolved.");
-      if (delivery.result) {
-        if (JSON.stringify(delivery.result) !== JSON.stringify(result))
-          throw new Error("Changed team receipt.");
-      }
-      const { snapshot, pending, confirmation } = await readTeamWorkspace(
-        session,
-        envelope.p_event_id,
-      );
+      if (
+        delivery.result &&
+        JSON.stringify(delivery.result) !== JSON.stringify(result)
+      )
+        throw new Error("Changed team receipt.");
+
       if (delivery.result)
         return freezeTeamCommand(
           session,

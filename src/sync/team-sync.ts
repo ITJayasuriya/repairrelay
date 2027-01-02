@@ -57,12 +57,14 @@ export async function syncTeamEvent(
     };
     const blockedCases = new Set<string>();
     let conflict: TeamConflictError | undefined;
-    let nextEnvelope: TeamEnvelope | undefined;
+    await guard();
+    let nextEnvelope = await prepareTeamDelivery(
+      session,
+      eventId,
+      blockedCases,
+    );
     for (let sent = 0; sent < 500; sent++) {
-      await guard();
-      const envelope =
-        nextEnvelope ??
-        (await prepareTeamDelivery(session, eventId, blockedCases));
+      const envelope = nextEnvelope;
       if (!envelope) {
         await pull();
         if (conflict) throw conflict;
@@ -82,8 +84,13 @@ export async function syncTeamEvent(
         await recordTeamConflict(session, envelope, cause.serverCase);
         blockedCases.add(envelope.p_case_id);
         conflict = cause;
-        nextEnvelope = undefined;
         await pull();
+        await guard();
+        nextEnvelope = await prepareTeamDelivery(
+          session,
+          eventId,
+          blockedCases,
+        );
         continue;
       }
       await guard();

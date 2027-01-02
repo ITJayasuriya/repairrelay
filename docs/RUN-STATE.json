@@ -7,17 +7,19 @@
     "single-validated-workspace-receipt-application",
     "boundary-owned-field-validation",
     "clean-production-ui-and-separate-storage-profile",
-    "verified-existing-live-backup-restore"
+    "verified-existing-live-backup-restore",
+    "atomic-next-request-freeze"
   ],
   "actual_commit_shas": [
     "3109a901b16444611e2134b4a7887091f7fde79b",
     "61cc14f3ef2f0b206f2c24e940093684a492fa3d",
-    "7244ae803daa9b33da013c1dc277078158d003e7"
+    "7244ae803daa9b33da013c1dc277078158d003e7",
+    "c1120deabe2bd0259267baa39bce8b451dead1e8"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
   "state": "in_progress",
-  "last_tested_sha": "7244ae803daa9b33da013c1dc277078158d003e7",
+  "last_tested_sha": "c1120deabe2bd0259267baa39bce8b451dead1e8",
   "actual_test_results": [
     "Final application61cc14f:check/build/75unit pass;138Chromium/WebKit product cases pass37.1s.",
     "38real-localDB browser groups pass in final ordinary/profile runs;8SQL/RLS+7races pass.",
@@ -28,20 +30,23 @@
     "Live1507fff HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofilerestore/reflow pass both engines; Pages-only; screenshots inspected.",
     "Exact final7244ae8 check/75unit/build pass. Application/schema/dependency/browser harness tree identical to fully tested and measured61cc14f.",
     "Jan2 recovery dirty candidate: check/75unit/build pass,10affected+138fullChromium/WebKit pass51.3s;38real-localDB browser groups pass including one-read-between-sends, gaps/tombstones, lost response, cold offline and conflicts. SQL/races+productionPWA pending.",
-    "Recovery final candidate:8SQL/RLS suites+7race groups pass;productionPWA12pass13.7s/4explicit artifact-rollback skips. No actual-artifact rollback rerun."
+    "Recovery final candidate:8SQL/RLS suites+7race groups pass;productionPWA12pass13.7s/4explicit artifact-rollback skips. No actual-artifact rollback rerun.",
+    "Clean c1120de ordinary UI benchmark completed; full38real-localDB browser groups pass again. See raw15-56-03.362Z report; constrained100-command target stillmissed.",
+    "Second recovery guard increment candidate: check/75unit/build pass;138Chromium/WebKit56.8s;38realDB groups including account-read[2,2]/lease-write[2] regressions pass;productionPWA12pass13.7s/4explicit rollback skips. SQL schema unchanged from8suites/7races passing earlier."
   ],
-  "next_action": "Commit reviewed tested atomic next-delivery implementation plus preserved progress documents, then immediately measure its clean production UI with unchanged envelope and no concurrent test jobs; separately profile request counts. Public source/docs publication remains blocked; no alternate route.",
+  "next_action": "Commit reviewed tested guard simplification plus intermediate clean measurement evidence; run final clean production ordinary UI benchmark and separate profile sequentially with no other test jobs from this run. Retain32.9261s intermediate miss and prior publication blocker. Actual400%zoom/live verification follow measurements.",
   "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/decisions/049-atomic-next-delivery.md",
     "src/local/team-delivery.ts",
     "src/sync/team-sync.ts",
     "scripts/test-receipt-feed.mjs",
-    "tests/team-delivery.spec.ts"
+    "docs/decisions/049-atomic-next-delivery.md",
+    "docs/evidence/workspace-ui-2027-01-02T15-56-03.362Z.json",
+    "docs/evidence/workspace-ui-2027-01-02T15-58-44.859Z.json",
+    "docs/STATUS.md",
+    "docs/RUN-STATE.json"
   ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2027-01-02T15:53:46.277109+00:00",
+  "updated_at": "2027-01-02T16:02:22.615386+00:00",
   "previous_day": {
     "local_date": "2027-01-01",
     "state": "blocked_other",
