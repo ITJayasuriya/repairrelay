@@ -142,6 +142,10 @@ textarea {
   padding: 0.65rem;
   color: inherit;
 }
+/* Keep long native single-line values inside their control on WebKit. */
+input[type="text"] {
+  overflow: hidden;
+}
 textarea {
   resize: vertical;
 }

@@ -210,6 +210,30 @@ test("deletion checklist has deliberate confirmations, honest offline error and 
     await panel.screenshot({
       path: testInfo.outputPath(`retention-${width}.png`),
     });
+    if (width === 360) {
+      // A long event ID stays editable without growing the page in WebKit.
+      const eventInput = page.getByLabel("Event ID", { exact: true });
+      await expect(eventInput).toHaveValue(eventId);
+      await eventInput.selectText();
+      expect(
+        await eventInput.evaluate(
+          (el) =>
+            el instanceof HTMLInputElement &&
+            el.selectionStart === 0 &&
+            el.selectionEnd === el.value.length,
+        ),
+      ).toBe(true);
+      await eventInput.press("ArrowRight");
+      await eventInput.press("Backspace");
+      await expect(eventInput).toHaveValue(eventId.slice(0, -1));
+      await eventInput.press(eventId.slice(-1));
+      await expect(eventInput).toHaveValue(eventId);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
   }
   if (browserName === "chromium")
     expect(
