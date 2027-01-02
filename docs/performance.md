@@ -261,3 +261,48 @@ breakdown. Future work should use this profile to distinguish required boundary
 validation/row cloning from avoidable repeated work before changing data layout.
 All account/lease/ordering guards and malformed-storage/crash/gap/tombstone/frozen
 request tests must remain. No further speculative refactor was made in this run.
+
+## Atomic next delivery and boundary guards — 2 January recovery
+
+Clean implementation `c1120deabe2bd0259267baa39bce8b451dead1e8` freezes the next
+eligible request with acknowledgment, retaining full workspace validation and
+atomic receipt/cursor/outbox/dependency persistence. Its ordinary constrained
+sync100 is32.9261s, still above30s. Separate profiling counts208eventgets versus
+307in the preceding clean implementation. [Intermediate ordinary samples](evidence/workspace-ui-2027-01-02T15-56-03.362Z.json)
+and [separate profile](evidence/workspace-ui-2027-01-02T15-58-44.859Z.json) retain
+those results and718controlgets/305leasegets. The read-between-sends regression
+failed before the fix, and next-freeze disk failure rolls the whole transaction back.
+
+Final clean implementation `84bc97545f9e879bb0e59312393702cf27347d39` puts initial
+and post-conflict preparation at their actual transitions. It eliminates
+consecutive no-I/O renewals and the duplicate account read in the same guarded
+transaction; request, receipt, account and lease boundaries retain their guards.
+See[review049](decisions/049-atomic-next-delivery.md).
+
+[Final ordinary raw samples](evidence/workspace-ui-2027-01-02T16-04-37.155Z.json)
+use the unchanged production500case/5000note/100dependent-note workload:
+
+| Measurement                              | Localhost | Constrained desktop emulation  |
+| ---------------------------------------- | --------- | ------------------------------ |
+| Local-save acknowledgment p95,100samples | 64.9ms    | 120.8ms                        |
+| Cached event-open max,5samples           | 64.8ms    | 137.1ms                        |
+| Manual sync100,1batch                    | 4.8645s   | **33.3949s — still misses30s** |
+
+The [final separate profile](evidence/workspace-ui-2027-01-02T16-07-04.323Z.json)
+confirms207eventgets/517controlgets/205leasegets and299deliverygets. Relative to
+c1120de this removes1event read,201control reads and100lease reads/writes. Profiled
+sync33.1116s includes instrumentation and is not substituted for ordinary timing.
+Ordinary guard-follow-through timing is slightly slower than the earlier32.9261s;
+these single batches do not establish a timing gain for that change. Operation
+reduction is observed, and the30s release finding remains open.
+
+Both final runs verify100receipts/5100notes/cursor100/pending0, clean up their own
+events/rows and outer Auth users, and pass all38real-localDB browser groups. No
+other verification job from this run ran during either measurement interval.
+Chromium159.0.8154.6 on the recorded M1 environment,150msRTT/1.6Mbps/4xdesktopCPU,
+collapsed/unopened device/closure/retention reviews and one batch per profile are
+unchanged limitations. No phone/WAN/fieldWebVitals claim. The profile's prominent
+idle/schema/IndexedDB samples are not complete cost attribution. Next: separate
+remaining full-row cloning, metadata-list/live-query and validator/render costs
+before another regression-backed change; retain all validation, account/order,
+crash/gap/tombstone and original frozen-request guarantees.

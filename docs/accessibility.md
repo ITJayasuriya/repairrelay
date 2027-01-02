@@ -56,3 +56,15 @@ preceding8df39fc build;200% was confirmed in the site's zoom menu. Safari's menu
 stops at300%. The new automation separately exercises320px reflow and200%text
 sizing; neither is a claim of actual400%zoom. See[review041](decisions/041-accessibility-release-audit.md).
 Actual400%, physical phones, human VoiceOver/Safari and NVDA/Firefox remain open.
+
+2January recovery: final84bc975 production team pending/confirmed360/1280screenshots
+and live1507fff synthetic workflow screenshots were inspected; existing reflow
+assertions pass. Interface Design/Better Typography retain the repair-bench
+hierarchy/system text/native controls; no UI/style change was made this run.
+An isolated headed local Chromium159.0.8154.6 profile opened at1440CSSpx/dPR2, but
+native app selection stalled about53minutes then failed with an unknown/expired
+node_repl continuation. No zoom control was reached or changed and **actual400%
+zoom remains Not verified**. The own browser/profile and preview process exited;
+the temporary harness was removed. This tool failure is not a product pass or a
+quota failure. Physicalphones/humanAT/pilot remain unavailable; prior Safari200/300%
+results remain prior evidence only.

@@ -1,5 +1,62 @@
 # Status
 
+2 January recovery final — shipped atomic next-request freezing with receipt
+acknowledgment and simplified guards at actual preparation/request/receipt
+boundaries. Snapshot/cursor/receipt/outbox/dependency/next frozen bytes share the
+transaction; a next-freeze disk failure rolls all of them back. Full storage and
+network validators, canonical server authority, account/lease fences, ordering,
+gap/tombstone and immutable-request guarantees remain. Review049 resolves duplicate
+workspace reads and consecutive no-I/O guard work without schema/dependency/UI/
+worker changes. No unresolved structural finding in these increments; the full
+unpublished-branch release review remains a separate gate.
+
+Added implementationc1120de and84bc975; final evidence commit follows. January2
+random targetthree is retained, earlierthree commits preserved; these are useful
+recovery units, not a target reroll. Final84bc975 check/75unit/build pass;138local
+Chromium/WebKit product cases pass56.8s,38real-localDB browser groups pass on the
+ordinary and profile builds. SQL/RLS8suites+7races passed with unchanged schema;
+productionPWA12pass13.7s/4explicit actual-artifact rollback skips. No rollback rerun.
+Pre-fix snapshot-read and duplicate-account regressions failed as expected.
+Initial type narrowing and generatedJSON formatting failures were corrected before
+passing checks; no failure is counted green.
+
+Clean final84bc975 ordinary production500case/5000note/100dependent-note workload:
+constrainedsync33.3949s versus earlier36.6941s, **still missing30s**. Localhost4.8645s;
+constrained local-savep95120.8ms/cached-openmax137.1ms meet150ms/2s targets. The
+separate final profile33.1116s records207eventgets/517controlgets/205leasegets versus
+intermediate208/718/305; deliverygets299. Intermediate ordinaryc1120de32.9261s is
+retained; the guard cleanup does not show an independent timing gain in these
+single batches. Both final runs retain100receipts/5100notes/cursor100/pending0 and
+own-fixture cleanup. All raw reports/method/limits are in performance.md. No other
+verification job from this run ran during measurements. No phone/WAN/field claim.
+
+Existing live1507fff HTTP200/revision/intake/claim/offline note/outcome/online reload/
+backup/fresh-profile restore/reflow pass Chromium/WebKit;360/1280screenshots
+inspected, Pages-only requests. No deployment or hosted team mutation. The native
+400%zoom attempt stalled about53minutes in the CUA app-selection tool then failed
+unknown/expired continuation; no zoom action/pass occurred. Own headed profile
+and preview were closed; temporary harness removed. The lost tool time is material;
+not a quota failure. Interface Design/Better Typography applied to visual review.
+
+Stateblocked_other, notcompleted_day. Prior automatic approval review rejected
+public source/docs push for missing trusted authorization to publish the exact
+branch. No retry or alternate route. Owner must explicitly authorize public
+build/member-controls source/docs publication, then onePR/full-branch review/
+exact-headLinuxCI/normal protected integration before checked hosted migration/
+actualGoogleOAuth/team verification/deployment. Open optionalPR47 retainsfcfbb8a
+(green52785157610); PR45 retains6b6fcb0 (failed52103491863); no necessary reviewed-ready
+PR. Main remains569853b. No extra automation, subagent, package or paid resource.
+
+Next independent action: separate remaining event-row/metadata-list cloning,
+validator and live-render costs before another small regression-backed fix; retain
+all trust/crash/gap/tombstone/account/order/frozen-byte gates. Remaining v1:
+30s constrainedsync, public integration/currentLinuxCI/fullbranchreview, hosted
+migration/actualGoogleOAuth/team journey, actual400%zoom, physicalphones, humanAT,
+missing organiser/volunteer/pilot evidence and stable release/tag. Weekly audit is
+recorded28December; next weekly review is due4January/final release. Three calendar
+days remain aftertoday through5January. Integration has been blocked since25December;
+fullv1 remains incomplete and the unchanged deadline is at risk.
+
 2 January recovery guard follow-through in progress — first clean implementation
 c1120de ordinary constrained sync10032.9261s (previous36.6941s), localhost4.9477s;
 constrained savep95115.9ms/openmax139.1ms. The30s miss remains open. Separate clean

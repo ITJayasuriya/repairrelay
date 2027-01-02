@@ -8,18 +8,20 @@
     "boundary-owned-field-validation",
     "clean-production-ui-and-separate-storage-profile",
     "verified-existing-live-backup-restore",
-    "atomic-next-request-freeze"
+    "atomic-next-request-freeze",
+    "guard-only-at-real-request-and-transaction-boundaries"
   ],
   "actual_commit_shas": [
     "3109a901b16444611e2134b4a7887091f7fde79b",
     "61cc14f3ef2f0b206f2c24e940093684a492fa3d",
     "7244ae803daa9b33da013c1dc277078158d003e7",
-    "c1120deabe2bd0259267baa39bce8b451dead1e8"
+    "c1120deabe2bd0259267baa39bce8b451dead1e8",
+    "84bc97545f9e879bb0e59312393702cf27347d39"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "state": "in_progress",
-  "last_tested_sha": "c1120deabe2bd0259267baa39bce8b451dead1e8",
+  "state": "blocked_other",
+  "last_tested_sha": "84bc97545f9e879bb0e59312393702cf27347d39",
   "actual_test_results": [
     "Final application61cc14f:check/build/75unit pass;138Chromium/WebKit product cases pass37.1s.",
     "38real-localDB browser groups pass in final ordinary/profile runs;8SQL/RLS+7races pass.",
@@ -32,21 +34,24 @@
     "Jan2 recovery dirty candidate: check/75unit/build pass,10affected+138fullChromium/WebKit pass51.3s;38real-localDB browser groups pass including one-read-between-sends, gaps/tombstones, lost response, cold offline and conflicts. SQL/races+productionPWA pending.",
     "Recovery final candidate:8SQL/RLS suites+7race groups pass;productionPWA12pass13.7s/4explicit artifact-rollback skips. No actual-artifact rollback rerun.",
     "Clean c1120de ordinary UI benchmark completed; full38real-localDB browser groups pass again. See raw15-56-03.362Z report; constrained100-command target stillmissed.",
-    "Second recovery guard increment candidate: check/75unit/build pass;138Chromium/WebKit56.8s;38realDB groups including account-read[2,2]/lease-write[2] regressions pass;productionPWA12pass13.7s/4explicit rollback skips. SQL schema unchanged from8suites/7races passing earlier."
+    "Second recovery guard increment candidate: check/75unit/build pass;138Chromium/WebKit56.8s;38realDB groups including account-read[2,2]/lease-write[2] regressions pass;productionPWA12pass13.7s/4explicit rollback skips. SQL schema unchanged from8suites/7races passing earlier.",
+    "Final clean84bc975 ordinary report16-04-37.155Z completed,38realDB groups pass; unchanged100-receipt/5100note/cursor100/pending0 and own-fixture cleanup hold. Constrained30s target remains missed; no phone/WAN claim.",
+    "Finalclean84bc975:138Chromium/WebKit product cases56.8s;38realDB groups pass in final ordinary and separate profile; check75unit/build pass;PWA12pass13.7s/4artifact rollback skips;schema unchanged from8SQL/RLS+7races pass.",
+    "Finalordinary16-04-37.155Z:constrainedsync33.3949s stillmiss30s,ackp95120.8ms/openmax137.1ms;localhostsync4.8645s. Separateprofile16-07-04.323Z:sync33.1116s,207event/517control/205lease gets;299delivery gets. Both100receipts/5100notes/cursor100/pending0/fixture cleanup pass. Intermediate32.9261s retained; no timing gain claimed for guard-only cleanup.",
+    "Live1507fff Chromium/WebKit HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofilerestore/reflow pass,Pages-only;360/1280screenshots inspected;no deployment.",
+    "Native400%zoom NOT verified: isolatedheaded159.0.8154.6 opened at1440CSS/dPR2;CUAappselection stalled~53min then unknown/expired continuation;no zoom interaction. Owned browser/preview exited,temporary harness removed. No quota failure."
   ],
-  "next_action": "Commit reviewed tested guard simplification plus intermediate clean measurement evidence; run final clean production ordinary UI benchmark and separate profile sequentially with no other test jobs from this run. Retain32.9261s intermediate miss and prior publication blocker. Actual400%zoom/live verification follow measurements.",
+  "next_action": "Commit final evidence/docs, exact-head check75unit/build and source-tree equality against fully tested84bc975; save final checkpoint/status/memory and release own lock. Next independent implementation: profile remaining event-row/metadata-list clone, validator and live-render cost preserving all integrity/account/order/frozen-byte gates. Owner must explicitly authorize exact public build/member-controls source/docs publication, then onePR/fullbranchreview/exactheadLinuxCI/protectedmerge/checked hostedOAuth+deployment. No alternate route.",
   "dirty_files": [
-    "src/local/team-delivery.ts",
-    "src/sync/team-sync.ts",
-    "scripts/test-receipt-feed.mjs",
-    "docs/decisions/049-atomic-next-delivery.md",
-    "docs/evidence/workspace-ui-2027-01-02T15-56-03.362Z.json",
-    "docs/evidence/workspace-ui-2027-01-02T15-58-44.859Z.json",
     "docs/STATUS.md",
-    "docs/RUN-STATE.json"
+    "docs/RUN-STATE.json",
+    "docs/performance.md",
+    "docs/accessibility.md",
+    "docs/evidence/workspace-ui-2027-01-02T16-04-37.155Z.json",
+    "docs/evidence/workspace-ui-2027-01-02T16-07-04.323Z.json"
   ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2027-01-02T16:02:22.615386+00:00",
+  "updated_at": "2027-01-02T17:06:00.268991+00:00",
   "previous_day": {
     "local_date": "2027-01-01",
     "state": "blocked_other",
@@ -62,7 +67,7 @@
     "next_action": "Profile remaining repeated validated-row cloning/parsing within atomic acknowledgment/canonical page writes and saved-event subscriptions; use current407events.get/299deliveries.get profile and unchanged500case/5000note UI envelope, retain crash/gap/tombstone/account/frozen-byte tests. Jan1 target4/actual6 retained. Owner must explicitly authorize public build/member-controls source/docs publication, then onePR/fullbranchreview/exact-headLinuxCI/normalprotectedmerge/checkedhostedOAuth+deployment. No alternate-route retry."
   },
   "pr_triage": {
-    "at": "2027-01-01T19:51:04.140622+00:00",
+    "at": "2027-01-02T17:06:00.268991+00:00",
     "pr47": {
       "head": "fcfbb8a98208afc28004177550a142b30d849bb4",
       "result": "CI52785157610 success; optional unreviewed tooling package prepare/content change, no merge"
@@ -77,21 +82,24 @@
     "url": "https://isuru-repairrelay.pages.dev/demo",
     "verified_revision": "1507fff",
     "this_run_deployed": false,
-    "last_verified_at": "2027-01-01T20:05:02.413917+00:00"
+    "last_verified_at": "2027-01-02T16:08:12.985660+00:00"
   },
   "performance": {
-    "application_sha": "61cc14f3ef2f0b206f2c24e940093684a492fa3d",
-    "report": "docs/evidence/workspace-ui-2027-01-01T20-01-01.335Z.json",
-    "constrained_note_ack_p95_ms": 110.5,
-    "constrained_sync100_ms": 36694.1,
+    "application_sha": "84bc97545f9e879bb0e59312393702cf27347d39",
+    "report": "docs/evidence/workspace-ui-2027-01-02T16-04-37.155Z.json",
+    "constrained_note_ack_p95_ms": 120.8,
+    "constrained_sync100_ms": 33394.9,
     "remaining_miss": "100-dependent-command sync target30000ms",
-    "profiler_report": "docs/evidence/workspace-ui-2027-01-01T20-03-45.624Z.json",
-    "profiled_event_gets": 307,
+    "profiler_report": "docs/evidence/workspace-ui-2027-01-02T16-07-04.323Z.json",
+    "profiled_event_gets": 207,
+    "profiled_control_gets": 517,
+    "profiled_lease_gets": 205,
     "profiled_delivery_gets": 299,
-    "intermediate_report": "docs/evidence/workspace-ui-2027-01-01T19-54-30.411Z.json",
-    "profiled_sync100_ms": 36744.6
+    "profiled_sync100_ms": 33111.6,
+    "intermediate_report": "docs/evidence/workspace-ui-2027-01-02T15-56-03.362Z.json",
+    "intermediate_sync100_ms": 32926.1
   },
-  "delivery_notes": "January2 target3/actual3:3109a90+61cc14f+7244ae8.30unpublished above recorded origin/main569853b. Constrainedsync36.6941s still misses30s; profiled307eventgets vs407previous. Integration blocked sinceDec25; Jan5 unchanged/at risk,3calendar days aftertoday remain. V1 incomplete:performance/CI/fullbranchreview/hostedOAuth/devices/humanAT/pilot/stable release. No quota/schema/dependency/hostedmutation/newautomation/subagent/paidservice/deployment.",
+  "delivery_notes": "Jan2target3 retained;earlier3 + recoveryc1120de/84bc975 + final evidence commit tofollow.32unpublished before final evidence above verified main569853b. Constrainedsync33.3949s stillmiss30s. NativeCUAappselection failure lost~53min;noquota. Publicintegration blocked sinceDec25;Jan5 unchanged/at risk. V1 incomplete:performance/CI/fullbranchreview/hostedOAuth/devices/humanAT/pilot/stablerelease. No hostedmutation/newautomation/subagent/paidresource/deployment.",
   "ci": {
     "tested_sha": null,
     "result": "Current-head LinuxCI not run; public publication blocked. LocalFirefox remains documented unrun."
