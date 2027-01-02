@@ -3,6 +3,7 @@ import type { createTeamAuth } from "../api/team-auth";
 import type { TeamRoster } from "../api/team-members";
 import { TeamRequestError } from "../api/team-transport";
 import { requireActive, type Session } from "../local/team-cache";
+import { TeamMembershipEditor } from "./TeamMembershipEditor";
 
 export function TeamMembers({
   owner,
@@ -124,6 +125,17 @@ export function TeamMembers({
           {error}
         </p>
       )}
+      <TeamMembershipEditor
+        owner={owner}
+        session={session}
+        eventId={eventId}
+        roster={roster}
+        reading={busy}
+        onChanged={() => {
+          setRoster(null);
+          setMore(false);
+        }}
+      />
     </section>
   );
 }

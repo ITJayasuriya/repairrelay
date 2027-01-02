@@ -1,5 +1,12 @@
+import { verifyReceiptFeed } from "./test-receipt-feed.mjs";
+import { verifyWorkspaceDeletion } from "./test-workspace-deletion.mjs";
+import { measureEventEnvelope } from "./measure-event-envelope.mjs";
+import { verifyOfflineWorkspace } from "./test-workspace-offline.mjs";
+import { verifyRepairSummary } from "./test-repair-summary.mjs";
+import { verifyWorkspaceClosure } from "./test-workspace-closure.mjs";
 import assert from "node:assert/strict";
 import { verifyEventDiscovery } from "./test-event-discovery.mjs";
+import { verifyWorkspaceMembership } from "./test-workspace-membership.mjs";
 import {
   verifyWorkspaceActions,
   verifyWorkspaceConflict,
@@ -54,11 +61,18 @@ const token = (actor, exp = Math.floor(Date.now() / 1000) + 600) => {
   const body = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: actor, role: "authenticated", aud: "authenticated", exp })}`;
   return `${body}.${createHmac("sha256", secret).update(body).digest("base64url")}`;
 };
-const actors = [randomUUID(), randomUUID(), randomUUID()];
+const measureEnvelope = process.env.REPAIRRELAY_MEASURE_ENVELOPE === "1";
+const actors = Array.from({ length: measureEnvelope ? 10 : 3 }, () =>
+  randomUUID(),
+);
 const authPassword = randomUUID() + "Aa1!";
 const event = randomUUID();
 const discoveryEvent = randomUUID();
+const closureEvent = randomUUID();
+const offlineEvent = randomUUID();
+const envelopeEvent = randomUUID();
 const senderEvent = randomUUID();
+const receiptEvent = randomUUID();
 const caseId = randomUUID();
 const createId = randomUUID();
 // Fail before starting a server or creating fixtures if local prerequisites are missing.
@@ -127,6 +141,14 @@ try {
         args,
       },
     );
+  await verifyReceiptFeed(
+    pages[0],
+    local,
+    actors[0],
+    token(actors[0]),
+    rpc,
+    receiptEvent,
+  );
   await verifyEventDiscovery(pages, local, actors, token, discoveryEvent);
   const applied = (result) => {
     assert.equal(result.http, 200);
@@ -460,7 +482,7 @@ try {
         commandId: crypto.randomUUID(),
         caseId,
         kind: "create",
-        payload: { category: "Other", fault: "Synthetic sender" },
+        payload: { category: "Electronics", fault: "Synthetic sender" },
       };
       await queueTeamIntent(session, event, create);
       for (const body of ["First offline context", "Second offline context"])
@@ -483,13 +505,20 @@ try {
           await import("/src/api/team-transport.ts");
         let failed = false;
         let reason;
+        let pullRequests = 0;
         try {
           const transport = await createTeamTransport(
             { url, publishableKey: key },
             session.accountId,
             access,
           );
-          await syncTeamEvent(session, event, transport);
+          await syncTeamEvent(session, event, {
+            ...transport,
+            pull: (...args) => {
+              pullRequests++;
+              return transport.pull(...args);
+            },
+          });
         } catch (error) {
           failed = true;
           reason = error.reason;
@@ -497,6 +526,7 @@ try {
         return {
           failed,
           reason,
+          pullRequests,
           workspace: await readTeamWorkspace(session, event),
         };
       },
@@ -577,6 +607,11 @@ try {
   await pages[0].reload();
   const done = await send();
   assert.equal(done.failed, false);
+  assert.equal(
+    done.pullRequests,
+    1,
+    "Contiguous receipts need only the final feed check",
+  );
   assert.equal(done.workspace.pending.length, 0);
   assert.equal(done.workspace.snapshot.notes.length, 2);
   assert.equal(done.workspace.snapshot.cursor, 3);
@@ -792,11 +827,12 @@ try {
   await memberRoster
     .getByRole("button", { name: "Refresh event members" })
     .click();
-  await memberRoster.getByText("Event owner", { exact: false }).waitFor();
+  await memberRoster.getByText(/^Event owner · /).waitFor();
   assert.match(await memberRoster.innerText(), /Membership version/);
   console.log(
     "PASS: rendered member roster reads authorized owner/version from real local Supabase",
   );
+  await verifyWorkspaceMembership(pages[0], senderEvent, actors[2], rpc);
 
   await pages[0]
     .getByText("Review device work awaiting confirmation", { exact: true })
@@ -878,6 +914,36 @@ try {
   await verifyWorkspaceConflict(pages[0], actors[0], senderEvent, (args) =>
     rpc(0, "apply_repair_command", args),
   );
+  await verifyRepairSummary(pages[0], contexts[0], senderEvent, (args) =>
+    rpc(0, "bootstrap_repair_event", args),
+  );
+  await verifyWorkspaceClosure(
+    pages,
+    contexts,
+    actors,
+    closureEvent,
+    rpc,
+    {
+      config: { url: local.API_URL, publishableKey: local.ANON_KEY },
+      accessToken: token(actors[1]),
+    },
+    sql,
+  );
+  await verifyWorkspaceDeletion(pages, actors, closureEvent, rpc, sql);
+  await pages[0].getByLabel("Event ID", { exact: true }).fill(senderEvent);
+  await pages[0]
+    .getByRole("button", { name: "Download event", exact: true })
+    .click();
+  await pages[0].getByRole("heading", { name: /^Ticket 1/ }).waitFor();
+  await verifyOfflineWorkspace(
+    browser,
+    local,
+    actors,
+    authPassword,
+    offlineEvent,
+    rpc,
+    sql,
+  );
   const otherTab = await contexts[0].newPage();
   await otherTab.goto(
     `http://127.0.0.1:${server.httpServer.address().port}/demo`,
@@ -886,18 +952,35 @@ try {
     const { activateTeamAccount } = await import("/src/local/team-cache.ts");
     await activateTeamAccount(null);
   });
-  // Both organiser setup and workspace invalidate; verify each authority boundary.
-  for (const message of [
-    "Account or device storage changed. Confirm your sign-in again. Saved work is retained.",
-    "Account or device storage changed. Confirm your sign-in again. Work is retained.",
-  ]) {
-    await pages[0].getByRole("alert").filter({ hasText: message }).waitFor();
-  }
+  // The entry fence now unmounts all account views, including recovery controls.
+  await pages[0]
+    .getByRole("alert")
+    .filter({
+      hasText:
+        "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+    })
+    .waitFor();
   assert.equal(
     await pages[0].getByRole("heading", { name: /^Ticket 1/ }).count(),
     0,
   );
+  assert.equal(
+    await pages[0]
+      .getByRole("region", { name: "Repair summary export" })
+      .count(),
+    0,
+  );
   await otherTab.close();
+  if (measureEnvelope)
+    await measureEventEnvelope(
+      pages[0],
+      browser,
+      local,
+      actors,
+      token,
+      envelopeEvent,
+      sql,
+    );
   console.log(
     "PASS: rendered workspace downloads real event and provisional work; offline/unauthorized reads and cross-tab invalidation hide stale authority without deleting recovery data",
   );
@@ -908,6 +991,6 @@ try {
   await browser?.close();
   await server.close();
   sql(
-    `begin;delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
+    `begin;delete from private.deleted_events where event_id='${closureEvent}';delete from public.event_changes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.applied_commands where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.case_notes where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.repair_cases where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.event_members where event_id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from public.events where id in ('${event}','${senderEvent}','${discoveryEvent}','${closureEvent}','${offlineEvent}','${envelopeEvent}','${receiptEvent}');delete from auth.users where id in (${actors.map((id) => `'${id}'`).join(",")});commit;`,
   );
 }

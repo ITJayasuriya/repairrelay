@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // The app uses the real SDK with a synthetic saved session and intercepted Auth.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/rest/v1/rpc/read_repair_protocol", (route) =>
+    route.fulfill({ json: { command_versions: [1], snapshot_versions: [1] } }),
+  );
+});
+
 const accountId = "10000000-0000-4000-8000-000000000001";
 test("team entry verifies identity and reviews/downloads/retains pending work on logout", async ({
   page,
@@ -112,6 +118,16 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
         payload: { category: "Other", fault },
       });
       await prepareTeamDelivery(session, eventId);
+      const membershipUrl = "/src/local/team-membership.ts";
+      const { queueMembership }: typeof import("../src/local/team-membership") =
+        await import(membershipUrl);
+      // Membership recovery also works without a cached event snapshot.
+      await queueMembership(session, crypto.randomUUID(), {
+        eventId: crypto.randomUUID(),
+        userId: crypto.randomUUID(),
+        expectedVersion: 0,
+        role: "repairer",
+      });
       return eventId;
     };
     await seed(crypto.randomUUID(), "Other account private draft");
@@ -199,6 +215,10 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   await expect(
     page.getByText("Other account private draft", { exact: true }),
   ).toHaveCount(0);
+  const received = await page
+    .locator("time")
+    .evaluateAll((times) => times.map((time) => time.getAttribute("datetime")));
+  expect(received).toHaveLength(3);
   await page.context().setOffline(true);
   await page.getByLabel("Item category", { exact: true }).fill("Radio");
   await page
@@ -262,19 +282,37 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   ).toContainText("3 queued");
   if (browserName === "chromium") {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    for (const width of [360, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.screenshot({
-        path: testInfo.outputPath(`team-workspace-${width}.png`),
-        fullPage: true,
-      });
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-    }
   }
+  for (const [width, font] of [
+    [320, 16],
+    [640, 16],
+    [1280, 16],
+    [1280, 32],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate((font) => {
+      document.documentElement.style.fontSize = `${font}px`;
+    }, font);
+    await page.screenshot({
+      path: testInfo.outputPath(`team-workspace-${width}-${font}.png`),
+      fullPage: true,
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "";
+  });
+  expect(
+    await page
+      .locator("time")
+      .evaluateAll((times) =>
+        times.map((time) => time.getAttribute("datetime")),
+      ),
+  ).toEqual(received);
   snapshot.role = "repairer";
   snapshot.event.membership_version++;
   await page
@@ -320,7 +358,7 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
     page.getByRole("heading", { name: "Keep your handoff work" }),
   ).toBeFocused();
   await expect(
-    page.getByText("3 queued changes on this account at review time."),
+    page.getByText("4 queued changes on this account at review time."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Stay signed in" }).click();
   await expect(
@@ -333,6 +371,8 @@ test("team entry verifies identity and reviews/downloads/retains pending work on
   const { readFile } = await import("node:fs/promises");
   const raw = await readFile((await download.path())!, "utf8");
   const recovery = JSON.parse(raw);
+  expect(recovery.memberships).toHaveLength(1);
+  expect(recovery.memberships[0]).toMatchObject({ accountId, result: null });
   expect(recovery.workspaces).toHaveLength(1);
   expect(recovery.workspaces[0].eventId).toBe(fixture.eventId);
   expect(recovery.workspaces[0].pending).toHaveLength(3);

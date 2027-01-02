@@ -12,6 +12,9 @@ test("verifies remote identity before dispatch and captures fixed credentials an
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockImplementation(async () => Response.json({ cursor: 0, changes: [] }));
   vi.stubGlobal("fetch", fetcher);
   const source = { ...config };
@@ -23,6 +26,7 @@ test("verifies remote identity before dispatch and captures fixed credentials an
   expect(Object.isFrozen(transport)).toBe(true);
   expect(fetcher.mock.calls.map((c) => c[0])).toEqual([
     `${config.url}/auth/v1/user`,
+    `${config.url}/rest/v1/rpc/read_repair_protocol`,
     `${config.url}/rest/v1/rpc/pull_repair_changes`,
     `${config.url}/rest/v1/rpc/bootstrap_repair_event`,
   ]);
@@ -34,7 +38,7 @@ test("verifies remote identity before dispatch and captures fixed credentials an
     expect(options.credentials).toBe("omit");
     expect(options.signal).toBeInstanceOf(AbortSignal);
   }
-  expect(JSON.parse(fetcher.mock.calls[1]![1].body)).toEqual({
+  expect(JSON.parse(fetcher.mock.calls[2]![1].body)).toEqual({
     p_event_id: other,
     p_after: 4,
     p_limit: 100,
@@ -71,13 +75,16 @@ test.each([
   const fetcher = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
     .mockResolvedValue(
       new Response("private repair data", { status: Number(status) }),
     );
   vi.stubGlobal("fetch", fetcher);
   const transport = await createTeamTransport(config, account, "secret");
   await expect(transport.pull(other, 0)).rejects.toMatchObject({ reason });
-  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(fetcher).toHaveBeenCalledTimes(3);
 });
 
 test("a hung request aborts without automatic retry or credential diagnostics", async () => {
@@ -122,4 +129,55 @@ test("Auth rejects a deleted user without treating it as event permission failur
   await expect(
     createTeamTransport(config, account, "secret"),
   ).rejects.toMatchObject({ reason: "authentication" });
+});
+
+test("PostgREST closed-event rejection pauses mutation retries while unrelated server faults remain unavailable", async () => {
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ id: account }))
+    .mockResolvedValueOnce(
+      Response.json({ command_versions: [1], snapshot_versions: [1] }),
+    )
+    .mockImplementation(async () =>
+      Response.json({ code: "55000" }, { status: 500 }),
+    );
+  vi.stubGlobal("fetch", fetcher);
+  const transport = await createTeamTransport(config, account, "test-token");
+  const input = {
+    p_schema_version: 1 as const,
+    p_event_id: other,
+    p_command_id: account,
+    p_case_id: account,
+    p_base_version: 1,
+    p_kind: "note" as const,
+    p_payload: { body: "Synthetic late work" },
+  };
+  await expect(transport.apply(input)).rejects.toMatchObject({
+    reason: "rejected",
+  });
+  await expect(
+    transport.closeEvent({
+      eventId: other,
+      commandId: account,
+      expectedChangeSeq: 1,
+      expectedMembershipVersion: 0,
+    }),
+  ).rejects.toMatchObject({ reason: "rejected" });
+  await expect(
+    transport.setMember({
+      eventId: other,
+      userId: account,
+      expectedVersion: 0,
+      role: null,
+    }),
+  ).rejects.toMatchObject({ reason: "rejected" });
+  await expect(transport.pull(other, 0)).rejects.toMatchObject({
+    reason: "unavailable",
+  });
+  fetcher.mockResolvedValueOnce(
+    Response.json({ code: "XX000" }, { status: 500 }),
+  );
+  await expect(transport.apply(input)).rejects.toMatchObject({
+    reason: "unavailable",
+  });
 });

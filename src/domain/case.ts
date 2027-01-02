@@ -14,6 +14,13 @@ export const statuses = [
   "completed",
   "unrepairable",
 ] as const;
+export const statusLabels = {
+  queued: "Queued",
+  "in-progress": "In progress",
+  "waiting-for-part": "Waiting for part",
+  completed: "Completed",
+  unrepairable: "Unrepairable",
+};
 export const outcomes = ["repaired", "repairable", "end-of-life"] as const;
 const text = (max: number) =>
   z.string().trim().min(1, "Enter some text.").max(max);

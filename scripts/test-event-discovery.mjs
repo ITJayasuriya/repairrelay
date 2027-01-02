@@ -95,6 +95,39 @@ export async function verifyEventDiscovery(
       expectedVersion,
       role,
     });
+  const durableMember = () =>
+    pages[0].evaluate(
+      async ({ config, account, access, eventId, userId }) => {
+        const { createTeamTransport } =
+          await import("/src/api/team-transport.ts");
+        const { activateTeamAccount } =
+          await import("/src/local/team-cache.ts");
+        const { readMembership, queueMembership, deliverMembership } =
+          await import("/src/local/team-membership.ts");
+        const session = await activateTeamAccount(account);
+        const transport = await createTeamTransport(config, account, access);
+        if (!(await readMembership(session, eventId)))
+          await queueMembership(session, crypto.randomUUID(), {
+            eventId,
+            userId,
+            expectedVersion: 0,
+            role: "repairer",
+          });
+        try {
+          return {
+            value: await deliverMembership(session, eventId, transport),
+          };
+        } catch (error) {
+          return { reason: error.reason };
+        }
+      },
+      { ...connection(0), userId: actors[1] },
+    );
+  const membershipBytes = [];
+  pages[0].on("request", (request) => {
+    if (request.url().endsWith("/rpc/set_event_member"))
+      membershipBytes.push(request.postData());
+  });
   assert.equal((await read(0)).value.event.membership_version, 0);
   assert.deepEqual(await read(2), { reason: "permission" });
   await pages[0].route(
@@ -106,9 +139,11 @@ export async function verifyEventDiscovery(
     },
     { times: 1 },
   );
-  assert.deepEqual(await change(0, 0, "repairer"), { reason: "unavailable" });
+  assert.deepEqual(await durableMember(), { reason: "unavailable" });
   await pages[0].reload();
-  assert.deepEqual(await change(0, 0, "repairer"), { value: 1 });
+  assert.deepEqual(await durableMember(), { value: 1 });
+  assert.equal(membershipBytes.length, 2);
+  assert.equal(membershipBytes[0], membershipBytes[1]);
   const roster = (await read(1)).value;
   assert.equal(roster.event.membership_version, 1);
   assert.deepEqual(roster.members, [
@@ -125,7 +160,7 @@ export async function verifyEventDiscovery(
   assert.equal((await list(1)).includes(eventId), false);
   assert.deepEqual((await read(0)).value.members, []);
   console.log(
-    "PASS: real member transport preserves committed lost-response retry after reload; roster/version, keyset, stale edits, owner-only changes and revoked/outsider isolation verified",
+    "PASS: durable membership preserves committed lost-response retry with identical bytes after reload; roster/version, keyset, stale edits, owner-only changes and revoked/outsider isolation verified",
   );
   console.log(
     "PASS: durable organiser event creation retries a real committed lost response after reload; discovery enforces membership/revocation, outsider isolation and keyset boundary",

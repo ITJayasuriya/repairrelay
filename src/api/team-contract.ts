@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { requireTeamVersion, teamSchemaVersion } from "./team-protocol";
 import { outcomes, statuses } from "../domain/case";
 
 const counter = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
@@ -46,7 +47,7 @@ export const teamNoteSchema = z.object({
   created_at: timestamp,
 });
 export const teamBootstrapSchema = z.object({
-  schema_version: z.literal(1),
+  schema_version: z.literal(teamSchemaVersion),
   event: teamEventSchema,
   role: z.enum(["owner", "coordinator", "repairer"]),
   cursor: counter,
@@ -54,6 +55,24 @@ export const teamBootstrapSchema = z.object({
   notes: z.array(teamNoteSchema),
 });
 export type TeamSnapshot = z.infer<typeof teamBootstrapSchema>;
+const teamEventHeaderSchema = teamBootstrapSchema.pick({
+  schema_version: true,
+  event: true,
+  cursor: true,
+});
+
+// Event listings do not read ticket/note contents or confer server authority.
+export function parseTeamEventHeader(input: unknown, eventId: string) {
+  const header = z.object({ schema_version: z.unknown() }).parse(input);
+  requireTeamVersion(header.schema_version);
+  const snapshot = teamEventHeaderSchema.parse(input);
+  if (
+    snapshot.event.id !== eventId ||
+    snapshot.cursor !== snapshot.event.change_seq
+  )
+    throw new Error("Inconsistent team event header.");
+  return snapshot.event;
+}
 
 export const teamAppliedSchema = z.object({
   status: z.literal("applied"),
@@ -98,7 +117,14 @@ export function parseTeamBootstrap(
   input: unknown,
   eventId: string,
 ): TeamSnapshot {
-  const snapshot = teamBootstrapSchema.parse(input);
+  const header = z.object({ schema_version: z.unknown() }).parse(input);
+  requireTeamVersion(header.schema_version);
+  return validateTeamSnapshot(teamBootstrapSchema.parse(input), eventId);
+}
+
+// Fields are already parsed; merging pages still needs every cross-record check.
+function validateTeamSnapshot(snapshot: TeamSnapshot, eventId: string) {
+  counter.positive().parse(snapshot.event.next_ticket_no);
   const ids = new Set(snapshot.cases.map((c) => c.id));
   if (
     snapshot.event.id !== eventId ||
@@ -149,4 +175,55 @@ export function parseTeamPage(input: unknown, eventId: string, after: number) {
   if (page.cursor !== after + page.changes.length)
     throw new Error("Wrong team cursor.");
   return page;
+}
+
+// Both callers supply a snapshot validated inside their current storage transaction.
+export function applyTeamPage(
+  snapshot: TeamSnapshot,
+  input: unknown,
+): TeamSnapshot {
+  const page = parseTeamPage(input, snapshot.event.id, snapshot.cursor);
+  let event = { ...snapshot.event };
+  const cases = new Map(snapshot.cases.map((c) => [c.id, c]));
+  const notes = new Map(snapshot.notes.map((n) => [n.id, n]));
+  for (const entry of page.changes) {
+    if (entry.kind === "archive") {
+      const previous = cases.get(entry.case_id);
+      if (!previous || previous.version >= entry.data.version)
+        throw new Error("Invalid tombstone version.");
+      cases.delete(entry.case_id);
+      for (const [id, note] of notes)
+        if (note.case_id === entry.case_id) notes.delete(id);
+    } else if (entry.kind === "event-close") {
+      event = entry.data.event;
+    } else {
+      const repair = entry.data.case;
+      const previous = cases.get(repair.id);
+      if (previous && previous.version >= repair.version)
+        throw new Error("Nonadvancing case version.");
+      if (!previous && entry.kind !== "create")
+        throw new Error("Missing team case. Bootstrap again.");
+      cases.set(repair.id, repair);
+      if (entry.data.note) {
+        if (notes.has(entry.data.note.id))
+          throw new Error("Reused note identity.");
+        notes.set(entry.data.note.id, entry.data.note);
+      }
+      // A create allocates a ticket; the feed does not repeat event metadata.
+      event.next_ticket_no = Math.max(
+        event.next_ticket_no,
+        repair.ticket_no + 1,
+      );
+    }
+  }
+  return validateTeamSnapshot(
+    {
+      ...snapshot,
+      cursor: page.cursor,
+      event: { ...event, change_seq: page.cursor },
+      cases: [...cases.values()],
+      notes: [...notes.values()],
+    },
+    snapshot.event.id,
+  );
 }

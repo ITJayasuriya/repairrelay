@@ -1,0 +1,85 @@
+{
+  "recorded_at": "2026-12-29T15:38:40.562Z",
+  "application_revision": "a9006a290524574bbf0f074224cd98bbdeef57fe",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "method": "Separate new local Supabase stack; copied committed config/migrations only, remapped ports553xx, empty seed; no existing database/env/history/credentials reused. Installed Docker images/CLI reused; not a clean-machine installation. SQL tests rollback fixtures.",
+  "migrations": [
+    {
+      "name": "202611290001_event_membership.sql",
+      "sha256": "68b577f72dfb2689a4fc177fcd50717a8e5c2d40e65be1a5b22ec439cfc639e4"
+    },
+    {
+      "name": "202611300001_repair_commands.sql",
+      "sha256": "19ad93826175f74a4b990901e726467078ac3ea301765676154a1be0e4a38158"
+    },
+    {
+      "name": "202612010001_event_bootstrap.sql",
+      "sha256": "c5ae4f7bf0e736f008d77b79396599261049ead01a3d247a02cc39824432342c"
+    },
+    {
+      "name": "202612020001_case_workflow.sql",
+      "sha256": "a9cc5912449b45d69170b05de842532b2bddf54c2010112756e7e60aa81a25b0"
+    },
+    {
+      "name": "202612020002_close_event.sql",
+      "sha256": "948dbf54494e6cc769f016d5f4afd2b4da9744789510a42cedfc6a3670aa9c0a"
+    },
+    {
+      "name": "202612240001_member_roster.sql",
+      "sha256": "aee0859543f59bf55db1bd3b56adc9796f28b2b6613a5e0bc0ffdecfed586b4a"
+    },
+    {
+      "name": "202612290001_protocol_negotiation.sql",
+      "sha256": "f7a1eaf12b360f3cd76736bef1378849f1d393c4c60cd810bfe36a4051dca2fa"
+    }
+  ],
+  "tests": [
+    {
+      "name": "case-workflow.sql",
+      "result": "passed"
+    },
+    {
+      "name": "close-event.sql",
+      "result": "passed"
+    },
+    {
+      "name": "event_bootstrap.sql",
+      "result": "passed"
+    },
+    {
+      "name": "event_membership.sql",
+      "result": "passed"
+    },
+    {
+      "name": "member-roster.sql",
+      "result": "passed"
+    },
+    {
+      "name": "protocol.sql",
+      "result": "passed"
+    },
+    {
+      "name": "repair-commands.sql",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "excluded_services": [
+    "realtime",
+    "storage-api",
+    "imgproxy",
+    "mailpit",
+    "postgres-meta",
+    "studio",
+    "edge-runtime",
+    "logflare",
+    "vector",
+    "supavisor"
+  ],
+  "limits": "Fresh SQL/RLS suites only; browser/race suites use original disposable stack. No hosted migration/OAuth or phone validation.",
+  "cleanup": "Own disposable stack/volumes/temp directory removed; original stack preserved."
+}

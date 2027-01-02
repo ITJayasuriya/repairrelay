@@ -7,6 +7,7 @@ import { cacheTeamPage, type Session } from "../local/team-cache";
 import { readTeamWorkspace } from "../local/team-outbox";
 import {
   TeamConflictError,
+  TeamFeedGapError,
   acknowledgeTeamDelivery,
   parseTeamReceipt,
   prepareTeamDelivery,
@@ -56,13 +57,14 @@ export async function syncTeamEvent(
     };
     const blockedCases = new Set<string>();
     let conflict: TeamConflictError | undefined;
+    await guard();
+    let nextEnvelope = await prepareTeamDelivery(
+      session,
+      eventId,
+      blockedCases,
+    );
     for (let sent = 0; sent < 500; sent++) {
-      await guard();
-      const envelope = await prepareTeamDelivery(
-        session,
-        eventId,
-        blockedCases,
-      );
+      const envelope = nextEnvelope;
       if (!envelope) {
         await pull();
         if (conflict) throw conflict;
@@ -83,11 +85,33 @@ export async function syncTeamEvent(
         blockedCases.add(envelope.p_case_id);
         conflict = cause;
         await pull();
+        await guard();
+        nextEnvelope = await prepareTeamDelivery(
+          session,
+          eventId,
+          blockedCases,
+        );
         continue;
       }
       await guard();
-      await pull(receipt.seq);
-      await acknowledgeTeamDelivery(session, envelope, receipt);
+      try {
+        nextEnvelope = await acknowledgeTeamDelivery(
+          session,
+          envelope,
+          receipt,
+          blockedCases,
+        );
+      } catch (cause) {
+        if (!(cause instanceof TeamFeedGapError)) throw cause;
+        // The acknowledgment transaction found a gap before changing any data.
+        await pull(cause.through);
+        nextEnvelope = await acknowledgeTeamDelivery(
+          session,
+          envelope,
+          receipt,
+          blockedCases,
+        );
+      }
     }
     if (conflict) throw conflict;
   } finally {

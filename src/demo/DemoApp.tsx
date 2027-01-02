@@ -1,14 +1,17 @@
+import { DeviceReadiness } from "../pwa/DeviceReadiness";
+import { RepairSummary } from "../features/export/RepairSummary";
+import { readDemoSummary } from "../local/repair-summary";
 import { DemoSync } from "../features/sync/DemoSync";
 import { BackupRestore } from "../features/recovery/BackupRestore";
 import { useEffect, useState } from "react";
-import { type CaseAction, type RepairCase } from "../domain/case";
+import { statusLabels, type CaseAction, type RepairCase } from "../domain/case";
 import {
   exportDemoBackup,
   saveDemoCommand,
   watchDemoCases,
 } from "../local/demo-store";
 import { Intake } from "../features/cases/Intake";
-import { CaseDetail, statusLabels } from "../features/cases/CaseDetail";
+import { CaseDetail } from "../features/cases/CaseDetail";
 
 export function DemoApp() {
   const [items, setItems] = useState<RepairCase[]>([]);
@@ -113,15 +116,18 @@ export function DemoApp() {
         </div>
         <aside className="notice">
           This demo stays in this browser. Ownership is simulated; D- references
-          are provisional. Browser storage can be cleared or evicted. Team mode,
-          offline app loading and standard exports are still in development.
+          are provisional. Browser storage can be cleared or evicted. Open
+          device storage and offline app below to check this browser. Standard
+          summaries are device downloads; they never publish demo data.
         </aside>
+        <RepairSummary load={readDemoSummary} disabled={!ready || busy} />
         <DemoSync disabled={!ready || busy} setBusy={setBusy} />
         <BackupRestore
           disabled={!ready || busy}
           occupied={items.length > 0}
           setBusy={setBusy}
         />
+        <DeviceReadiness />
         <p className="save-status" role="status">
           {busy
             ? "Saving to this device…"

@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "RepairRelay",
+  "short_name": "RepairRelay",
+  "start_url": "/demo",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffdf7",
+  "theme_color": "#fffdf7",
+  "description": "A shared repair bench with an independent local practice event.",
+  "icons": [
+    {
+      "src": "/ticket.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

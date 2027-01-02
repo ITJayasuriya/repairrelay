@@ -26,4 +26,5 @@ jobs:
       - run: npm run test:db
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:db:browser
+      - run: npm run test:pwa
       - run: npm run test:e2e

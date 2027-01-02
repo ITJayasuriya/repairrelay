@@ -1,3 +1,6 @@
+import { RepairSummary } from "../features/export/RepairSummary";
+import { readTeamSummary } from "../local/repair-summary";
+import { requireActive } from "../local/team-cache";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { liveQuery } from "dexie";
 import { z } from "zod";
@@ -8,7 +11,7 @@ import { queueTeamIntent, readTeamWorkspace } from "../local/team-outbox";
 
 import { TeamConflictError } from "../local/team-delivery";
 import { TeamConflictReview } from "./TeamConflictReview";
-import { TeamCaseActions } from "./TeamCaseActions";
+import { TeamTickets } from "./TeamTickets";
 import { TeamDraftForm } from "./TeamDraftForm";
 import { syncTeamEvent } from "../sync/team-sync";
 
@@ -20,6 +23,9 @@ import {
 import { TeamMembers } from "./TeamMembers";
 
 import { TeamEvents } from "./TeamEvents";
+import { TeamEventRetention } from "./TeamEventRetention";
+import { TeamEventClose } from "./TeamEventClose";
+import { TeamSavedEvents } from "./TeamSavedEvents";
 
 type Workspace = Awaited<ReturnType<typeof readTeamWorkspace>>;
 
@@ -33,9 +39,9 @@ export function TeamWorkspace({
   const [eventId, setEventId] = useState("");
   const [opened, setOpened] = useState("");
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [confirmedAt, setConfirmedAt] = useState("");
   const [busy, setBusy] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
+  const [deviceWorkRequested, setDeviceWorkRequested] = useState(false);
   const [error, setError] = useState("");
   const syncButton = useRef<HTMLButtonElement>(null);
   const generation = useRef(0);
@@ -51,10 +57,12 @@ export function TeamWorkspace({
       readTeamWorkspace(session, opened),
     ).subscribe({
       next: setWorkspace,
-      error: () => {
+      error: (cause) => {
         setWorkspace(null);
         setError(
-          "Account or device storage changed. Confirm your sign-in again. Work is retained.",
+          cause instanceof TeamRequestError
+            ? cause.message
+            : "Account or device storage changed. Confirm your sign-in again. Work is retained.",
         );
       },
     });
@@ -132,7 +140,7 @@ export function TeamWorkspace({
       document.removeEventListener("visibilitychange", reconnect);
     };
   }, [opened, retry]);
-  async function download(id: string) {
+  async function openEvent(id: string, mode: "download" | "saved") {
     if (operation.current) return;
     operation.current = true;
     const captured = ++generation.current;
@@ -142,21 +150,23 @@ export function TeamWorkspace({
     // leave a revoked role presented as current authority.
     setWorkspace(null);
     setOpened("");
+    setDeviceWorkRequested(false);
     try {
       z.uuid().parse(id);
-      const connected = await owner.connect();
-      if (
-        connected.session.accountId !== session.accountId ||
-        connected.session.generation !== session.generation
-      )
-        throw new TeamRequestError("authentication");
-      const input = await connected.transport.bootstrap(id);
-      await cacheTeamBootstrap(session, id, input);
+      if (mode === "download") {
+        const connected = await owner.connect();
+        if (
+          connected.session.accountId !== session.accountId ||
+          connected.session.generation !== session.generation
+        )
+          throw new TeamRequestError("authentication");
+        const input = await connected.transport.bootstrap(id);
+        await cacheTeamBootstrap(session, id, input);
+      }
       const data = await readTeamWorkspace(session, id);
       if (captured !== generation.current) return;
       setWorkspace(data);
       setOpened(id);
-      setConfirmedAt(new Date().toLocaleString());
     } catch (cause) {
       if (captured !== generation.current) return;
       setError(
@@ -179,6 +189,11 @@ export function TeamWorkspace({
         work queued for review or retry. Ticket numbers and ownership require
         server confirmation.
       </p>
+      <TeamSavedEvents
+        session={session}
+        disabled={busy}
+        onOpen={(id) => void openEvent(id, "saved")}
+      />
       <TeamEvents
         owner={owner}
         session={session}
@@ -190,7 +205,7 @@ export function TeamWorkspace({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void download(eventId.trim());
+          void openEvent(eventId.trim(), "download");
         }}
       >
         <label htmlFor="event-id">Event ID</label>
@@ -228,14 +243,46 @@ export function TeamWorkspace({
             {workspace.snapshot.event.status}
           </p>
           <p className="notice">
-            Last confirmed role: {workspace.snapshot.role}. Checked{" "}
-            {confirmedAt}. Membership may change; the server checks every write.
+            Last confirmed role: {workspace.snapshot.role}.{" "}
+            {workspace.confirmation.membershipCheckedAt ? (
+              <>
+                Membership checked{" "}
+                <time dateTime={workspace.confirmation.membershipCheckedAt}>
+                  {new Date(
+                    workspace.confirmation.membershipCheckedAt,
+                  ).toLocaleString()}
+                </time>{" "}
+                (device clock).
+              </>
+            ) : (
+              "Membership check time unknown; refresh online to check current membership."
+            )}{" "}
+            Loaded from device storage; membership may change. The server checks
+            every write.
+          </p>
+          <p className="handoff">
+            {workspace.confirmation.queueReceivedAt ? (
+              <>
+                Confirmed queue received{" "}
+                <time dateTime={workspace.confirmation.queueReceivedAt}>
+                  {new Date(
+                    workspace.confirmation.queueReceivedAt,
+                  ).toLocaleString()}
+                </time>{" "}
+                (device clock).
+              </>
+            ) : (
+              "Queue receipt time unknown; sync online to check for changes."
+            )}
           </p>
           <p className="count">
             {workspace.pending.length} queued changes on this device · confirmed
             cursor {workspace.snapshot.cursor}
           </p>
-          <button disabled={busy} onClick={() => void download(opened)}>
+          <button
+            disabled={busy}
+            onClick={() => void openEvent(opened, "download")}
+          >
             Refresh membership and queue
           </button>
           <button
@@ -263,112 +310,98 @@ export function TeamWorkspace({
               eventId={opened}
             />
           </details>
-          <h3>Confirmed tickets</h3>
-          {workspace.snapshot.cases.length === 0 ? (
-            <p>No confirmed tickets yet.</p>
-          ) : (
-            <ul className="team-tickets">
-              {workspace.snapshot.cases.map((repair) => (
-                <li key={repair.id}>
-                  <h4>
-                    Ticket {repair.ticket_no} · {repair.category}
-                  </h4>
-                  <p>{repair.fault}</p>
-                  <p className="handoff">
-                    {repair.status} · Confirmed owner:{" "}
-                    {repair.assigned_to ? (
-                      <bdi>{repair.assigned_to}</bdi>
-                    ) : (
-                      "Unassigned"
-                    )}
-                  </p>
-                  {workspace.snapshot.event.status === "open" && (
-                    <TeamCaseActions
-                      session={session}
-                      eventId={opened}
-                      repair={repair}
-                      role={workspace.snapshot.role}
-                      pending={workspace.pending.some(
-                        (c) => c.intent.caseId === repair.id,
-                      )}
-                      disabled={busy}
-                      claim={async () => {
-                        await retry.request(() => sync(repair.id));
-                      }}
-                    />
-                  )}
-                  {workspace.snapshot.event.status === "open" &&
-                    (workspace.snapshot.role !== "repairer" ||
-                      repair.assigned_to === session.accountId) && (
-                      <TeamDraftForm
+          <RepairSummary
+            key={`summary-${opened}`}
+            load={() => readTeamSummary(session, opened)}
+            checkAccess={() => requireActive(session)}
+            eventDate={workspace.snapshot.event.event_date}
+            disabled={busy}
+          />
+          <TeamEventClose
+            key={`close-${opened}`}
+            owner={owner}
+            session={session}
+            eventId={opened}
+            disabled={busy}
+          />
+          <TeamEventRetention
+            key={`retention-${opened}`}
+            owner={owner}
+            session={session}
+            eventId={opened}
+            disabled={busy}
+          />
+          <TeamTickets
+            key={`tickets-${opened}`}
+            session={session}
+            eventId={opened}
+            snapshot={workspace.snapshot}
+            pending={workspace.pending}
+            queueReceivedAt={workspace.confirmation.queueReceivedAt}
+            disabled={busy}
+            claim={async (caseId) => {
+              await retry.request(() => sync(caseId));
+            }}
+          />
+          {workspace.pending.length > 0 && (
+            <details
+              onToggle={(event) => {
+                if (event.currentTarget.open) setDeviceWorkRequested(true);
+              }}
+            >
+              <summary>Review device work awaiting confirmation</summary>
+              {deviceWorkRequested && (
+                <ul className="team-tickets">
+                  {workspace.pending.map((command) => (
+                    <li key={command.commandId}>
+                      <p>
+                        {command.intent.kind === "create"
+                          ? "Provisional intake · no ticket allocated"
+                          : command.intent.kind === "note"
+                            ? "Pending note · not confirmed"
+                            : `Pending ${command.intent.kind} · not confirmed`}
+                      </p>
+                      <p>
+                        {command.intent.kind === "create"
+                          ? command.intent.payload.fault
+                          : command.intent.kind === "note"
+                            ? command.intent.payload.body
+                            : command.intent.kind === "status"
+                              ? `Requested progress: ${command.intent.payload.status}`
+                              : command.intent.kind === "close"
+                                ? `Requested outcome: ${command.intent.payload.outcome}`
+                                : command.intent.kind === "reassign"
+                                  ? `Requested owner: ${command.intent.payload.assigned_to ?? "Unassigned"} · not confirmed`
+                                  : "Claim requested; ownership is not confirmed"}
+                      </p>
+                      <TeamConflictReview
                         session={session}
                         eventId={opened}
-                        caseId={repair.id}
+                        command={command}
+                        pending={workspace.pending}
+                        snapshot={workspace.snapshot}
                         disabled={busy}
+                        onResolved={() => {
+                          setSyncMessage(
+                            "Resolution saved on this device. Dependent notes are retained; sync to confirm queued work.",
+                          );
+                          syncButton.current?.focus();
+                        }}
                       />
-                    )}
-                  {workspace.snapshot.notes
-                    .filter((note) => note.case_id === repair.id)
-                    .map((note) => (
-                      <p key={note.id}>{note.body}</p>
-                    ))}
-                </li>
-              ))}
-            </ul>
-          )}
-          {workspace.pending.length > 0 && (
-            <details>
-              <summary>Review device work awaiting confirmation</summary>
-              <ul className="team-tickets">
-                {workspace.pending.map((command) => (
-                  <li key={command.commandId}>
-                    <p>
-                      {command.intent.kind === "create"
-                        ? "Provisional intake · no ticket allocated"
-                        : command.intent.kind === "note"
-                          ? "Pending note · not confirmed"
-                          : `Pending ${command.intent.kind} · not confirmed`}
-                    </p>
-                    <p>
-                      {command.intent.kind === "create"
-                        ? command.intent.payload.fault
-                        : command.intent.kind === "note"
-                          ? command.intent.payload.body
-                          : command.intent.kind === "status"
-                            ? `Requested progress: ${command.intent.payload.status}`
-                            : command.intent.kind === "close"
-                              ? `Requested outcome: ${command.intent.payload.outcome}`
-                              : command.intent.kind === "reassign"
-                                ? `Requested owner: ${command.intent.payload.assigned_to ?? "Unassigned"} · not confirmed`
-                                : "Claim requested; ownership is not confirmed"}
-                    </p>
-                    <TeamConflictReview
-                      session={session}
-                      eventId={opened}
-                      command={command}
-                      pending={workspace.pending}
-                      snapshot={workspace.snapshot}
-                      disabled={busy}
-                      onResolved={() => {
-                        setSyncMessage(
-                          "Resolution saved on this device. Dependent notes are retained; sync to confirm queued work.",
-                        );
-                        syncButton.current?.focus();
-                      }}
-                    />
-                    {command.intent.kind === "create" &&
-                      workspace.snapshot.event.status === "open" &&
-                      workspace.snapshot.role !== "repairer" && (
-                        <TeamDraftForm
-                          session={session}
-                          eventId={opened}
-                          caseId={command.intent.caseId}
-                          disabled={busy}
-                        />
-                      )}
-                  </li>
-                ))}
-              </ul>
+                      {command.intent.kind === "create" &&
+                        workspace.snapshot.event.status === "open" &&
+                        workspace.snapshot.role !== "repairer" && (
+                          <TeamDraftForm
+                            session={session}
+                            eventId={opened}
+                            caseId={command.intent.caseId}
+                            disabled={busy}
+                          />
+                        )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </details>
           )}
         </>

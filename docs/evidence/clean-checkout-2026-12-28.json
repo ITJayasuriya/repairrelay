@@ -1,0 +1,63 @@
+{
+  "verified_at": "2026-12-28T15:14:55.094485+00:00",
+  "tested_sha": "893028a04747e35e5d7b51755bbb6d1ba2b78c54",
+  "checkout": "Detached repository worktree; clean before and after",
+  "dependencies": "Fresh npm ci from committed lockfile; original node_modules not reused",
+  "configuration": "No ignored .env file copied; independent demo build",
+  "environment": {
+    "os": "macOS27.0.1",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "ram_gib": 16,
+    "node": "v24.21.0",
+    "existing_browser_binaries": true,
+    "existing_disposable_local_database": true
+  },
+  "results": {
+    "npm_ci": {
+      "status": "pass",
+      "packages_added": 342,
+      "duration_seconds": 7,
+      "audit_vulnerabilities": 0
+    },
+    "check": "pass",
+    "unit": {
+      "status": "pass",
+      "tests": 64
+    },
+    "build": "pass",
+    "product_browsers": {
+      "status": "pass",
+      "engines": ["Chromium", "WebKit"],
+      "cases": 114,
+      "duration_seconds": 41.9
+    },
+    "production_pwa": {
+      "status": "pass",
+      "engines": ["Chromium", "WebKit"],
+      "cases": 12,
+      "duration_seconds": 25.3
+    },
+    "sql_rls": "pass",
+    "concurrency_groups": {
+      "status": "pass",
+      "groups": 6
+    },
+    "real_database_browser_groups": {
+      "status": "pass",
+      "groups": 32
+    }
+  },
+  "limits": [
+    "Existing Docker/Supabase/browser installations; not clean-machine provisioning",
+    "Local Firefox/current-headLinuxCI unrun",
+    "No hosted migration, Google consent, publication, deployment, real-device, humanAT or actual artifact rollback verification"
+  ],
+  "live_existing_demo": {
+    "status": 200,
+    "revision": "1507fff",
+    "journey": "Mobile intake, demo claim, offline note, online reload persistence passed",
+    "hosts": ["isuru-repairrelay.pages.dev"],
+    "deployed_this_run": false
+  }
+}

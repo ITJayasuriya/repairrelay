@@ -1,5 +1,317 @@
 # Status
 
+2 January recovery final — shipped atomic next-request freezing with receipt
+acknowledgment and simplified guards at actual preparation/request/receipt
+boundaries. Snapshot/cursor/receipt/outbox/dependency/next frozen bytes share the
+transaction; a next-freeze disk failure rolls all of them back. Full storage and
+network validators, canonical server authority, account/lease fences, ordering,
+gap/tombstone and immutable-request guarantees remain. Review049 resolves duplicate
+workspace reads and consecutive no-I/O guard work without schema/dependency/UI/
+worker changes. No unresolved structural finding in these increments; the full
+unpublished-branch release review remains a separate gate.
+
+Added implementationc1120de and84bc975; final evidence commit follows. January2
+random targetthree is retained, earlierthree commits preserved; these are useful
+recovery units, not a target reroll. Final84bc975 check/75unit/build pass;138local
+Chromium/WebKit product cases pass56.8s,38real-localDB browser groups pass on the
+ordinary and profile builds. SQL/RLS8suites+7races passed with unchanged schema;
+productionPWA12pass13.7s/4explicit actual-artifact rollback skips. No rollback rerun.
+Pre-fix snapshot-read and duplicate-account regressions failed as expected.
+Initial type narrowing and generatedJSON formatting failures were corrected before
+passing checks; no failure is counted green.
+
+Clean final84bc975 ordinary production500case/5000note/100dependent-note workload:
+constrainedsync33.3949s versus earlier36.6941s, **still missing30s**. Localhost4.8645s;
+constrained local-savep95120.8ms/cached-openmax137.1ms meet150ms/2s targets. The
+separate final profile33.1116s records207eventgets/517controlgets/205leasegets versus
+intermediate208/718/305; deliverygets299. Intermediate ordinaryc1120de32.9261s is
+retained; the guard cleanup does not show an independent timing gain in these
+single batches. Both final runs retain100receipts/5100notes/cursor100/pending0 and
+own-fixture cleanup. All raw reports/method/limits are in performance.md. No other
+verification job from this run ran during measurements. No phone/WAN/field claim.
+
+Existing live1507fff HTTP200/revision/intake/claim/offline note/outcome/online reload/
+backup/fresh-profile restore/reflow pass Chromium/WebKit;360/1280screenshots
+inspected, Pages-only requests. No deployment or hosted team mutation. The native
+400%zoom attempt stalled about53minutes in the CUA app-selection tool then failed
+unknown/expired continuation; no zoom action/pass occurred. Own headed profile
+and preview were closed; temporary harness removed. The lost tool time is material;
+not a quota failure. Interface Design/Better Typography applied to visual review.
+
+Stateblocked_other, notcompleted_day. Prior automatic approval review rejected
+public source/docs push for missing trusted authorization to publish the exact
+branch. No retry or alternate route. Owner must explicitly authorize public
+build/member-controls source/docs publication, then onePR/full-branch review/
+exact-headLinuxCI/normal protected integration before checked hosted migration/
+actualGoogleOAuth/team verification/deployment. Open optionalPR47 retainsfcfbb8a
+(green52785157610); PR45 retains6b6fcb0 (failed52103491863); no necessary reviewed-ready
+PR. Main remains569853b. No extra automation, subagent, package or paid resource.
+
+Next independent action: separate remaining event-row/metadata-list cloning,
+validator and live-render costs before another small regression-backed fix; retain
+all trust/crash/gap/tombstone/account/order/frozen-byte gates. Remaining v1:
+30s constrainedsync, public integration/currentLinuxCI/fullbranchreview, hosted
+migration/actualGoogleOAuth/team journey, actual400%zoom, physicalphones, humanAT,
+missing organiser/volunteer/pilot evidence and stable release/tag. Weekly audit is
+recorded28December; next weekly review is due4January/final release. Three calendar
+days remain aftertoday through5January. Integration has been blocked since25December;
+fullv1 remains incomplete and the unchanged deadline is at risk.
+
+2 January recovery guard follow-through in progress — first clean implementation
+c1120de ordinary constrained sync10032.9261s (previous36.6941s), localhost4.9477s;
+constrained savep95115.9ms/openmax139.1ms. The30s miss remains open. Separate clean
+profile33.4909s confirms208eventgets (99fewer),718controlgets/305leasegets. All38
+realDB groups pass in both runs;100receipts/5100notes/cursor100/pending0/cleanup
+pass. Reports15-56-03.362Z and15-58-44.859Z retained without payloads.
+
+Review049 follow-through removes the sender's preparation fallback and consecutive
+no-I/O lease renewals, and makes the transaction-owned validated workspace the
+single account guard before acknowledgment's reads/writes. Initial preparation,
+network/post-network/conflict boundaries retain their existing guards. A pre-fix
+realDB regression saw3accountreads versus2expected; the fixed38-group realDB suite passes. Final138Chromium/WebKit product cases
+pass56.8s; check/75unit/build and productionPWA12pass13.7s/4explicit artifact
+rollback skips pass. SQL/RLS8+7races passed earlier with unchanged schema.
+No artifact rollback rerun. The reviewed guard increment is ready to commit and
+measure cleanly; no unresolved structural finding remains in the increment.
+Check initially found formatting in the new rawJSON reports; formatting corrected.
+No schema/dependency/UI/worker change; public publication blocker retained.
+
+2 January recovery in progress — retained targetthree/earlierthree commits and
+both dirty post-run records. Real-localDB regression reproduced two snapshot reads
+between sends, expectedone. Acknowledgment now freezes the next eligible command
+inside the transaction that fully validates the workspace and commits its receipt,
+canonical page, outbox deletion and dependency version. The sender uses the returned
+frozen envelope only after commit and another account/lease guard. No validation,
+schema, network ordering or authorization removed. Check/75unit/10affected local
+Chromium/WebKit cases pass, including injected next-freeze failure rollback and
+concurrent duplicate acknowledgment returning the same request. All138Chromium/WebKit product cases pass51.3s and38real-localDB browser groups
+pass. SQL/RLS8suites+7racegroups and productionPWA12pass13.7s/4explicit actual-artifact
+rollback skips also pass. No rollback rerun; no phone or LinuxFirefox claim.
+The reviewed implementation is ready for a clean production measurement.
+Review049 resolves the redundant reopening without a storage schema or validation
+shortcut; no unresolved structural finding in this increment.
+Initial sender type narrowing error was corrected before greencheck. Prior public
+publication blocker remains; no push, merge or deployment retry authorized here.
+
+2 January — receipt synchronization now reuses its transaction-validated workspace,
+and saved-event listings parse the metadata they display. The canonical reducer
+validates each incoming page and all merged relationships without parsing existing
+note bodies again. Full storage/workspace/network boundaries, numeric overflow,
+account/lease fences, immutable requests, gaps/tombstones and atomic cursor/receipt/
+outbox/dependency commits remain enforced. Reviews047/048 resolved redundant
+nested storage reads, repeated field parsing and a test-hook type annotation;
+no unresolved structural finding remains in these increments. No schema,
+dependency, worker or UI/style change. Ponytail/Thermo-Nuclear applied.
+
+Today’s target three was selected once; implementation commits3109a90 and61cc14f
+are local on build/member-controls. The final evidence commit follows below.
+The pre-fix one-read realDB regression and both repeated-field-parse regressions
+failed as expected. Final check/build/75unit pass; all138Chromium/WebKit product
+cases pass37.1s.38real-localDB browser groups,8SQL/RLS suites and7race groups pass.
+ProductionPWA12pass13.0s/4explicit actual-artifact rollback skips; no rollback rerun.
+Initial documentation-format and test-hook type errors were corrected before
+passing checks. No failing attempt is presented as a passing run.
+
+Clean application61cc14f, unchanged ordinary productionUI workload: constrained
+sync100 **36.6941s**, improved from previous47.841s but still misses30s. Local-save
+p95110.5ms and cached-openmax133.9ms meet150ms/2s targets. Localhostsync6.0636s /
+ackp9565.8ms. Both profiles retain100receipts/5100notes/cursor100/pending0 and remove
+their own fixtures. Separate profiling counts307event-row gets versus407previous,
+unchanged299deliverygets; profiledsync36.7446s is labeled separately. Its largest
+self-time nodes include idle, pattern validation and IndexedDB callbacks; it does
+not isolate network or prove a capacity ceiling. Raw samples/environment/harness
+hashes and intermediate test-only-dirty flag are explained in performance.md.
+No other test job ran during final ordinary or instrumented measurement intervals.
+Inspected360/1280overview screenshots and reflow checks retain the existing UI.
+No phone/WAN/field measurement claim.
+
+Existing live1507fff HTTP200/revision/intake/claim/offline note/outcome/online reload/
+backup/fresh-profile restore and360/1280reflow pass Chromium/WebKit on2January.
+Mobile/desktop screenshots inspected; Pages-only requests. No deployment or hosted
+team write. PR47 retains unchanged greenCI52785157610 atfcfbb8a; PR45 retains
+unchanged failedCI52103491863 at6b6fcb0. Both are optional dependency updates;
+no necessary reviewed-ready implementation PR exists. No push/retry/alternate
+publication, new PR, merge, package, automation, subagent or paid resource.
+
+Stateblocked_other, notcompleted_day. Earlier automatic approval review rejected
+public source/docs push because trusted authorization to publish the exact branch
+was missing. Owner action remains explicit authorization to publish
+build/member-controls to publicITJayasuriya/repairrelay, then onePR/full-branch
+review/exact-headLinuxCI/normal protected integration before checked hosted
+migrations/actualGoogleOAuth/team verification/deployment. No bypass attempted.
+
+Next independent action: use the new profile to separate remaining repeated full
+workspace field validation/row cloning from required guard work in delivery and
+live reads; reproduce a concrete defect/cost before another small change at the
+same500case/5000note/100dependent-note envelope. Retain malformed storage, frozen
+bytes, rollback, gaps/tombstones, account and dependency tests. Remaining v1 gates:
+30s constrained sync; public integration/current-headLinuxCI/fullbranchreview;
+hosted migrations/actualGoogleOAuth/team journey; actual400%zoom, physicalphones,
+humanAT, missing organiser/volunteer/pilot evidence and stable release/tag. Three
+calendar days remain after today through5January; blocked integration since
+25December is material lost delivery time. Fullv1 remains incomplete and the
+original deadline is at risk. No quota failure or completed delivery day claimed.
+
+Final2January evidence commit `7244ae803daa9b33da013c1dc277078158d003e7`;
+source `3109a901b16444611e2134b4a7887091f7fde79b` and
+`61cc14f3ef2f0b206f2c24e940093684a492fa3d`. Targetthree/actualthree retained;
+30unpublished above recorded origin/main569853b. Exact final7244ae8 check/75unit/
+build pass; application/schema/dependency/browser harness tree is identical to
+fully tested and measured61cc14f. Final checkpoint/status intentionally remain
+modified with this post-commit record. Stateblocked_other, notcompleted_day.
+The own writer lock is released on exit; retain these records in the next unit.
+
+1 January recovery — application `212f8a7` removes a full sender snapshot read
+per receipt and mounts device-work evidence only on first native opening. Draft
+text and live conflict evidence survive collapse/reopen. The New Year exposed
+an existing test requiring 2026; it now verifies the actual receipt-time interval.
+Ponytail/Thermo-Nuclear review 046 resolves those findings without changing the
+canonical validators, account/lease guards, frozen requests or atomic dependency
+acknowledgment. Interface Design/Better Typography retain the existing repair
+bench direction, keyboard behavior and 16px controls. No dependency/schema change.
+
+Check, 71 unit tests, all 138 Chromium/WebKit product cases (44.6s),38 real-localDB
+browser groups, 8 SQL/RLS suites and 7 race groups pass. Production PWA 12 cases pass
+(13.9s), with 4 explicit actual-artifact rollback skips; no rollback rerun in this
+continuation. Expected new regressions failed before fixes. Focus, draft retention,
+latest conflict values, account invalidation, Chromium axe and inspected 360/1280
+screenshots pass. The full suite was rerun after the calendar-year fixture fix.
+
+Clean application `212f8a7`, ordinary production UI: constrained sync100 47.841s
+improves the earlier 56.975s but still misses 30s. Local-save p95 117.4ms and cached
+open max 137.9ms meet their 150ms/2s targets. Localhost sync 8.780s / ack p95 65.1ms.
+A separate instrumented run confirms 407 event-row gets / 299 delivery gets, down
+100/200 respectively. Both runs retain 100 receipts / 5100 notes / cursor100 / pending0
+and remove their own fixtures; all 38 realDB browser groups pass. Raw samples,
+profiler, single-batch/desktop-emulation/unopened-panel limits: performance.md.
+No other test job ran during the final measurements. No phone/WAN/field claim.
+
+Existing live `1507fff` HTTP200/revision/intake/claim/offline note/outcome/online
+reload/backup/fresh-profile restore/reflow pass both engines. Mobile/desktop
+screenshots inspected; only Pages requests. No deployment or hosted team write.
+Today’s target four was retained; earlier four commits are preserved plus this
+continuation’s implementation `212f8a7` and the final evidence commit recorded below.
+No padding, target reroll, automation, subagent, paid resource or new package.
+
+State remains blocked_other, not completed_day. Prior automatic approval review
+rejected the public branch push because trusted authorization to publish exact
+source/docs was missing. No retry or alternate publishing route was attempted.
+Owner action: explicitly authorize publishing build/member-controls to public
+ITJayasuriya/repairrelay; then one PR, full-branch review, exact-head Linux CI and
+normal protected integration before checked hosted migrations/OAuth/deployment.
+
+Next independent action: profile reuse of the validated event row inside atomic
+acknowledgment/canonical feed writes and saved-event subscriptions, retaining
+malformed-storage, crash/gap/tombstone, lost-response/account and ordering tests.
+Remaining v1: constrained 30s finding; public integration/current-head Linux CI;
+hosted migrations/actual Google OAuth/team journey; actual 400% zoom, physical phones,
+human AT, missing organiser/volunteer/pilot validation and stable release/tag.
+Four calendar days remain after today through 5 January. Integration has been
+blocked since 25 December; this lost integration time keeps the deadline at risk.
+Full v1 is incomplete. No quota failure or completed delivery day is claimed.
+
+Recovery evidence commit `62b61e5df6f819c4bb0e550baf62c327aa089fe1`; implementation `212f8a70ee0de9594ba36a884d5e3db78a4820ac`.
+January1 target four retained, actual six meaningful commits across both runs;
+27 unpublished commits above verified remote main569853b. Application, schema,
+dependencies and browser harness match fully tested212f8a7 exactly. Final exact head
+check/71 unit/build pass. Checkpoint/status retain that post-commit evidence;
+these two documentation files intentionally remain modified. Own lock is released
+on exit. State stays blocked_other, not completed_day.
+
+Latest — 1 January 2027: resumed the interrupted receipt/feed optimization on
+build/member-controls after verifying the previous writer PID was absent.
+December31 commits and unfinished files were preserved. January1 target four
+was selected once; actual four commits:4e49682,e132eb9,13dbbc8,1094130. The final
+unit adds repeatable live backup/restore verification and final raw UI evidence.
+
+Delivered: adjacent validated server receipts reuse the contiguous feed writer;
+snapshot/cursor/receipt/outbox acknowledgment and dependency release now commit
+atomically. Gaps still pull unseen notes/tombstones, old receipt retries cannot
+rewind the cache, and final pulls check later work. Closure/deletion live queries
+start on first native opening and remain current afterward. Reviews043–045 resolve
+redundant requests, split commits/notifications and unrequested snapshot reads;
+no structural finding remains in today's changes. Full unpublished-branch release
+review remains required. No dependency/schema changes or hosted mutation.
+
+Final application13dbbc8: check,71unit tests and build pass. Full136Chromium/WebKit
+product cases pass(1.8m), productionPWA12pass(1.0m)/4explicit actual-artifact skips.
+All37real-localDB browser groups pass after final changes; SQL/RLS8suites+7races
+passed earlier with unchanged schema. The expected regressions failed before each
+fix. Native keyboard/reopen, pending guards, lost responses, account fences,
+Chromiumaxe and inspected360/1280checklist screenshots pass. LocalFirefox,
+current-headLinuxCI, hostedGoogleOAuth, physicalphones and humanAT are unverified.
+
+Identical production500case/5000note UI fixture: constrained note acknowledgment
+p95132.7ms now meets150ms; saved event-open max136.3ms meets2s. Constrained sync100
+56.975s still misses30s (original104.457s, intermediate86.627s). Localhost ackp95
+65.1ms/sync12.930s. Both profiles retain100receipts/cursor100/5100notes/no pending
+work and clean up only their own fixtures. No other test job ran during the final
+measurement. Raw reports, exact environment/harness hashes, single-batch limits and
+unopened-review flow are in performance.md. This is desktop emulation, not phones,
+realWAN or fieldWebVitals. The constrained sync target remains an open finding.
+
+Live1507fff HTTP200/revision and synthetic intake/claim/offline note/outcome/online
+reload/backup/fresh-profile restore pass Chromium/WebKit. Mobile/desktop screenshots
+were inspected; no overflow and onlyPagesrequests. scripts/verify-live-demo.mjs
+makes that repeatable. Worker blocking is explicit: this is no cold-offline-shell
+or hosted team/OAuth claim. No deployment occurred.
+
+PR47 exactfcfbb8a retains greenCI52785157610; PR45 exact6b6fcb0 retains failed
+CI52103491863. Open PRs are optional dependency/tooling updates; none necessary and
+reviewed-ready. No publication retry, merge or new PR. The prior automatic approval
+review rejected public source/docs publication for missing trusted authorization.
+Owner action: explicitly authorize publishing build/member-controls to public
+ITJayasuriya/repairrelay; then push the preserved branch/open one PR, complete full
+branch review/exact-headLinuxCI and normal protected integration/hosted rollout.
+No alternate publishing route or protection bypass was attempted.
+
+Next independent action: profile repeated snapshot/outbox validation, live-query/
+hidden device-work rendering and IndexedDB transaction costs at the same envelope;
+fix the measured sync bottleneck without weakening ordering/recovery/account fences.
+Remaining v1 gates: constrained sync target, public integration/current-headCI,
+hosted additive migrations/actualGoogleOAuth/team journey, actual400%zoom,
+physicaldevices/humanAT, missing organiser/volunteer/pilot evidence and stable
+release/tag. Fullv1 is incomplete. Four calendar days remain after today through
+5January; integration has been blocked since25December and the deadline is at risk.
+
+Final record 2026-12-31T20:07:11.482926+00:00: all four commits are local on build/member-controls;
+25totalunpublished above origin/main569853b. Application/schema/dependency tree
+is identical to fully browser/DB-tested13dbbc8. Final exact1094130 check/71unit/
+build pass. Stateblocked_other, not completed_day: remaining
+sync performance and integration/release gates are explicit. Final checkpoint/status
+are intentionally modified after the evidence commit; preserve them. Writer lock
+will be released on exit.
+
+Latest — 31 December recovery: resumed the interrupted desktop accessibility and
+production UI audit on build/member-controls. Today's target remains two;
+1d99b71 is the first meaningful commit. Prior work and uncommitted benchmark
+files were preserved. The stale lock's recorded PID was absent before replacement.
+
+The production UI baseline at exact 1d99b71 verifies 500 cases / 5,000 notes,
+rendered filters/pages, 100 actual note submissions and server integrity in both
+localhost and constrained network/CPU profiles. Cached open max118.6ms passes;
+constrained durable note acknowledgment p95223.3ms and sync100104.457s miss targets.
+These are explicit unresolved performance findings, not a green release gate.
+The opt-in benchmark, raw samples and reproduction/limitations are documented in
+performance.md. Earlier 31December local evidence remains check/71unit/build,
+134Chromium/WebKit cases,35realDBbrowser groups and12productionPWA cases; this
+recovery's fresh checks are recorded below as they finish.
+
+PR47 headfcfbb8a retains green quality52785157610; PR45 head6b6fcb0 retains failed
+quality52103491863. Both are optional dependency changes, neither is a necessary
+reviewed-ready implementation PR. No publication retry, merge, hosted mutation
+or deployment occurred. Existing live revision1507fff still requires today's
+verification. Automatic approval review previously rejected the public source/
+docs push for missing trusted publication authorization. Publishing
+build/member-controls to public ITJayasuriya/repairrelay remains the owner action
+before exact-head LinuxCI/whole-branch review/normal integration/hostedOAuth/deploy.
+
+Five calendar days remain after today through5January. Fullv1 is incomplete and
+the deadline remains at risk after the integration delay since25December.
+Physicalphones/humanAT/actual400%zoom/realWAN/externalpilot and stable release/tag
+remain open. Next: fix measured performance where a small safe change suffices,
+verify existing live demo, then finish the review/evidence commit. No target reroll.
+
 25 November 2026 — Day 1 local demo slice implemented on build/local-alpha.
 Not full M1 or v1. Daily target: four substantive commits; five delivered after a genuine CI portability fix.
 
@@ -1201,3 +1513,612 @@ clean-checkout/release. Fullv1 incomplete; January5 remains at risk. No quota fa
 December24 publication 2026-12-24T06:10:58.379478+00:00: pushed195919a9be8ff8a9db21eb02f97bfe80fe620a74 and3d8bd189a6d1a61b63bdcaff39d05b5099df8b68 to existing PR46. Exact head confirmed; Linux CI51524069237 pending. Target3 actual2 meaningful commits; no padding. Codex/codex-automation labels unavailable. No deployment; production DNS verification failed. Final checkpoint/status intentionally dirty for next run. Next exact-head CI then authorized43/44/46 integration and member UI. Previous automatic review rejected normal PR43 merge for missing trusted exact-merge authorization; no retry or bypass. Fullv1 remains incomplete; January5 at risk.
 
 December 24 recovery: retained target three (two earlier source commits195919a/3d8bd18). Added online event-member roster with owner, exact IDs, roles, version and50-row keyset pages. Changed versions or denied/failed refresh clear stale results; active-account guards and workspace invalidation suppress late cross-account responses. Native disclosure keeps a large roster out of the ticket workflow. Review028 removed duplicate account watching; no structural blocker. Check,51unit/build and76Chromium/WebKit tests passed before final disclosure; affected roster and real localDB browser suite repeated after disclosure. Required Linux CI at prior3d8bd18 is green (51524069237); new head needs its own CI. Production HTTP200/revision1507fff observed; no deployment or hosted mutation. Prior43 normal merge auto-review rejection for missing trusted exact-merge authorization remains; not retried. Member editing,close/export,PWA,device/load/a11y,clean-checkout/release and pilot gates remain; fullv1 incomplete and January5 at risk. Next: push reviewed roster,exact-head CI,resolve merge authorization then integrate43->44->46 with current checks; implement durable member editing controls.
+
+Recovery final 2026-12-24T14:20:36.437241+00:00: third daily commit f9ceb2c48c8e977b52a796ef32178627813c5113 pushed to PR46. Final check/build,51unit,76 browser regressions before disclosure plus2 affected repeats,25real localDB browser groups pass. Current required CI51603303485 in progress. PR description update rejected by automatic approval review because publication of implementation/validation details lacks specific trusted authorization; no retry/workaround. Proposed text saved locally at .git/pr46-description.txt for owner review. Prior43merge blocker remains. No deployment. Checkpoint/status locally modified after commit; preserve for next meaningful work. Own lock released at exit.
+
+December25 in progress: target3 selected once. Added additive IndexedDBv6
+membership request storage, one unresolved edit per account/event, immutable local
+request identity/input, original-version retry and account-generation fencing.
+Recovery exports and sign-out counts include membership requests, even without a
+downloaded event. Four new Chromium/WebKit persistence tests pass (save/ack failure,
+competing edits, changed payload, wrong/stale accounts, late/invalid/rejected receipts,
+zero-version no-op, reopen and recovery). Check initially caught Dexie's variadic
+transaction overload limit; switched recovery to its supported table-array overload.
+51unit/build pass;25 real localDB browser groups pass, including committed membership
+response loss/reload/identical bytes retry. Full local browser suite running.
+Member-edit UI and explicit stale-request review remain next; this is persistence
+infrastructure, not completed member management. Prior43/44/46 heads green;45 red.
+Prior automatic-review merge/publication blockers remain, no retry or bypass.
+
+December25 persistence validation: all80Chromium/WebKit tests and full SQL/RLS/
+workflow/closure/membership+command races pass. No schema/hosted mutation or new
+dependency. Ponytail/Thermo review keeps membership preconditions canonical in
+set_event_member, storage scoped to organiser commands, and network outside the
+IndexedDB transaction. Reused transport schemas/version validation; no generic
+outbox framework, automatic rebasing or claim-authority change. Core module108
+lines; no file crosses1000. No structural blocker. Current final tree includes
+additional rendered logout recovery assertions, running before publication.
+
+December25 reviewed persistence source a130fa8. Final check passes; strengthened
+rendered sign-out/download recovery test passes6/6Chromium/WebKit, including
+membership without cached event and other-account exclusion. Decision029 records
+strict review and remaining member-control contract; no structural finding left
+unresolved. ProductionHTTP200revision1507fff mobile intake/claim/offline note/online
+reload/nooverflow passes. No deployment/hosted changes. Next publish existingPR46,
+inspect exact-head required CI; member edit/stale-request review UI remains next.
+Fullv1 incomplete; January5 at risk. Remaining close/export,PWA,device/load/a11y,
+clean-checkout/release/pilot gates are unchanged. Target3 retained;2 meaningful
+commits planned in this invocation, no padding. Integration/publication approval
+blockers recorded in earlier runs remain without retry/bypass.
+
+December25 final 2026-12-25T01:39:26.142398+00:00: two local meaningful commits a130fa8bcc4bc6975e57625af0afabeb9a256495 and1d6a482f5051a56cf5183df7fe74ac674cab679b (target3). Push to existingPR46 blocked: automatic approval review could not establish trusted remote ownership/exact implementation publication authorization. No retry/workaround; owner approval needed for this exact push. Existing remote headf9ceb2c CI51603303485green; local head1d6a482 has no CI yet. Final implementation check/51unit/build pass,80localbrowser plus6final logout repeats,25realDBgroups andSQL/races pass. Production1507fff verified; no deployment. Member controls/stale-request review remain next. Fullv1 incomplete,January5 at risk. Finalcheckpoint/status intentionally dirty; preserve. Ownlock released.
+
+December26 reconciliation: checkpoint and absent writer lock inspected first;
+acquired own keeper. Random target2 selected once. GitHub confirms PR43 merged
+2eef37b, PR44 merged68d8236 and PR46 merged569853b externally December25; main
+CI51732847661 passed. These supersede the earlier integration blocker. Main's tree
+matches earlier remotef9ceb2c and excludes December25's unpublished persistence.
+Preserved original branch, dirty docs and stash; replayed only those2commits on
+main as2c47a86/cd039ff on build/member-controls. Prior-day work is not counted as
+new daily units. No force push. GitHub verifies authenticated ITJayasuriya owns
+the repository and has push/admin permission. PR45 remains red; other open
+dependency PRs need compatibility review and are not a delivery gate.
+
+December26 implementation: owner can save exact-account add/change/remove intent,
+retry after reload with its original version, and see confirmation after durable
+receipt. Stale/closed requests require deliberate roster review plus fresh online
+check before atomic archival in account-scoped recovery history. No silent
+discard/rebase. Obsolete preconditions prevent old in-flight requests from making
+new mutations. IndexedDBv7 retains v6 pending work. Archive/delete failure rolls
+back retirement; account/late receipts and competing identities remain fenced.
+Retirement returns keyboard focus; review checkbox resets with request identity.
+
+Validation on cd039ff plus member-control tree: check/51unit/build passed;90 full
+Chromium/WebKit regressions passed, then16 final affected tests after upgrade/
+closed-event/delete-rollback additions.26 real local Supabase browser groups
+passed, including rendered committed member-response loss/reload/identical retry,
+stale rejection/recovery and explicit removal. All SQL/RLS/workflow/closure and
+independent-connection races pass. Initial roster selectors matched new guidance;
+fixed to identify the actual owner record and reran. Ponytail/Thermo review030
+resolved focus/checkbox/identity reuse; no structural blocker. Interface Design/
+Better Typography applied to existing bench patterns;360/1280 screenshots and
+Chromium axe inspected. ProductionHTTP200revision1507fff mobile intake/claim/
+offline note/ONLINEreload/nooverflow passed; no deployment or hosted mutation.
+Current Linux Firefox remains a CI gate. No dependency change.
+
+Next: publish reviewed branch and inspect exact-head Linux CI, then normal
+protected integration/deployment verification. Remaining mandatory v1 scope:
+event close checklist and standard-versioned ORDS export; PWA/storage/safe updates;
+device/accessibility/load evidence; clean-checkout/release/rollback verification.
+External organiser/volunteer/pilot evidence remains missing. V1 incomplete;
+January5 at risk. No quota failure or new schedule.
+
+December26 feature commit14fe61fbac24e3b681d07833d8229a8282543bd9 records controls,
+atomic recovery and regression tests. New rendered real-database journey and
+contributor/member recovery guide form the second coherent unit. Source rollback
+must retain v7 IndexedDB declaration; no automatic recovery import is claimed.
+
+December26 final 2026-12-26T07:09:14.184965+00:00: target2 met with new meaningful commits14fe61fbac24e3b681d07833d8229a8282543bd9 andbd851d498d24e4e89d99e0dbc2d92d19481b1ee5. Prior-day persistence is preserved as2c47a86/cd039ff and not counted again. Publication blocked: automatic approval review rejected git push -u origin build/member-controls because trusted transcript lacks explicit authorization for that exact public source/documentation publication. Verified repository ownership did not satisfy it; no retry or alternate route. Owner must explicitly approve that branch publication; then open one main PR and require current-head Linux CI before normal merge/deploy. No new PR/current CI/deployment or hosted mutation. Live remains1507fff and verified. Local check/51unit/build,90full browser plus16final affected tests,26realDBgroups and SQL/races pass. Scoped review030 has no unresolved structural finding. Fullv1 incomplete;close/ORDS,PWA/storage/update safety,device/load/a11y,clean-checkout/release/pilot remain. January5 deadline at risk. Final status/checkpoint remain intentionally dirty; own writer lock released at exit.
+
+December26 recovery: checkpoint/memory and absent writer lock inspected first;
+acquired own atomic lock. Retained daily target2 and preserved earlier2commits
+plus prior-day persistence. OpenPR triage finds only optional dependency work;
+PR45 current3f19951 is unmergeable with failedCI50620752457. No ready necessary
+implementation PR, no dependency merge and no publication retry.
+
+Implemented a versioned ORDS0.3 CSV/manifest summary with explicit outcome mapping,
+Unknown for no outcome, exact electrical-category eligibility, full exclusions,
+privacy preview, formula neutralisation, CSV escaping and separate synthetic/team
+provenance. Team reads confirmed snapshot/cursor and pending/member state atomically;
+no provisional projection, outbox mutation or network requirement. Download checks
+active account generation. Metadata edits invalidate review; errors preserve fields.
+Read docs/export-mapping.md for mapping, limitations and contributor reproduction.
+
+Ponytail/Thermo review031 simplified the discriminated source and resolved CSV/
+privacy/snapshot/focus findings without a new dependency/schema/hosted mutation.
+InterfaceDesign/BetterTypography reuse repair-bench disclosure/tokens/controls;
+360/1280screenshots and Chromiumaxe inspected.56unit and check/build pass on
+reviewed workingtree. All27real localSupabasebrowsergroups pass, including rendered
+offline CSV/manifest against committed database snapshot/cursor without storage
+mutation. Full98ChromiumWebKit regression had97pass and1old ambiguous WebKit
+focus selector; corrected to name the new first disclosure. All12affected demo/export
+ChromiumWebKit reruns pass. Finalcheck/56unit/build pass; productionHTTP200revision
+1507fff mobileintake/claim/offlinenote/ONLINEreload/nooverflow pass; no deployment.
+No localFirefox or current-head LinuxCI claimed. SQL/RLS/races passed in primary
+run, not rerun in this read-only export recovery.
+
+Remaining v1: durable event-close UI/checklist; PWA/offline shell/storage/update
+safety; device,screen-reader/accessibility and load evidence; clean-checkout,
+release/rollback verification and missing external organiser/volunteer pilot.
+ORDS local mapped-summary slice delivered; no public dataset or licence selected.
+January5 remains at risk. No quota loss/new scheduler/hosted mutation/deployment.
+Next finish local validation/commit, then explicit owner authorization for branch
+publication and required current-head LinuxCI before normal merge/deployment.
+
+Recovery export is tested as bd851d4 plus the reviewed working tree. Final source,
+tests and contributor/review documentation are committed together; checkpoint is
+updated after commit with its actual SHA. Publication remains blocked by the
+prior automatic approval review's rejection of branch source/documentation
+publication. Owner must explicitly authorize publishing build/member-controls
+to public ITJayasuriya/repairrelay; then push preserved work, open one main PR,
+require exact-head LinuxCI, review/normal merge and checked deployment. Do not
+retry via another tool. Next independent implementation is event-close UI and
+checklist, followed by PWA/storage/safe updates and the remaining release gates.
+
+Recovery final 2026-12-26T17:12:25.618706+00:00: new coherent commit 76f6063cb85d1f16e9c8199e6aea0f6f915911d9 on build/member-controls. Dailyactual3/retainedtarget2; no padding. Finalcheck/build pass at exact head, matching the reviewed/tested export tree. Full98browser run97passed/1oldambiguousselector then12correctedaffected passes;56unit and27realDBgroups pass. Current-headLinuxCI unavailable while publication remains blocked. Production1507fff HTTP200/mobilejourney verified; no deployment. Checkpoint/status intentionally remain modified with final SHA/evidence; preserve next run. Own lock released on exit.
+
+December27 closure storage: immutable close UUID/cursor/membership versions saved
+before send; additive IndexedDBv8 retains older work. Receipt and full confirmed
+snapshot commit together; lost responses retry the same identity/preconditions.
+One unresolved close blocks new case/member saves for that event transactionally
+across tabs. Pending case/member work, unfinished outcomes, repairer roles and
+stale checklist versions block queueing; server RPC remains canonical authority.
+Returned conflicts retain original requests. Explicit online review can stop a
+request only after changed/closed server state makes its preconditions unusable;
+it records reviewedAt and does not claim to undo any committed closure. Recovery
+and sign-out counts include account-scoped close requests and retained history.
+
+Storage/API validation: check,58unit and build pass on working tree. Expanded22
+closure/outbox/member/lease tests had20pass and2 new-test expected-history-count
+assertions corrected; all4closure cases then pass Chromium/WebKit. Earlier v7
+schema assertions updated to additivev8. No production dependency or SQL change.
+Thermo/Ponytail review032 removes loosely shaped result storage and reuses one
+atomic completion path for receipt/review; no unresolved structural finding in
+this data slice. Native checklist UI and rendered realDB verification are next.
+Publication remains blocked by prior automatic-review rejection; no retry.
+
+December27 checklist/UI verification: native close disclosure for owners and
+coordinators; online refresh precedes a three-part volunteer/outcome/read-only
+checklist. Rechecking even identical versions resets consent. Local save is
+separate from original-byte sending/retry; no optimistic closed state. Unfinished
+outcomes and pending case/member/event-setup work block closing. Confirmed
+closure hides case writes; explicit changed/closed review retains original
+intent and provenance. Repairers get a truthful permission boundary. Keyboard
+focus moves to pending/confirmed closure; account invalidation hides the panel.
+
+Review032 resolved duplicate sibling React keys between export/closure, the
+closures table missing from the canonical conflict-resolution transaction, and
+PostgREST55000 domain rejection being misclassified as transient HTTP500. The
+last issue was found by an actual second coordinator reconnecting after closure;
+narrow mutation-RPC code mapping now pauses rejected work, generic500 stays
+unavailable. No server policies/schema/dependencies changed. Existing notes and
+frozen retry identities remain intact. Closure data modules stay below300lines;
+UI below310, workspace below410. InterfaceDesign/BetterTypography preserve cream
+ticket paper, graphite labels, orange pending strips, native44px actions and16px
+system type.360/1280Chromium/WebKit screenshots inspected, no overflow; Chromium
+axe and keyboard focus pass. No real-device or screen-reader pass claimed.
+
+Final UI source validation on88f5200 plus reviewed working tree: check,59unit,
+build pass; all110Chromium/WebKit tests pass after the transaction-scope fix.
+All30real localSupabasebrowser groups pass, including unfinished/stale closure,
+committed-close response lost/reload/original-byte retry, exactly one event-close
+feed entry, atomic cached snapshot/recovery and a second coordinator’s offline
+note rejected after close while remaining unchanged in manual recovery. Full
+SQL/RLS/workflow/closure/races pass. ProductionHTTP200revision1507fff mobile
+intake/claim/offline note/online reload/nooverflow pass; no deployment or hosted
+mutation. Initial test selector/count/schema assertions were corrected honestly;
+no localFirefox/current-headLinuxCI claimed. Commit UI now; contributor close
+workflow, reproducible DB runner and operating notes form the final daily unit.
+
+December27 UI commit a3aab2d records the verified native checklist and terminal
+error fix, following data commit88f5200. Final coherent unit adds the actual
+local database closure runner, fixture cleanup and contributor/operating guide.
+No further source change after the110/30/59pass. Exact-head check/build follow
+that final documentation/runner commit. Publication still needs explicit owner
+authorization for public build/member-controls toITJayasuriya/repairrelay; the
+prior automatic approval rejection is not retried or bypassed. No necessary
+ready implementation PR is open; optional dependencyPR45head3f19951CIfailed.
+
+Remaining mandatory v1: PWA shell/storage/persistence/update safety; real Android
+and iOS/assistive-technology/accessibility trials and load evidence; clean-checkout,
+release/rollback verification, current-headLinuxCI and checked deployment; external
+organiser/volunteer/pilot validation still missing. The event-close software slice
+is complete locally; fullv1 is not. Unpublished work has blocked integration since
+December25; January5 remains at risk. No quota lost time or extra automation.
+
+December27 final 2026-12-26T20:09:39.135037+00:00: daily target3 retained and met with
+88f52007bdfcbc963f801939482ea7f4d6eabe57,
+a3aab2d5e1cee2c1bf446bd0b30a7462d4e86817,
+6c86ccb4acd5a35e3de96e865e3874a849f05777. Final exact6c86ccb check/59unit/build
+pass; same reviewed source passed full110Chromium/WebKit,30real localDBbrowser
+groups and SQL/RLS/races. Live1507fff HTTP200/mobilejourney passed; unchanged.
+No push/PR/merge/deployment, hosted mutation, dependency change, quota failure,
+new schedule or subagent. Eight substantive local commits are preserved above
+integratedmain569853b; prior5not recounted. Automatic approval review previously
+rejected publishing build/member-controls source/docs to publicITJayasuriya/repairrelay
+for missing exact trusted authorization. Owner must explicitly authorize that
+publication; do not retry or use an alternate route without it. Then push the
+preserved branch, open one mainPR, require exact-headLinuxCI, review and normal
+merge/deployment. Independent next work: PWA/storage/persistence/safe updates,
+then device/a11y/load/clean-checkout/release/rollback gates and missing pilot.
+Fullv1 incomplete; deadline unchanged. Finalcheckpoint/status intentionally dirty
+with post-commit evidence; preserve next run. Own writer lock released at exit.
+
+December27 recovery continues the existing goal/target3 without rerolling. No
+ready necessary implementation PR; optional dependencyPR45 changed to6b6fcb0
+and still fails quality52103491863. Prior publication rejection remains; no retry.
+Native Vite-build static-shell cache, manifest, device storage/protection controls
+and natural waiting-update disclosure implemented. Only explicit build assets
+are cacheable; OAuth/API/query/mutation responses bypass it. New workers never
+skip waiting, claim clients or refresh open forms; all old tabs/windows must close
+for activation. No IndexedDB migration, new package or server authorization change.
+Production-build browser acceptance and strict review are next; not yet passed.
+
+Recovery verification: full110Chromium/WebKit product suite passes(28.2s),
+check/59unit/build pass. Expanded productionPWA10pass(9.2s) after correcting a
+WebKit storage-wrapper fixture:9initialpass/1fixturefailure, product unchanged.
+Initial localhost sandbox denial was retried with authorized local execution.
+Mobile360/desktop1280Chromium/WebKit screenshots inspected, no overflow; Chromium
+axe passes. Review033 resolves cache identity/template/publicassets, reload
+precache semantics, initial rejected-worker status and listener cleanup; no
+structural blocker, no dependency or IndexedDB/server mutation. Final listener
+cleanup needs exact finalPWA rerun; local realDB/liveverification and commit next.
+
+December27 recovery final acceptance before commit: exact reviewed source passes
+check/59unit/build; final productionPWA10Chromium/WebKit pass(8.6s), including
+keyboard disclosure/focus and360/1280waiting-notice screenshots. Full110product
+suite passed(28.2s); all30actual localSupabase browser groups rerun/pass, including
+real concurrent claims, offline reconnect, committed response loss and member/
+closure exact-byte retries. SQL/RLS/races were unchanged and not rerun in recovery;
+primary-run passing evidence remains historical. ProductionHTTP200revision1507fff
+mobile intake/claim/offline note/online reload persistence verified again, no
+overflow; no deployment. Chromiumaxe and both engines’ mobile/desktop screenshots
+inspected. Review033 has no unresolved structural finding. No package/schema/
+hosted mutation, extra automation, subagent or quota failure.
+
+This closes the static shell/device-protection/update slice locally. It does not
+close the whole offline beta: cold offline team reentry still requires online
+identity confirmation, even with the cached shell. A confirmed open team session
+can work offline; reloading team entry cannot yet resume it offline. This is the
+next concrete mandatory recovery gap: implement explicit same-account cached
+workspace entry without treating cached identity/membership as server authority;
+verify account-switch fencing and real localDB offline reload/reconnection.
+Then real-device/a11y/load measurements, clean-checkout/release/rollback evidence,
+current-head Linux CI/deployment and missing external pilot remain. The deadline
+is unchanged. Publication has blocked integration since December25. Preserve
+all unpublished work and obtain explicit owner authorization for public branch
+publication; do not retry the rejected push through another route.
+
+Recovery completed locally at 2026-12-27T13:55:14.050928+00:00: commit
+9b813e60154e82fb75325b26b3add459f0be8a00. Exact-head check,59unit and build pass;
+reviewed identical product source passed110Chromium/WebKit,10productionPWA and
+30real localDB browser groups. Primary3commits plus1recovery commit equals4
+against retained target3; no reroll/padding. Nine total preserved unpublished
+commits above main569853b. The commit includes operating/rollback guide and
+strict review033. Current-head LinuxCI is unavailable; no push/PR/merge/deployment
+or hosted mutation. Prior automatic approval review’s public-publication rejection
+remains the sole integration blocker; owner must explicitly authorize publishing
+build/member-controls to publicITJayasuriya/repairrelay. Do not retry via another
+route. Next independent work is cold offline team workspace reentry; fullv1 and
+external validation remain incomplete. Finalcheckpoint/status intentionally stay
+modified with post-commit evidence for the next meaningful commit. Own writer
+lock is released on exit.
+
+28 December primary: acquired own atomic writer lock after absent-lock/checkpoint
+and actual history reconciliation. Prior9localcommits and dirty final evidence
+preserved. Local random target5 selected once. OpenPRs are optional dependency
+updates;45head6b6fcb0 quality52103491863 remains failed, no necessary ready merge.
+No publication retry after prior automatic approval rejection.
+
+Reviewed cold offline entry reuses the existing active-account generation and
+atomic workspace reader; no new migration/store/dependency. Explicit local
+reopen does not authenticate or construct a transport. SDK expected UUID must
+match the existing device fence; malformed/denied/changing storage fails closed.
+Signout requires online identity confirmation before device reopening; pending
+records are retained. Initial missing/expired credentials allow explicit local
+recovery only on the volunteer's unlocked device. Same-account refresh no longer
+invalidates in-flight verification or unmounts forms. The account-level IndexedDB
+observer hides all account/recovery views when another tab changes the fence.
+
+Review034 resolves SDK-refresh blocking, duplicate initial-event races, stale
+account view exposure, fake fresh timestamps, WebKit worker fixture interception
+and tests reloading before durable save acknowledgment. Local check/build,63unit,
+112Chromium/WebKitproduct(1.4m) and12productionPWA(13.6s) pass on reviewed source.
+Production tests cover expired SDK credentials, repeated offline reloads with
+pending intake/dependent notes, keyboard entry, differing SDK account, Chromium
+axe/nooverflow and360/1280screenshots. Initial failures and fixture corrections
+were resolved before those passes. No localFirefox/LinuxCI/device/AT pass claimed.
+
+Next coherent unit: actual localSupabase production-shell reload/reconnect,
+committed lost response, permissions revoked while offline, offline signout and
+accountB isolation. Initial harness inherited NODE_ENV=development from Vite's
+existing dev server, so it truthfully failed static-readiness acceptance; isolated
+production build subprocess fixes that harness problem. Full realDB run in
+progress; no passing new database result claimed yet. Then contributor guidance,
+load/accessibility/cleancheckout/release/rollback and missing pilot gates remain.
+
+December28 acceptance before first source commit: final check/64unit/build pass.
+All32real localSupabasebrowser groups pass after fixing the actual offline
+signout feedback: SDK local credential removal is verified even when remote
+revocation fails; the UI reports remote revocation unconfirmed. Recovery/SDK
+storage failures still fail visibly. Five new cases and six notes survive three
+cold offline reloads with expired credentials, refresh through realAuth and
+sync exactly once after a committed lost response (12requests/11commands). Exact
+first two envelopes match. Revoked coordinator late intake is rejected and
+retained; offline signout blocks cold reopening, and actual accountB sees noAwork.
+Full112product tests passed earlier; final12affected entry/cache tests pass(7.3s).
+Chromiumaxe and360/1280realDBproduction screenshots inspected,nooverflow. Saved
+events now precede online discovery/setup to reduce phone scrolling. FinalPWA
+rerun covers this order and signout source. No hosted changes or publication.
+
+Final productionPWA12Chromium/WebKit pass(13.1s) after layout/signout source; review034 has no unresolved structural blocker. Commit the complete offline-entry unit now.
+
+December28 first commit11fb4542349878a7dcd456bbc0b9982d9e6f7f71 records the
+reviewed source, unit/cache/productionPWA regressions and checkpoint. FinalPWA12
+pass(13.1s); Chromium/WebKit360/1280cold-entry screenshots inspected. Second unit
+adds the real production/localDB regression harness, isolated production build,
+random fixture cleanup, whole-account cross-tab invalidation assertion and
+volunteer/contributor guide. Updated README/architecture correct stale statements
+that team sync/PWA/closure/export were absent; they remain local and unpublished.
+No source change after tested firstcommit; check/build follow the integration
+commit. Daily target5 retained, actual1sofar; no padding. Next independent work is
+release evidence, especially the unmeasured500case/5000note operating envelope.
+
+December28 secondcommit dce5d7dbbd7e6eed5049d5842294dc19f40c612d records realDB
+production recovery acceptance and contributor operation. Optional measured run
+passes all32actualDBbrowser groups plus the500case/5000note envelope:5cached
+reads max20.3ms,100local saves p9515ms,100foreground commands9575.1ms,tenactual
+localAuthactors/100concurrentRPCs275.5ms. Integrity asserts cursor200/200receipts/
+5200notes; raw environment/revision/samples committed separately. API-only lab,
+not React/phone/WAN/fieldWebVitals evidence. npm audit reports zero advisories.
+No dependency/schema/hosted changes. The audit identifies missing mandatory team
+assignment/status filters and unbounded confirmed-ticket rendering. Next fix
+that queue presentation before UI-scale verification. Daily target5,actual2sofar.
+
+December28 thirdcommit465a9e3 records the reproducible event-envelope runner/raw
+lab evidence. Fourthunit closes a mandatory queue gap: confirmed assignment/status
+filters and10ticket pages, extracted without changing permissions or optimistic
+fields. Pending reassignment keeps the old confirmed owner in matching filters;
+saved notes survive views. Native confirmation prevents silently dropping text
+still in ticket forms when changing filters/pages. No new draft store/callback
+chain. Shared status labels avoid divergence; TeamWorkspace shrinks410->368lines.
+
+Review035 finds no unresolved structural blocker. Source check/64unit/build pass;
+112legacy browser cases pass and2new500case/5000note cases pass(2.9s) after fixing
+fixture CJS imports and primary-key-order assumptions. All32realDBbrowser groups
+pass again, including actual production cold-entry/revocation/signout. New region
+renders10tickets/<1200DOMnodes; keyboard/Chromiumaxe/16px native controls and
+360/1280screenshots inspected with nooverflow. This is a DOM bound, not measured
+UI latency. Next coherent release unit is clean checkout and the weekly audit;
+no source publication/deployment or hosted mutation has occurred.
+
+December28 fourthcommit893028a04747e35e5d7b51755bbb6d1ba2b78c54 closes confirmed
+queue filtering/paging. A detached clean checkout at that exact revision installed
+fresh dependencies without copied.env or reusednode_modules. npmci342packages/7s/
+zeroaudit,check64unit/build pass; full114productChromium/WebKit(41.9s),12production
+PWA(25.3s),SQL/RLS/6racegroups andall32actualDBbrowser groups pass. Checkout stayed
+clean before/after and was removed safely; original work remained intact. Existing
+host browser binaries and disposable DB were reused; this is not new-machine
+Docker or fresh migration verification. No hosted database or credential file used.
+
+Weeklyreview2026-12-28 covers structure/authority/CI/source boundaries and remaining
+release scope. No structural blocker found in today's changes; larger unpublished
+branch still needs full exact-head review/CI before normal integration. Native
+queue guards eliminate callback/draft-store proliferation; largest source514CSS,
+workspace368,tickets171; test runner971 must keep new journeys in separatemodules.
+DesktopAPI measurements do not establish phone/UI/WAN performance. Dedicated
+accessibility report discloses unrunhumanAT/realdevices/zoom/forcedcolors/reducedmotion.
+
+Remaining software gaps are explicit rather than silently dropped: reliable
+persisted last-confirmation metadata through cold reload; unsupported-command
+negotiation/update UX; authorised event deletion/retention. Current schema1
+rejection/recovery, archive tombstones and event closure are not all of those
+contracts. Hosted additive migration/config/actualGoogleOAuth/teamdeployment,
+current-headLinuxCI, freshDBsetup, actualcompatibleartifactrollback, phones/AT,
+constrained-network/UItiming and missingorganiser/volunteer/pilot evidence remain.
+Eightdaysremain through5January; fullv1 is not ready, no tag/release claimed.
+
+Finalread-onlytriage: main569853b unchanged, PR45head6b6fcb0 quality52103491863
+failed; otheropenPRsoptionaldependencies,none necessaryready. ProductionHTTP200
+revision1507fff mobileintake/claim/offlinenote/ONLINEreloadpersist/nooverflow
+passed with onlyPagesrequests; screenshot inspected,no deployment. Publication
+has blocked integration since25December. Priorautomaticapprovalreview rejected
+public build/member-controls source/docs push for lacking exacttrustedauthorization.
+No retry/alternatetool/bypass this run. Owner must explicitlyauthorise publishing
+that branch toITJayasuriya/repairrelay; then push14preservedcommits/openonePR,
+requireexactheadLinuxCI/fullreview/normalmerge and checked deployment. Independent
+nextwork remains the concrete software/release gates above. Noquota failure,
+newautomation,subagent,paidresource,dependency/schema/hostedmutation. Final audit
+commit will complete5actualmeaningfulcommits againsttarget5; not completed_day
+because integration remains blocked. Finalpostcommitcheckpoint/status intentionally
+stay modified for continuity; ownwriterlock is released on exit.
+
+December28 final 2026-12-28T15:17:47.434487+00:00: fifthcommitffe4f2a48f530e47edbb3a8dca0af43fa485a873 records clean-checkout and weeklyreleaseaudit. Exactfinalhead check/64unit/build pass; source/scripts/config/lockfile tree matches fullybrowser/SQL/DB-tested893028a. Actual5/target5,14total unpublishedabove569853b, prior9notrecounted. Checkpointblocked_other for priorpublicationapprovalrejection; no push/PR/merge/deploy/currentLinuxCI/hostedmutation. Lastlive1507fff verified. Finalcheckpoint/status intentionallydirty; next concrete software/release gates remain in weeklyaudit. Ownlock released after saving memory.
+
+29 December primary: checkpoint/absent lock checked before other work; own writer
+lock acquired. Target3 selected once. Prior14unpublished commits and dirty final
+records preserved. PR45 remains head6b6fcb0 with failed quality52103491863; other
+open PRs are optional dependency upgrades, none necessary/ready. CLI GitHub network
+failed; connected GitHub read succeeded. No publication retry after earlier denial.
+
+First unit: persisted membership-check and queue-received device-clock timestamps
+in the same event row as the snapshot/cursor, with explicit unknown legacy times.
+No new schema migration or dependency. Local/failed writes cannot advance them.
+Workspace/recovery and ticket handoff strip use that durable evidence. Strict
+review036 removes ephemeral React freshness state and keeps existing ownership
+boundaries. Initial test-only database-reopen and handoff selectors were corrected;
+see final verification below before treating this unit as accepted.
+
+Timestamp acceptance: check/64unit/build pass; final affected storage+entry14cases
+and corrected queue2cases pass Chromium/WebKit, productionPWA12pass(13.6s).
+Cold offline production reload retains exact original time attributes and2pending
+changes; older row has unknown times; abort/malformed page/local saves do not
+advance metadata. Chromiumaxe, keyboard and360/1280screenshots inspected. Initial
+localhost sandbox denial resolved; one approval timeout retried once successfully.
+No currentLinuxCI/localFirefox/physical-device pass or deployment claimed.
+Next: authenticated version negotiation and exportable update/recovery errors.
+
+First source commit b4a7092 persists confirmation times. Second unit implements
+authenticated command/snapshot capability negotiation before event requests,
+explicit update/recovery guidance, no overwrites of future snapshots and exact
+manual export of unsupported records/frozen requests. Review037 fixes a real
+nested-Dexie-transaction recovery abort by checking the version before the nested
+read. No dependency or hosted mutation. Local roster body matched its committed
+migration exactly; repaired its missing local history entry, then applied only
+new protocol migration to127.0.0.1:54322. SQL/RLS+6races pass. Full116product suite
+passed before the final recovery correction; the corrected2protocol cases pass
+Chromium/WebKit(5.6s), including actual future-record download and Chromiumaxe.
+PWA12pass(17.3s). RealDB browser run was interrupted by source HMR during editing;
+that result is a failed test run, not accepted evidence. Freeze source and rerun.
+Next: final realDB regressions and commit, then fresh disposable migration setup
+and an actual previous/current production-artifact rollback rehearsal.
+
+Protocol acceptance on final frozen application source: check/69unit/build pass;
+all32real localSupabasebrowser groups pass after rerun, including committed lost
+responses, actual reconnect/concurrent claims, token refresh/account switch,
+revocation and production cold offline reload11writes. SQL/RLS+6race groups pass.
+Full116product Chromium/WebKit pass(34.5s); additional2finalprotocol cases pass
+(5.6s); PWA12pass(17.3s). No LinuxCI/localFirefox/hostedOAuth/device pass claimed.
+The capability RPC is additive; no receipts, commands or hosted data changed.
+
+December29 release-rehearsal acceptance: separate fresh Supabase stack applied all7
+committed migrations into an empty repair database and passed all7SQL/RLS suites;
+its own containers/volumes/temp directory were removed before evidence was saved.
+No existing/hosted database was reset. Actual reviewed b4a7092 and applicationa9006a2
+builds upgraded and rolled back naturally in Chromium/WebKit:2pass(12.2s), exact
+frozen create bytes, note dependency chain and confirmation times retained; new
+offline note after rollback succeeds. Chromiumaxe/keyboard/nooverflow3601280 and
+both screenshots inspected. Raw non-sensitive evidence and commands are in
+release-verification.md. Initial fixture/controller/unmounted workspace/WebKit
+interception assumptions were corrected before this final pass (review038).
+
+Final frozen tree: check/69unit/build pass; complete118Chromium/WebKit product
+cases pass(1.1m). Normal productionPWA12pass(42.9s),2explicit actual-rollback skips
+without a previous ref; those2passed separately above with the reviewed ref.
+All32realDB browsergroups andSQL/RLS+6races passed on unchanged applicationa9006a2.
+These are local tests. No current-headLinuxCI/localFirefox/physical-phone/humanAT
+or hostedOAuth success is claimed. Existing productionHTTP200revision1507fff
+mobileintake/claim/offlinenote/online reload persisted; only Pages requested.
+No deployment or public publication was attempted.
+
+Day35 pace: seven calendar days remain after today through5January. The local
+mandatory gaps in durable freshness, explicit protocol recovery, fresh database
+setup and compatible PWA-bearing rollback have evidence now. Fullv1 is incomplete.
+Next software scope is owner-authorised event deletion/retention with per-device
+pending-work checks and explicit other-device copy limits. Hosted migration/Google
+OAuth/team journey, exact-headLinuxCI, full unpublished-branch review/normal merge,
+physical devices/AT/constrained-network UI measurements and missing external pilot
+remain release gates. Publication has blocked integration since25December; this is
+material lost integration time, not a quota failure or a completed delivery day.
+The January5deadline remains at risk; no v1 tag or completion promise is made.
+
+Before public integration, the owner must explicitly authorize publication of
+build/member-controls to publicITJayasuriya/repairrelay. Earlier automatic approval
+review rejected that action for missing trusted public-publication authorization.
+No alternate-route retry was made. Preserve all local work; then push the existing
+branch, open one mainPR, perform whole-branch review and require its exact-head
+normal LinuxCI before merge and checked hosted migration/deployment. Final PR
+triage is unchanged: optional dependency updates only, PR45stillfailed, none ready
+and necessary. No new automation, subagent, package, paid service or hosted write.
+
+December29 final at 2026-12-29T15:48:48.739931+00:00: source commits
+b4a70929f6e85ff8d45fcf4e738f90fa43a2b9aa,
+a9006a290524574bbf0f074224cd98bbdeef57fe,
+ecb041f0136510d64722ddadab4acf23d5c6c91b. Exact finalecb041f check/69unit/build pass.
+Browser/realDB tests used the identical application source; release-harness tests
+passed before the final documentation/evidence commit. Three meaningful commits
+match target3;17totalunpublished above origin/main569853b. Final checkpoint/status
+remain intentionally modified with this post-commit evidence. Preserve them.
+Stateblocked_other, not completed_day: public integration and mandatory v1 gates
+remain. Own writer lock is released after saving automation memory on exit.
+
+30 December — owner-only event retention in progress. Checkpoint and absent writer
+lock were checked first; daily target two selected once. All 17 prior local
+commits and final records are preserved on build/member-controls. Open PR47 is a
+new minimatch/tooling patch with green CI52785157610, but its three package changes
+and reported prepare-script change still require package-content review; it was
+not merged. PR45 remains a separate optional upgrade bundle. No publication retry.
+
+The new local migration deletes only a closed event at the owner's exact reviewed
+cursor/member version. All live content and old receipt payloads are removed in
+one transaction. A private content-free tombstone supports exact hashed retry,
+owner-only absence confirmation and prevents create retries resurrecting the ID.
+SQL tests verify permission/isolation/preconditions/content removal/rollback;
+concurrent deletion/create retries pass. Only disposable local Supabase was used.
+
+IndexedDBv9 adds immutable deletion requests and minimal receipts. Reservation
+checks case/member/setup/closure work transactionally. Removal clears only the
+current account/event and invalidates the account's device session in the same
+transaction; old tabs/responses cannot restore the removed copy. Other events,
+accounts and devices are retained. Lost responses/save/ack failures and late
+account switches are covered; affected storage26Chromium/WebKit cases passed.
+The native rendered checklist6cases passed with Chromiumaxe and360/1280screenshots
+inspected. Its offline fixture originally fulfilled mocked requests despite the
+browser offline flag; explicit network abort corrected the test. Full realDB run
+passed the new deletion journeys but failed an old exact account-error-copy
+expectation; the ordinary copy has been restored before the required rerun.
+Next: freeze source, complete full suites and realDB rerun, then actualv8/v9 artifact
+rollback and fresh migration evidence. No current-headLinuxCI or deployment yet.
+
+30 December frozen source acceptance: npm run check,71unit tests and production
+build passed. Full128Chromium/WebKit product cases passed(1.3m); all35real local
+Supabase browser groups passed after restoring the existing account-error copy.
+SQL/RLS8suites and7racegroups passed, including purge rollback and concurrent
+create/delete retries. Source stayed frozen during these final browser runs.
+No LinuxCI/localFirefox/hostedOAuth/device pass is implied. Strict review039 has
+no unresolved structural blocker in today's feature. The next commit will add
+actualv8/v9 rollback/fresh migration evidence and the retention operating guide.
+
+30December release-rehearsal acceptance: actualecb041f(v8) andd4841eb(v9) artifacts
+pass all4Chromium/WebKit cases(19.7s). Frozen case/note work remains usable offline
+through rollback; a newerv9deletion request survives the oldv8app byte-identically
+and is recovered/sent under the current app. The older UI cannot display/export
+that new feature; this limit is documented. The initial WebKit test failed because
+its service-worker API request bypassed a context mock; a localhost fixture and
+successful-download assertion fixed the test, then all4cases passed. Review040
+finds no structural blocker. No production source changed afterd4841eb.
+
+Fresh uniquely named local stack applied all8migrations to an empty repair DB and
+passed8SQL/RLS suites; its containers/volumes/temp files were removed, original
+stack preserved. Non-sensitive evidence and the owner/volunteer retention guide
+are committed with this second unit. LiveHTTP200revision1507fff mobileintake/claim/
+offlinenote/online reload persistence and nooverflow verified; onlyPages requests,
+screenshot inspected. No deployment. PR47stillfcfbb8a greenCI52785157610 but package
+content/prepare changes remain unreviewed; PR45head6b6fcb0 is the prior failed
+optional dependency bundle. No necessary reviewed merge is waiting.
+
+Day36pace: six calendar days remain after today through5January. Publication has
+blocked integration since25December; this is material integration time lost, not
+a quota failure or a completed delivery day. All local software gates described
+here do not replace current-headLinuxCI, fullunpublishedbranchreview, hosted
+additive migration/actualGoogleOAuth/team journey, device/humanAT/constrainedWAN
+UI evidence and missingorganiser/volunteer/pilot validation. No stablev1tag or
+completion promise is made. Owner action remains explicit authorization to publish
+build/member-controls to publicITJayasuriya/repairrelay; automatic approval review
+previously rejected that exact public push for missing trusted authorization.
+No retry/alternate route was used. No new automation/subagent/paid service/package
+or hosted mutation. Finalcheckpoint/status remain dirty after the evidence commit.
+
+30December final release verification: standard productionPWA12cases passed(14.6s),
+with4explicit actual-artifact skips when no previous ref is supplied; those4
+passed separately with the reviewed ref(19.7s). Finalcheck/71unit/build passed.
+Final360/1280ready-checklist screenshots were recaptured/inspected in both engines
+after spacing changes; keyboard/native validation/offline error andChromiumaxe
+pass. Application/migration source remains exactlyd4841eb; the second commit adds
+its actual compatibility harness/evidence and contributor/retention documentation.
+No structural findings remain in039/040; fullunpublishedbranchreview stillrequired.
+
+Final record 2026-12-30T16:56:56.411688+00:00: actual commits d4841ebe168471eb81d789d5f3979ace15e7f7ad
+and 8df39fcf5c3f796aca6e12ff81c5280f64c79dac. Exact final check/71unit/build pass;
+application/schema equality with the fully browser/DB-tested feature revision
+verified. Target two, actual two. State blocked_other, not completed_day, because
+public integration and required v1 gates remain. Final checkpoint/status only are
+intentionally modified after the evidence commit. Own writer lock is released on
+exit; no quota failure or completed delivery day is fabricated.
+
+31 December — daily target two selected once;19prior unpublished commits preserved.
+Implemented three reproduced accessibility corrections: focusable team skip
+anchor, stable ticket-heading focus after successful demo claim/close, and16px
+filter text through deletion of a compact label override. New keyboard/reflow/
+preference tests plus full134Chromium/WebKit product cases pass(55.5s); check,
+71unit tests and build pass. First regression run failed all three intended
+assertions before fixes. A macOS WebKit traversal assumption was corrected to
+Option-Shift-Tab, then passed. Review041 has no unresolved structural blocker.
+Both-engine320/640/1280team pending/error screenshots, doubled1280root-text and
+Chromium forced-colour selection were inspected; no overflow. Native Safari200%
+confirmed/300%intake+claim reflow checked on preceding8df39fc, settings restored.
+Actual400%/phones/humanAT/pilot remain unverified. No hosted mutation/deployment.
+Next coherent unit: production500case/5000note UI acknowledgment/restore and
+100-command manual sync measurements using real local Auth/Postgres, with explicit
+CDP network/CPU profiles and raw samples. Existing publication blocker retained;
+no push retry, LinuxCI, merge or v1 completion is claimed.

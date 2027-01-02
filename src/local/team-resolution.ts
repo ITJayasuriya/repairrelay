@@ -36,6 +36,8 @@ export async function resolveTeamConflict(
         teamCache.commands,
         teamCache.deliveries,
         teamCache.leases,
+        teamCache.closures,
+        teamCache.deletions,
       ],
       async () => {
         await renewTeamSyncLease(session, lease);

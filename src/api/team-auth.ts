@@ -1,5 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
-import { activateTeamAccount } from "../local/team-cache";
+import { z } from "zod";
+import {
+  activateTeamAccount,
+  readActiveTeamAccount,
+  retainTeamAccount,
+} from "../local/team-cache";
 import {
   createTeamTransport,
   teamConnectionUrl,
@@ -39,12 +44,16 @@ export function createTeamAuth(config: {
   const { data } = auth.onAuthStateChange((_event, session) => {
     // No SDK calls or async callback under the Auth lock. Clear authority on
     // identity changes, never records; another connect must verify the new user.
-    revision++;
     const next = session?.user.id ?? null;
+    const initial = account === undefined && _event !== "SIGNED_OUT";
     if (next !== account) {
+      revision++;
       account = next;
       transition = transition.then(async () => {
-        await activateTeamAccount(null);
+        if (next) await retainTeamAccount(next);
+        // An initially absent/expired credential still permits explicit device
+        // recovery. Real signout invalidates the fence before any SDK revocation.
+        else if (!initial) await activateTeamAccount(null);
       });
       // Keep storage failures observable to connect without an unhandled rejection.
       void transition.catch(() => {});
@@ -115,6 +124,33 @@ export function createTeamAuth(config: {
       if (!session) throw new TeamRequestError("authentication");
       return { session, transport };
     },
+    async openSavedWork() {
+      if (disposed) throw new TeamRequestError("authentication");
+      // Read only the SDK's cached expected ID: getSession can wait for remote
+      // token refresh, making local recovery inaccessible during an outage.
+      // This is not authentication and can never construct a transport.
+      const cachedId = () => {
+        const raw = localStorage.getItem(`repairrelay-auth:${url.host}`);
+        return raw === null
+          ? null
+          : z
+              .object({ user: z.object({ id: z.uuid() }) })
+              .parse(JSON.parse(raw)).user.id;
+      };
+      const expected = cachedId();
+      const captured = revision;
+      await transition;
+      requireCurrent(captured);
+      const session = await readActiveTeamAccount();
+      requireCurrent(captured);
+      if (
+        !session ||
+        cachedId() !== expected ||
+        (expected && expected !== session.accountId)
+      )
+        throw new TeamRequestError("authentication");
+      return session;
+    },
     async signOut() {
       // UI must first offer sync/export/cancel for pending work. Logout itself
       // invalidates stale senders before attempting remote session revocation.
@@ -124,7 +160,14 @@ export function createTeamAuth(config: {
       });
       await transition;
       const { error } = await auth.signOut({ scope: "local" });
-      if (error) throw new TeamRequestError("authentication");
+      if (error) {
+        // SDK local signout clears credentials before remote revocation. Verify
+        // removal rather than reporting a network failure as a failed signout.
+        const current = await auth.getSession();
+        if (current.error || current.data.session)
+          throw new TeamRequestError("authentication");
+      }
+      return { revocationPending: Boolean(error) };
     },
     dispose() {
       disposed = true;

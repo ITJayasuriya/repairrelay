@@ -1,6 +1,16 @@
 import { z } from "zod";
+import {
+  deleteEventSchema,
+  parseEventDeleteReceipt,
+  type TeamEventDeleteTransport,
+} from "./team-event-delete";
 import type { TeamTransport } from "../sync/team-sync";
 import { teamEventSchema } from "./team-contract";
+import {
+  closeEventSchema,
+  parseEventCloseReceipt,
+  type TeamEventCloseTransport,
+} from "./team-event-close";
 import {
   createEventSchema,
   parseEventList,
@@ -14,14 +24,9 @@ import {
   type TeamMemberTransport,
 } from "./team-members";
 
-export class TeamRequestError extends Error {
-  constructor(
-    public readonly reason:
-      "authentication" | "permission" | "unavailable" | "rejected",
-  ) {
-    super(`Team request: ${reason}. Pending work is retained.`);
-  }
-}
+import { TeamRequestError } from "./team-error";
+import { requireTeamProtocol } from "./team-protocol";
+export { TeamRequestError } from "./team-error";
 
 // A pass captures one token. Never read a mutable SDK session while dispatching.
 // Verify identity with Auth, rather than trusting a decoded JWT or cached user.
@@ -50,18 +55,32 @@ export async function createTeamTransport(
         redirect: "error",
       });
       if (!response.ok) {
-        // PostgREST reports PostgreSQL serialization conflicts as HTTP 500.
         if (
-          path === "/rest/v1/rpc/set_event_member" &&
-          response.status === 500
-        ) {
-          const failure = z.object({ code: z.literal("40001") }).safeParse(
+          response.status === 404 &&
+          path === "/rest/v1/rpc/read_repair_protocol"
+        )
+          throw new TeamRequestError("update_required");
+        // PostgREST also exposes terminal domain/serialization rejections as 500.
+        if (response.status === 500) {
+          const failure = z.object({ code: z.string() }).safeParse(
             await response
               .clone()
               .json()
               .catch(() => null),
           );
-          if (failure.success) throw new TeamRequestError("rejected");
+          if (
+            failure.success &&
+            ((path === "/rest/v1/rpc/set_event_member" &&
+              failure.data.code === "40001") ||
+              ([
+                "/rest/v1/rpc/apply_repair_command",
+                "/rest/v1/rpc/close_repair_event",
+                "/rest/v1/rpc/delete_repair_event",
+                "/rest/v1/rpc/set_event_member",
+              ].includes(path) &&
+                failure.data.code === "55000"))
+          )
+            throw new TeamRequestError("rejected");
         }
         throw new TeamRequestError(
           response.status === 401 ||
@@ -83,12 +102,39 @@ export async function createTeamTransport(
   };
   const user = z.object({ id: z.uuid() }).parse(await request("/auth/v1/user"));
   if (user.id !== accountId) throw new TeamRequestError("authentication");
+  requireTeamProtocol(await request("/rest/v1/rpc/read_repair_protocol", {}));
   const transport: TeamTransport &
     TeamEventTransport &
     TeamMemberTransport & {
       bootstrap: (eventId: string) => Promise<unknown>;
-    } = {
+    } & TeamEventCloseTransport &
+    TeamEventDeleteTransport = {
     accountId: user.id,
+    deleteEvent: async (input) => {
+      const value = deleteEventSchema.parse(input);
+      return parseEventDeleteReceipt(
+        await request("/rest/v1/rpc/delete_repair_event", {
+          p_event_id: value.eventId,
+          p_command_id: value.commandId,
+          p_expected_change_seq: value.expectedChangeSeq,
+          p_expected_membership_version: value.expectedMembershipVersion,
+        }),
+        value,
+        user.id,
+      );
+    },
+    closeEvent: async (input) => {
+      const value = closeEventSchema.parse(input);
+      return parseEventCloseReceipt(
+        await request("/rest/v1/rpc/close_repair_event", {
+          p_event_id: value.eventId,
+          p_command_id: value.commandId,
+          p_expected_change_seq: value.expectedChangeSeq,
+          p_expected_membership_version: value.expectedMembershipVersion,
+        }),
+        value,
+      );
+    },
     listEvents: async (after) => {
       const cursor =
         after === undefined ? undefined : z.uuid().parse(after).toLowerCase();
