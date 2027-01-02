@@ -135,7 +135,39 @@ test("frozen team deliveries guard accounts, roll back acknowledgment and releas
       );
       const rolledBack = await readTeamWorkspace(session, eventId);
       const retry = await prepareTeamDelivery(session, eventId);
-      await Promise.all([
+      let freezeFailed = false;
+      const failNextFreeze = (
+        _key: unknown,
+        row: import("../src/local/team-delivery").TeamDelivery,
+      ) => {
+        if (row.commandId === rolledBack.pending[1]!.commandId) {
+          freezeFailed = true;
+          throw new DOMException(
+            "Injected next-request disk failure",
+            "QuotaExceededError",
+          );
+        }
+      };
+      teamCache.deliveries.hook("creating", failNextFreeze);
+      try {
+        await reject(() =>
+          acknowledgeTeamDelivery(session, envelope!, receipt),
+        );
+      } finally {
+        teamCache.deliveries.hook("creating").unsubscribe(failNextFreeze);
+      }
+      const failedFreezeWorkspace = await readTeamWorkspace(session, eventId);
+      const failedFreezeReceipt = await teamCache.deliveries.get([
+        session.accountId,
+        eventId,
+        envelope!.p_command_id,
+      ]);
+      const failedFreezeNext = await teamCache.deliveries.get([
+        session.accountId,
+        eventId,
+        rolledBack.pending[1]!.commandId,
+      ]);
+      const acknowledgedNext = await Promise.all([
         acknowledgeTeamDelivery(session, envelope!, receipt),
         acknowledgeTeamDelivery(session, envelope!, receipt),
       ]);
@@ -190,6 +222,11 @@ test("frozen team deliveries guard accounts, roll back acknowledgment and releas
         rolledBack,
         retry,
         acknowledged,
+        freezeFailed,
+        failedFreezeWorkspace,
+        failedFreezeReceipt,
+        failedFreezeNext,
+        acknowledgedNext,
         next,
         calls,
         retained,
@@ -197,11 +234,16 @@ test("frozen team deliveries guard accounts, roll back acknowledgment and releas
     },
     { ...fixture, envelope: frozen[0] },
   );
-  expect(result.failures).toEqual([true, true, true, true, true]);
+  expect(result.failures).toEqual([true, true, true, true, true, true]);
   expect(result.rolledBack.snapshot.cursor).toBe(0);
   expect(result.rolledBack.snapshot.cases).toHaveLength(0);
   expect(result.rolledBack.pending).toHaveLength(2);
   expect(result.retry).toEqual(frozen[0]);
+  expect(result.freezeFailed).toBe(true);
+  expect(result.failedFreezeWorkspace).toEqual(result.rolledBack);
+  expect(result.failedFreezeReceipt!.result).toBeUndefined();
+  expect(result.failedFreezeNext).toBeUndefined();
+  expect(result.acknowledgedNext).toEqual([result.next, result.next]);
   expect(result.acknowledged.snapshot.cursor).toBe(1);
   expect(result.acknowledged.snapshot.cases).toHaveLength(1);
   expect(result.acknowledged.pending).toHaveLength(1);

@@ -11,12 +11,13 @@
   ],
   "actual_commit_shas": [
     "3109a901b16444611e2134b4a7887091f7fde79b",
-    "61cc14f3ef2f0b206f2c24e940093684a492fa3d"
+    "61cc14f3ef2f0b206f2c24e940093684a492fa3d",
+    "7244ae803daa9b33da013c1dc277078158d003e7"
   ],
   "branch": "build/member-controls",
   "open_pr": null,
-  "state": "blocked_other",
-  "last_tested_sha": "61cc14f3ef2f0b206f2c24e940093684a492fa3d",
+  "state": "in_progress",
+  "last_tested_sha": "7244ae803daa9b33da013c1dc277078158d003e7",
   "actual_test_results": [
     "Final application61cc14f:check/build/75unit pass;138Chromium/WebKit product cases pass37.1s.",
     "38real-localDB browser groups pass in final ordinary/profile runs;8SQL/RLS+7races pass.",
@@ -24,18 +25,23 @@
     "Expected single-read/repeated-field regressions fail before fixes; immutable output/merged relationships/future versions/new invalid notes/derived overflow and opening full validation covered.",
     "Clean61cc14f ordinaryUI:constrainedsync36.6941s still misses30s;ackp95110.5ms/cachedopenmax133.9ms;localhostsync6.0636s.100receipts/5100notes/cursor100/pending0/cleanup pass.",
     "Separate clean61cc14f profile:307eventgets vs407previous,299deliverygets;sync36.7446s separately labeled. No concurrent test jobs during measurements.",
-    "Live1507fff HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofilerestore/reflow pass both engines; Pages-only; screenshots inspected."
+    "Live1507fff HTTP200/revision/intake/claim/offlinenote/outcome/onlinereload/backup/freshprofilerestore/reflow pass both engines; Pages-only; screenshots inspected.",
+    "Exact final7244ae8 check/75unit/build pass. Application/schema/dependency/browser harness tree identical to fully tested and measured61cc14f.",
+    "Jan2 recovery dirty candidate: check/75unit/build pass,10affected+138fullChromium/WebKit pass51.3s;38real-localDB browser groups pass including one-read-between-sends, gaps/tombstones, lost response, cold offline and conflicts. SQL/races+productionPWA pending.",
+    "Recovery final candidate:8SQL/RLS suites+7race groups pass;productionPWA12pass13.7s/4explicit artifact-rollback skips. No actual-artifact rollback rerun."
   ],
-  "next_action": "After final evidence commit/exact-head checks, next run profile remaining repeated workspace validation/row cloning at unchanged500case/5000note/100dependent-note envelope; preserve all trust/account/ordering/crash/gap/tombstone/frozen-byte tests. Owner must explicitly authorize public build/member-controls source/docs publication, then onePR/fullbranchreview/exact-headLinuxCI/normalprotectedmerge/checked hostedOAuth+deployment. No alternate-route retry.",
+  "next_action": "Commit reviewed tested atomic next-delivery implementation plus preserved progress documents, then immediately measure its clean production UI with unchanged envelope and no concurrent test jobs; separately profile request counts. Public source/docs publication remains blocked; no alternate route.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
-    "docs/performance.md",
-    "docs/evidence/workspace-ui-2027-01-01T20-01-01.335Z.json",
-    "docs/evidence/workspace-ui-2027-01-01T20-03-45.624Z.json"
+    "docs/decisions/049-atomic-next-delivery.md",
+    "src/local/team-delivery.ts",
+    "src/sync/team-sync.ts",
+    "scripts/test-receipt-feed.mjs",
+    "tests/team-delivery.spec.ts"
   ],
   "blocker": "Earlier automatic approval review rejected git push -u origin build/member-controls: exact public source/documentation publication lacks trusted user authorization. No retry or bypass. Current-head Linux CI/normal integration/deployment remain blocked.",
-  "updated_at": "2027-01-01T20:05:02.413917+00:00",
+  "updated_at": "2027-01-02T15:53:46.277109+00:00",
   "previous_day": {
     "local_date": "2027-01-01",
     "state": "blocked_other",
@@ -80,7 +86,7 @@
     "intermediate_report": "docs/evidence/workspace-ui-2027-01-01T19-54-30.411Z.json",
     "profiled_sync100_ms": 36744.6
   },
-  "delivery_notes": "January2 target3 retained; two implementation commits3109a90+61cc14f and final meaningful evidence commit pending.29unpublished above verified origin/main569853b before final evidence. Constrainedsync36.6941s still misses30s. Integration blocked sinceDec25; Jan5 unchanged/at risk,3calendar days aftertoday remain. V1 incomplete:performance/CI/fullbranchreview/hostedOAuth/devices/humanAT/pilot/stablerelease gates. No quota/schema/dependency/hostedmutation/newautomation/subagent/paidservice/deployment.",
+  "delivery_notes": "January2 target3/actual3:3109a90+61cc14f+7244ae8.30unpublished above recorded origin/main569853b. Constrainedsync36.6941s still misses30s; profiled307eventgets vs407previous. Integration blocked sinceDec25; Jan5 unchanged/at risk,3calendar days aftertoday remain. V1 incomplete:performance/CI/fullbranchreview/hostedOAuth/devices/humanAT/pilot/stable release. No quota/schema/dependency/hostedmutation/newautomation/subagent/paidservice/deployment.",
   "ci": {
     "tested_sha": null,
     "result": "Current-head LinuxCI not run; public publication blocked. LocalFirefox remains documented unrun."

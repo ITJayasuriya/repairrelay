@@ -1,5 +1,22 @@
 # Status
 
+2 January recovery in progress — retained targetthree/earlierthree commits and
+both dirty post-run records. Real-localDB regression reproduced two snapshot reads
+between sends, expectedone. Acknowledgment now freezes the next eligible command
+inside the transaction that fully validates the workspace and commits its receipt,
+canonical page, outbox deletion and dependency version. The sender uses the returned
+frozen envelope only after commit and another account/lease guard. No validation,
+schema, network ordering or authorization removed. Check/75unit/10affected local
+Chromium/WebKit cases pass, including injected next-freeze failure rollback and
+concurrent duplicate acknowledgment returning the same request. All138Chromium/WebKit product cases pass51.3s and38real-localDB browser groups
+pass. SQL/RLS8suites+7racegroups and productionPWA12pass13.7s/4explicit actual-artifact
+rollback skips also pass. No rollback rerun; no phone or LinuxFirefox claim.
+The reviewed implementation is ready for a clean production measurement.
+Review049 resolves the redundant reopening without a storage schema or validation
+shortcut; no unresolved structural finding in this increment.
+Initial sender type narrowing error was corrected before greencheck. Prior public
+publication blocker remains; no push, merge or deployment retry authorized here.
+
 2 January — receipt synchronization now reuses its transaction-validated workspace,
 and saved-event listings parse the metadata they display. The canonical reducer
 validates each incoming page and all merged relationships without parsing existing
@@ -58,6 +75,15 @@ humanAT, missing organiser/volunteer/pilot evidence and stable release/tag. Thre
 calendar days remain after today through5January; blocked integration since
 25December is material lost delivery time. Fullv1 remains incomplete and the
 original deadline is at risk. No quota failure or completed delivery day claimed.
+
+Final2January evidence commit `7244ae803daa9b33da013c1dc277078158d003e7`;
+source `3109a901b16444611e2134b4a7887091f7fde79b` and
+`61cc14f3ef2f0b206f2c24e940093684a492fa3d`. Targetthree/actualthree retained;
+30unpublished above recorded origin/main569853b. Exact final7244ae8 check/75unit/
+build pass; application/schema/dependency/browser harness tree is identical to
+fully tested and measured61cc14f. Final checkpoint/status intentionally remain
+modified with this post-commit record. Stateblocked_other, notcompleted_day.
+The own writer lock is released on exit; retain these records in the next unit.
 
 1 January recovery — application `212f8a7` removes a full sender snapshot read
 per receipt and mounts device-work evidence only on first native opening. Draft

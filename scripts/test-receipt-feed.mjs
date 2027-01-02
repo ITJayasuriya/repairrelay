@@ -117,10 +117,14 @@ export async function verifyReceiptFeed(
       ]);
       const recoveredPulls = [...after];
       const readsBeforeCommit = [];
+      const readsBetweenSends = [];
       let receiptReturned = false,
-        snapshotReads = 0;
+        snapshotReads = 0,
+        sinceReceipt = false,
+        transitionReads = 0;
       const countRead = (row) => {
         if (receiptReturned) snapshotReads++;
+        if (sinceReceipt) transitionReads++;
         return row;
       };
       const countCommit = () => {
@@ -137,9 +141,13 @@ export async function verifyReceiptFeed(
         await syncTeamEvent(session, event, {
           ...counted,
           apply: async (envelope) => {
+            if (sinceReceipt) readsBetweenSends.push(transitionReads);
+            sinceReceipt = false;
             const result = await transport.apply(envelope);
             snapshotReads = 0;
             receiptReturned = true;
+            transitionReads = 0;
+            sinceReceipt = true;
             return result;
           },
         });
@@ -149,6 +157,7 @@ export async function verifyReceiptFeed(
       }
       return {
         readsBeforeCommit,
+        readsBetweenSends,
         gap,
         gapPulls,
         after: recoveredPulls,
@@ -196,6 +205,7 @@ export async function verifyReceiptFeed(
   assert.equal(result.resultSeq, 6);
   assert.equal(result.readsBeforeCommit.length, 2);
   assert.ok(result.readsBeforeCommit.every((reads) => reads === 1));
+  assert.deepEqual(result.readsBetweenSends, [1]);
   console.log(
     "PASS: adjacent receipts reuse the one transaction-validated workspace for canonical cache and outbox acknowledgment",
   );

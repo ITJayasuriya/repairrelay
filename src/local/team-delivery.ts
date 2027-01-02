@@ -10,6 +10,7 @@ import {
   pendingTeamCommandSchema,
   readTeamWorkspace,
   teamIntentSchema,
+  type PendingTeamCommand,
 } from "./team-outbox";
 
 const envelopeSchema = z.object({
@@ -64,52 +65,62 @@ export async function prepareTeamDelivery(
     teamCache.deliveries,
     async () => {
       const { pending } = await readTeamWorkspace(session, eventId);
-      const command = pending.find(
-        (c) => c.dependsOn === null && !blockedCases.has(c.intent.caseId),
-      );
-      if (!command) return undefined;
-      const key: [string, string, string] = [
-        session.accountId,
-        eventId,
-        command.commandId,
-      ];
-      const envelope: TeamEnvelope = {
-        p_schema_version: teamSchemaVersion,
-        p_event_id: eventId,
-        p_command_id: command.commandId,
-        p_case_id: command.intent.caseId,
-        p_base_version: command.baseVersion,
-        p_kind: command.intent.kind,
-        p_payload: command.intent.payload,
-      };
-      const stored = await teamCache.deliveries.get(key);
-      if (stored) {
-        requireTeamVersion(stored.envelope.p_schema_version);
-        const delivery = deliverySchema.parse(stored);
-        if (
-          delivery.accountId !== session.accountId ||
-          delivery.eventId !== eventId ||
-          delivery.commandId !== command.commandId ||
-          delivery.result ||
-          delivery.resolution ||
-          JSON.stringify(delivery.envelope) !== JSON.stringify(envelope)
-        )
-          throw new Error(
-            "Inconsistent frozen team command. Preserve storage for recovery.",
-          );
-        return delivery.envelope;
-      }
-      teamIntentSchema.parse(command.intent);
-      await teamCache.deliveries.add({
-        accountId: session.accountId,
-        eventId,
-        commandId: command.commandId,
-        envelope,
-        base: command.base,
-      });
-      return envelope;
+      return freezeTeamCommand(session, eventId, pending, blockedCases);
     },
   );
+}
+
+// Both callers own the transaction and its fully validated workspace.
+async function freezeTeamCommand(
+  session: Session,
+  eventId: string,
+  pending: PendingTeamCommand[],
+  blockedCases: ReadonlySet<string>,
+) {
+  const command = pending.find(
+    (c) => c.dependsOn === null && !blockedCases.has(c.intent.caseId),
+  );
+  if (!command) return undefined;
+  const key: [string, string, string] = [
+    session.accountId,
+    eventId,
+    command.commandId,
+  ];
+  const envelope: TeamEnvelope = {
+    p_schema_version: teamSchemaVersion,
+    p_event_id: eventId,
+    p_command_id: command.commandId,
+    p_case_id: command.intent.caseId,
+    p_base_version: command.baseVersion,
+    p_kind: command.intent.kind,
+    p_payload: command.intent.payload,
+  };
+  const stored = await teamCache.deliveries.get(key);
+  if (stored) {
+    requireTeamVersion(stored.envelope.p_schema_version);
+    const delivery = deliverySchema.parse(stored);
+    if (
+      delivery.accountId !== session.accountId ||
+      delivery.eventId !== eventId ||
+      delivery.commandId !== command.commandId ||
+      delivery.result ||
+      delivery.resolution ||
+      JSON.stringify(delivery.envelope) !== JSON.stringify(envelope)
+    )
+      throw new Error(
+        "Inconsistent frozen team command. Preserve storage for recovery.",
+      );
+    return delivery.envelope;
+  }
+  teamIntentSchema.parse(command.intent);
+  await teamCache.deliveries.add({
+    accountId: session.accountId,
+    eventId,
+    commandId: command.commandId,
+    envelope,
+    base: command.base,
+  });
+  return envelope;
 }
 
 export class TeamConflictError extends Error {
@@ -227,6 +238,7 @@ export async function acknowledgeTeamDelivery(
   session: Session,
   envelope: TeamEnvelope,
   input: unknown,
+  blockedCases: ReadonlySet<string> = new Set(),
 ) {
   const result = parseTeamReceipt(session, envelope, input);
   return teamCache.transaction(
@@ -255,12 +267,18 @@ export async function acknowledgeTeamDelivery(
       if (delivery.result) {
         if (JSON.stringify(delivery.result) !== JSON.stringify(result))
           throw new Error("Changed team receipt.");
-        return;
       }
       const { snapshot, pending, confirmation } = await readTeamWorkspace(
         session,
         envelope.p_event_id,
       );
+      if (delivery.result)
+        return freezeTeamCommand(
+          session,
+          envelope.p_event_id,
+          pending,
+          blockedCases,
+        );
       if (result.seq > snapshot.cursor + 1)
         throw new TeamFeedGapError(result.seq);
       // The canonical page writer rejects gaps; an adjacent receipt and its
@@ -290,7 +308,10 @@ export async function acknowledgeTeamDelivery(
       );
       if (!command || command.dependsOn !== null)
         throw new Error("Missing team command.");
-      const next = pending.find((c) => c.dependsOn === command.commandId);
+      const remaining = pending.filter(
+        (c) => c.commandId !== command.commandId,
+      );
+      const next = remaining.find((c) => c.dependsOn === command.commandId);
       if (next) {
         if (
           await teamCache.deliveries.get([
@@ -303,17 +324,21 @@ export async function acknowledgeTeamDelivery(
         // Only append-only notes may follow create/note without a field rebase review.
         if (next.intent.kind !== "note")
           throw new Error("Dependent fields require review.");
-        await teamCache.commands.update(
-          [session.accountId, envelope.p_event_id, next.commandId],
-          {
-            dependsOn: null,
-            baseVersion: result.case.version,
-            base: result.case,
-          },
-        );
+        Object.assign(next, {
+          dependsOn: null,
+          baseVersion: result.case.version,
+          base: result.case,
+        });
+        await teamCache.commands.put(next);
       }
       await teamCache.deliveries.put({ ...delivery, result });
       await teamCache.commands.delete(key);
+      return freezeTeamCommand(
+        session,
+        envelope.p_event_id,
+        remaining,
+        blockedCases,
+      );
     },
   );
 }

@@ -57,13 +57,12 @@ export async function syncTeamEvent(
     };
     const blockedCases = new Set<string>();
     let conflict: TeamConflictError | undefined;
+    let nextEnvelope: TeamEnvelope | undefined;
     for (let sent = 0; sent < 500; sent++) {
       await guard();
-      const envelope = await prepareTeamDelivery(
-        session,
-        eventId,
-        blockedCases,
-      );
+      const envelope =
+        nextEnvelope ??
+        (await prepareTeamDelivery(session, eventId, blockedCases));
       if (!envelope) {
         await pull();
         if (conflict) throw conflict;
@@ -83,17 +82,28 @@ export async function syncTeamEvent(
         await recordTeamConflict(session, envelope, cause.serverCase);
         blockedCases.add(envelope.p_case_id);
         conflict = cause;
+        nextEnvelope = undefined;
         await pull();
         continue;
       }
       await guard();
       try {
-        await acknowledgeTeamDelivery(session, envelope, receipt);
+        nextEnvelope = await acknowledgeTeamDelivery(
+          session,
+          envelope,
+          receipt,
+          blockedCases,
+        );
       } catch (cause) {
         if (!(cause instanceof TeamFeedGapError)) throw cause;
         // The acknowledgment transaction found a gap before changing any data.
         await pull(cause.through);
-        await acknowledgeTeamDelivery(session, envelope, receipt);
+        nextEnvelope = await acknowledgeTeamDelivery(
+          session,
+          envelope,
+          receipt,
+          blockedCases,
+        );
       }
     }
     if (conflict) throw conflict;
