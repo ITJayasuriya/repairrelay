@@ -53,6 +53,19 @@ test("demo reflows long repair text and retains usable controls under display pr
         ),
       ).toBe(true);
       expect(
+        await page.evaluate(() =>
+          [
+            ...document.querySelectorAll<HTMLElement>(
+              ".workspace, .repair-summary form, .repair-summary fieldset, .recovery .actions, .device-readiness .actions",
+            ),
+          ]
+            .filter(
+              (el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1,
+            )
+            .map((el) => el.className || el.tagName),
+        ),
+      ).toEqual([]);
+      expect(
         await page
           .locator(".queue-heading select")
           .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
