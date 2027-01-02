@@ -1,5 +1,20 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+// All data in this file is synthetic; retain useful state if setup fails in CI.
+test.afterEach(async ({ page }, testInfo) => {
+  if (testInfo.status === testInfo.expectedStatus || page.isClosed()) return;
+  const state = await page
+    .evaluate(() => ({
+      path: location.pathname,
+      visibleState: [
+        ...document.querySelectorAll("h1, h2, h3, [role=alert], [role=status]"),
+      ]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => el.textContent?.trim().slice(0, 240)),
+    }))
+    .catch(() => null);
+  console.log("Retention fixture state:", JSON.stringify(state));
+});
 const accountId = "10000000-0000-4000-8000-000000000001",
   eventId = "20000000-0000-4000-8000-000000000001";
 async function bench(page: Page, role = "owner") {
@@ -197,11 +212,46 @@ test("deletion checklist has deliberate confirmations, honest offline error and 
   for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 950 });
     await panel.scrollIntoViewIfNeeded();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
+    const layout = await page.evaluate(() => {
+      const viewport = innerWidth;
+      const scrollWidth = document.documentElement.scrollWidth;
+      const overflowing =
+        scrollWidth <= viewport
+          ? []
+          : [...document.querySelectorAll("*")]
+              .map((el) => {
+                const rect = el.getBoundingClientRect();
+                const style = getComputedStyle(el);
+                return {
+                  tag: el.tagName,
+                  id: el.id,
+                  class: el.getAttribute("class"),
+                  left: rect.left,
+                  right: rect.right,
+                  client: el.clientWidth,
+                  scroll: el.scrollWidth,
+                  overflowX: style.overflowX,
+                  display: style.display,
+                  minWidth: style.minWidth,
+                };
+              })
+              .filter(
+                (el) =>
+                  el.right > viewport ||
+                  el.left < 0 ||
+                  (el.client > 0 && el.scroll > el.client + 1),
+              )
+              .slice(0, 60);
+      return {
+        viewport,
+        scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        overflowing,
+      };
+    });
+    expect(layout.scrollWidth <= layout.viewport, JSON.stringify(layout)).toBe(
+      true,
+    );
     expect(
       await panel
         .locator('input[type="text"]')
