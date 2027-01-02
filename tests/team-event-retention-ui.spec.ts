@@ -283,6 +283,45 @@ test("deletion checklist has deliberate confirmations, honest offline error and 
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
+      // The full accessible checklist labels must wrap at enlarged text sizes.
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = "200%";
+      });
+      for (const name of [
+        "Permanent server deletion checklist",
+        "Clear only this account’s device copy",
+      ]) {
+        const group = panel.getByRole("group", { name });
+        await expect(group).toBeVisible();
+        const bounds = await group.evaluate((el) => {
+          const legend = el.querySelector("legend")!;
+          const fieldset = el.getBoundingClientRect();
+          const box = legend.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(legend);
+          return {
+            name: legend.textContent,
+            fieldsetRight: fieldset.right,
+            legendRight: box.right,
+            labelRight: range.getBoundingClientRect().right,
+            legendHeight: box.height,
+            lineHeight: parseFloat(getComputedStyle(legend).lineHeight),
+          };
+        });
+        expect(bounds.legendRight, JSON.stringify(bounds)).toBeLessThanOrEqual(
+          bounds.fieldsetRight + 1,
+        );
+        expect(bounds.labelRight, JSON.stringify(bounds)).toBeLessThanOrEqual(
+          bounds.fieldsetRight + 1,
+        );
+        expect(bounds.legendHeight).toBeGreaterThan(bounds.lineHeight);
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(360);
+      await page.evaluate(() => {
+        document.documentElement.style.removeProperty("font-size");
+      });
     }
   }
   if (browserName === "chromium")

@@ -525,10 +525,18 @@ footer {
   font-weight: 600;
 }
 
+.event-retention form {
+  container-type: inline-size;
+}
 .event-retention fieldset {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  margin-inline: 0;
+}
+.event-retention legend {
+  /* Native fieldset legends can resolve percentage widths against the wrong box. */
+  max-inline-size: min(100cqi, 70ch);
 }
 .event-retention p {
   max-width: 70ch;
